@@ -585,23 +585,26 @@ const anim={};
   {const P=poolP();const wy=G(12,108).y+0.12;
    const sh=new THREE.Shape(P.map(([x,n])=>new THREE.Vector2(x,n)));const geo=new THREE.ShapeGeometry(sh);const pa=geo.attributes.position;
    for(let i=0;i<pa.count;i++){const x=pa.getX(i),n=pa.getY(i);const v=G(x,n);pa.setXYZ(i,v.x,wy,v.z);}
-   pa.needsUpdate=true;geo.computeVertexNormals();const wm=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:"#6FB8A8",side:THREE.DoubleSide}));wm.renderOrder=1;world.add(wm);
+   pa.needsUpdate=true;geo.computeVertexNormals();const wm=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:"#4FB3A0",side:THREE.DoubleSide}));wm.renderOrder=1;world.add(wm);
    const H=Math.max(1.6,50*S*VE*1.3);const R0=118;
+   let lipTop=wy+H;
+   for(let a=-140;a<=50;a+=10){const t=a*Math.PI/180;lipTop=Math.max(lipTop,G(12+(R0+70)*Math.cos(t),108+(R0+70)*Math.sin(t)).y+0.35);}
+   const HH=lipTop-wy;
    for(let a=-140;a<=50;a+=10){const t=a*Math.PI/180;const x=12+R0*Math.cos(t),n=108+R0*Math.sin(t);const v=G(x,n);
      const g=new THREE.Group();g.position.set(v.x,wy,v.z);g.rotation.y=t;world.add(g);
-     part(g,box,PAL.rockDeep,0.35,H/2,0,0.45,H,0.62,1.06);
-     part(g,box,PAL.rock,-0.15,H+0.1,0,1.25,0.32,0.66,1.06);
-     part(g,box,"#7E9A58",-0.55,H-0.08,0,0.3,0.12,0.6,0);
-     if(Math.round(a/10)%2===0)part(g,new THREE.ConeGeometry(0.07,0.45,5),"#CFC6B0",-0.5,H-0.3,0.12,1,1,1,0).rotation.x=Math.PI;}
+     part(g,box,"#A99C82",0.45,HH/2,0,0.5,HH,0.64,1.06);
+     part(g,box,"#CDBF9F",-0.2,HH+0.12,0,1.5,0.36,0.68,1.06);
+     part(g,box,"#6F9150",-0.75,HH-0.1,0,0.3,0.14,0.62,0);
+     if(Math.round(a/10)%2===0)part(g,new THREE.ConeGeometry(0.08,0.55,5),"#E4DCC8",-0.6,HH-0.35,0.12,1,1,1,0).rotation.x=Math.PI;}
    {const t=Math.atan2(16-108,52-12);const x=12+(R0-28)*Math.cos(t),n=108+(R0-28)*Math.sin(t);const v=G(x,n);
     const g=new THREE.Group();g.position.set(v.x,wy,v.z);g.rotation.y=t;world.add(g);
-    const pl=new THREE.Mesh(new THREE.PlaneGeometry(0.55,H),new THREE.MeshBasicMaterial({map:fallTex,side:THREE.DoubleSide}));pl.position.set(-0.4,H/2,0);pl.rotation.y=-Math.PI/2;g.add(pl);
+    const pl=new THREE.Mesh(new THREE.PlaneGeometry(0.6,HH),new THREE.MeshBasicMaterial({map:fallTex,side:THREE.DoubleSide}));pl.position.set(-0.55,HH/2,0);pl.rotation.y=-Math.PI/2;g.add(pl);
     for(let i=0;i<4;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(0.1,8,6),new THREE.MeshBasicMaterial({color:"#FFFFFF",transparent:true}));m.position.set(-0.55,0.1,0);g.add(m);mist.push({m,ph:i/4,x:(i%3-1)*0.25});}}
   }
-  {const L=[[-3673,-2002],[-3681,-1815],[-3680,-1753],[-3704,-1690],[-3802,-1558],[-3880,-1422],[-3860,-1285],[-3836,-1167],[-3822,-1083],[-3819,-926],[-3813,-583],[-3790,-532],[-3762,-422],[-3704,-338],[-3665,-269],[-3601,-110],[-3538,142],[-3437,424],[-3435,1008],[-3444,2009],[-3361,2395],[-3241,2950],[-3204,3193],[-3185,3285],[-2738,4213]];const hw=70;const pos=[];
-   for(let i=0;i<L.length-1;i++){const [x0,n0]=L[i],[x1,n1]=L[i+1];const dx=x1-x0,dn=n1-n0,l=Math.hypot(dx,dn)||1;const ux=-dn/l*hw,un=dx/l*hw;
+  {const LL=[[[-3753,-1624],[-3828,-1513],[-3873,-1376],[-3852,-1246],[-3829,-1125],[-3820,-978],[-3818,-840],[-3815,-712],[-3813,-583],[-3762,-422],[-3665,-269],[-3617,-150],[-3580,-26],[-3548,100],[-3509,223],[-3466,343],[-3437,466],[-3436,591],[-3436,716],[-3436,841],[-3435,966],[-3436,1088],[-3437,1208],[-3438,1328],[-3439,1448],[-3440,1569],[-3441,1689],[-3442,1809],[-3443,1929],[-3435,2052],[-3407,2181],[-3379,2309],[-3352,2435],[-3327,2554],[-3301,2672],[-3275,2791],[-3250,2910],[-3229,3031],[-3210,3152],[-3185,3285],[-3131,3396],[-3078,3508],[-3024,3619]]];const hw=70;const pos=[];
+   LL.forEach(L=>{for(let i=0;i<L.length-1;i++){const [x0,n0]=L[i],[x1,n1]=L[i+1];const dx=x1-x0,dn=n1-n0,l=Math.hypot(dx,dn)||1;const ux=-dn/l*hw,un=dx/l*hw;
      const a=G(x0+ux,n0+un,0.1),b=G(x0-ux,n0-un,0.1),c=G(x1+ux,n1+un,0.1),d=G(x1-ux,n1-un,0.1);
-     pos.push(a.x,a.y,a.z,b.x,b.y,b.z,c.x,c.y,c.z,b.x,b.y,b.z,d.x,d.y,d.z,c.x,c.y,c.z);}
+     pos.push(a.x,a.y,a.z,b.x,b.y,b.z,c.x,c.y,c.z,b.x,b.y,b.z,d.x,d.y,d.z,c.x,c.y,c.z);}});
    const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));geo.computeVertexNormals();
    const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:"#8FC6DA",side:THREE.DoubleSide}));m.renderOrder=1;world.add(m);}
   anim.water={fallTex,rings,mist};
