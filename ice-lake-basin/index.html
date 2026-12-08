@@ -615,10 +615,10 @@ function lakeP(){return lakeP.c||(lakeP.c=[[[-9851,7963],[-9877,7967],[-9890,797
 function inLake(x,n){for(const P of lakeP()){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>n)!==(b[1]>n)&&x<(b[0]-a[0])*(n-a[1])/(b[1]-a[1])+a[0])c=!c;}if(c)return true;}return false;}
 (function(){const mat=new THREE.MeshLambertMaterial({color:"#6FC3D6",side:THREE.DoubleSide});const edge=new THREE.LineBasicMaterial({color:"#4E9DB5"});
   lakeP().forEach(P=>{const sh=new THREE.Shape(P.map(([x,n])=>new THREE.Vector2(x,n)));const geo=new THREE.ShapeGeometry(sh);const pa=geo.attributes.position;
-    let lo=1e9;P.forEach(([x,n])=>{lo=Math.min(lo,G(x,n,0).y);});
-    for(let i=0;i<pa.count;i++){const x=pa.getX(i),n=pa.getY(i);const v=G(x,n,0.12);pa.setXYZ(i,v.x,lo+0.12,v.z);}
+    const hs=P.map(([x,n])=>G(x,n,0).y).sort((a,b)=>a-b);const lo=hs[Math.floor(hs.length/2)];
+    for(let i=0;i<pa.count;i++){const x=pa.getX(i),n=pa.getY(i);const v=G(x,n,0.12);pa.setXYZ(i,v.x,Math.max(v.y,lo+0.12),v.z);}
     pa.needsUpdate=true;geo.computeVertexNormals();const m=new THREE.Mesh(geo,mat);m.renderOrder=1;world.add(m);
-    const ring=P.concat([P[0]]).map(([x,n])=>{const v=G(x,n,0.14);v.y=lo+0.14;return v;});world.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ring),edge));});
+    const ring=P.concat([P[0]]).map(([x,n])=>{const v=G(x,n,0.14);v.y=Math.max(v.y,lo+0.14);return v;});world.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ring),edge));});
 })();
 
 /* ================= animals ================= */
