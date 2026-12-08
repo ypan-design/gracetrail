@@ -603,7 +603,7 @@ function _pipG(P,x,n){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){con
   const M=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3(120*S,1.2,120*S);
   pts.forEach(([x,n],i)=>{const v=Wv(x,n,surf(x,n));v.y+=0.4+((x*13+n*7)%5)*0.05;M.compose(v,q,sc);im.setMatrixAt(i,M);});world.add(im);
   // ice cliff at the terminus
-  [[158,6971],[452,7211],[861,7188],[-66,7153],[1200,7538]].forEach(([x,n])=>{const v=Wv(x,n,Math.max(surf(x,n),lv));part(world,box,"#CFE6F2",v.x,v.y+0.6,v.z,170*S,1.6,90*S,1.04);});
+  [[158,6971],[452,7211],[861,7188],[-66,7153],[1200,7538]].forEach(([x,n])=>{const v=Wv(x,n,Math.max(surf(x,n),lv));const cm=new THREE.Mesh(new THREE.BoxGeometry(170*S,1.6,90*S),new THREE.MeshLambertMaterial({color:"#CFE6F2"}));cm.position.set(v.x,v.y+0.6,v.z);world.add(cm);});
 })();
 
 /* ================= animals ================= */
