@@ -582,8 +582,6 @@ const anim={};
     [-1.1,1.1].forEach(dx=>part(world,new THREE.SphereGeometry(1,10,6,0,Math.PI*2,0,Math.PI/2),"#B8C2C4",p.x+dx*s,p.y+1.4*s,p.z,0.45*s,0.45*s,0.45*s,1.05));}
   function rock(x,n,s,c){const p=G(x,n);part(world,ico,c||PAL.stone,p.x,p.y+0.4*s,p.z,1.3*s,0.9*s,1.1*s);}
   gate(-1064,-171,0.9);
-  function poolP(){return [[-22,178],[39,184],[56,193],[69,167],[69,139],[76,103],[63,39],[57,24],[52,16],[47,17],[3,24],[-58,41],[-72,68],[-84,103],[-59,159],[-45,172]];}
-  function inPool(x,n){const P=poolP();let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>n)!==(b[1]>n)&&x<(b[0]-a[0])*(n-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;}
   const fallTex=stripeTex("#E4F6F6","#FFFFFF",64,128,22,9,14);fallTex.repeat.set(1,1.5);
   const rings=[],mist=[];
   {const P=poolP();const wy=G(12,108).y+0.12;
@@ -613,6 +611,8 @@ const anim={};
   anim.water=anim.water||{fallTex:{offset:{y:0}},rings:[],mist:[]};
 })();
 
+function poolP(){return [[-22,178],[39,184],[56,193],[69,167],[69,139],[76,103],[63,39],[57,24],[52,16],[47,17],[3,24],[-58,41],[-72,68],[-84,103],[-59,159],[-45,172]];}
+function inPool(x,n){const P=poolP();let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>n)!==(b[1]>n)&&x<(b[0]-a[0])*(n-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;}
 
 const _mo=mileOf;mileOf=function(T,x,n){let b=null;T.pts.forEach(p=>{const d=Math.hypot(p.x-x,p.n-n);if(!b||d<b.d)b={d,m:p.m,e:p.e};});if(!b||b.d>=260)return null;const f=T.pts.find(p=>Math.hypot(p.x-x,p.n-n)<b.d+60);return {d:b.d,m:f.m,e:f.e};};
 
