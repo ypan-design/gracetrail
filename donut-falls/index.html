@@ -590,9 +590,9 @@ const anim={};
   const fallTex=stripeTex("#E4F6F6","#FFFFFF",64,128,22,9,14);fallTex.repeat.set(1,1.5);
   const fallMat=new THREE.MeshBasicMaterial({map:fallTex,side:THREE.DoubleSide});
   const rings=[],mist=[];
-  {const F=G(-1743,-6764);const wf=new THREE.Group();wf.position.copy(F);wf.rotation.y=Math.PI;wf.scale.setScalar(1.5);world.add(wf);
-   const pl=new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.4,2.0,12,1,true),fallMat);pl.position.set(0,1.0,0);wf.add(pl);
-   const roof=new THREE.Mesh(new THREE.TorusGeometry(0.75,0.38,8,16),new THREE.MeshLambertMaterial({color:PAL.rockDeep}));roof.rotation.x=Math.PI/2;roof.position.set(0,2.15,0);roof.scale.set(1,1.3,0.6);wf.add(roof);
+  {const F=G(-1743,-6764);const wf=new THREE.Group();wf.position.copy(F);wf.rotation.y=Math.PI;wf.scale.setScalar(1.4);world.add(wf);
+   const pl=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.42,2.9,12,1,true),fallMat);pl.position.set(0,1.45,0);wf.add(pl);const top=new THREE.Mesh(new THREE.PlaneGeometry(0.55,1.6),fallMat);top.rotation.x=-Math.PI/2;top.position.set(0,2.62,-0.85);wf.add(top);
+   const roof=new THREE.Mesh(new THREE.TorusGeometry(0.72,0.26,8,16),new THREE.MeshLambertMaterial({color:PAL.rock}));roof.rotation.x=Math.PI/2;roof.position.set(0,2.2,0);roof.scale.set(1,1.25,0.55);wf.add(roof);
    part(wf,ico,PAL.rock,-1.15,1.1,0,0.55,1.15,0.9);part(wf,ico,PAL.rockDeep,1.15,1.0,0,0.55,1.05,0.9);part(wf,ico,PAL.rock,0,1.2,-1.0,1.2,1.2,0.5);
    const pool=new THREE.Mesh(new THREE.CylinderGeometry(1,1,0.06,18),new THREE.MeshBasicMaterial({color:"#9CD3E0"}));pool.position.set(0,0.04,0.2);pool.scale.set(0.9,1,0.8);wf.add(pool);
    for(let i=0;i<3;i++){const rg=new THREE.Mesh(new THREE.RingGeometry(0.45,0.55,24),new THREE.MeshBasicMaterial({color:"#FFFFFF",transparent:true,side:THREE.DoubleSide}));rg.rotation.x=-Math.PI/2;rg.position.set(0,0.1,0.1);wf.add(rg);rings.push(rg);}
