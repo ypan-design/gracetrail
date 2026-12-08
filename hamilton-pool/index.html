@@ -500,7 +500,7 @@ const nearTrail=v=>{const i=Math.floor(v.x/1.6),j=Math.floor(v.z/1.6);for(let a=
     const mk=mask(x,n),e=surf(x,n),gx=(surf(x+dx*.5,n)-surf(x-dx*.5,n))/dx,gn=(surf(x,n+dn*.5)-surf(x,n-dn*.5))/dn,g=Math.hypot(gx,gn),south=g>1e-4?gn/g:0;
     const cd=creekDist(x,n);if(cd*S<0.8)continue;
     const cl=fbm(x/900+5,n/900-2);let type=null,p=0;
-    if(inPool(x,n)){type=null;}
+    if(inPool(x,n)||Math.hypot(x-12,n-108)<200){type=null;}
     else if(mk<0.25){type=null;}
     else if(cd<45){type=null;}
     else if(cd<190){type=tr()<.7?"conifer":"oak";p=0.3;}
