@@ -591,9 +591,9 @@ const anim={};
   for(let i=0;i<4;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(0.12,8,6),new THREE.MeshBasicMaterial({color:"#FFFFFF",transparent:true}));wC.add(m);mist.push({m,ph:i/4,x:(i%3-1)*0.3});}
   anim.water={fallTex,rings,mist};
   // Chapel Rock: sandstone pillar in the lake with its lone white pine (OSM position)
-  {const q=G(5857,10578,0);const g=new THREE.Group();g.position.set(q.x,q.y,q.z);world.add(g);
+  {const coneG=new THREE.ConeGeometry(1,1,7);const q=G(5857,10578,0);const g=new THREE.Group();g.position.set(q.x,q.y,q.z);world.add(g);
    part(g,cyl,"#D7B98A",0,0.9,0,0.75,1.8,0.75,1.06);part(g,cyl,"#C9A06E",0,0.35,0,0.85,0.7,0.85,0);part(g,box,"#B98F5E",0,1.25,0,1.0,0.12,1.0,0);
-   part(g,cyl,"#7A5A3A",0,2.15,0,0.07,0.7,0.07,0);part(g,cone,"#4F7F45",0,2.75,0,0.55,1.1,0.55,1.04);part(g,cone,"#5E9150",0,3.25,0,0.4,0.8,0.4,0);}
+   part(g,cyl,"#7A5A3A",0,2.15,0,0.07,0.7,0.07,0);part(g,coneG,"#4F7F45",0,2.75,0,0.55,1.1,0.55,1.04);part(g,coneG,"#5E9150",0,3.25,0,0.4,0.8,0.4,0);}
   // bench at Grand Portal Point
   bench(-325,12053,0.9);
 
