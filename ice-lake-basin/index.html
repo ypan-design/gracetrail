@@ -589,10 +589,10 @@ const anim={};
   gate(-105,70,0.6);
   {const q=G(-9196,2434 + 60);part(world,cyl,"#6B4F3A",q.x,q.y+0.5,q.z,0.06,1.0,0.06);part(world,box,"#8A6A4A",q.x,q.y+0.95,q.z,0.9,0.28,0.06,1.06);}
   // the island in Island Lake
-  {const q=G(-7147,4279);part(world,ico,PAL.stone,q.x,q.y+0.25,q.z,0.9,0.35,0.7);part(world,ico,"#6E8A5A",q.x+0.1,q.y+0.5,q.z,0.5,0.2,0.4);}
+  {const q=G(-7147,4279);part(world,ico,PAL.stone,q.x,q.y+0.12,q.z,0.22,0.12,0.17);part(world,ico,"#6E8A5A",q.x+0.03,q.y+0.2,q.z,0.12,0.07,0.1);}
   // summit cairn on Ulysses S. Grant Peak
   {const q=G(-9550,6505);part(world,ico,PAL.stoneD,q.x,q.y+0.3,q.z,0.6,0.5,0.6);part(world,ico,PAL.stone,q.x,q.y+0.8,q.z,0.4,0.35,0.4);part(world,cyl,"#5A4630",q.x,q.y+1.5,q.z,0.04,1.2,0.04);part(world,box,"#C8463A",q.x+0.22,q.y+1.9,q.z,0.4,0.25,0.03,1.0);}
-  rock(-9461,2139,0.7);rock(-9871,2039,0.6);rock(-6745,4513,0.6);
+  rock(-9461,2139,0.7);rock(-9871,2039,0.6);
   // Clear Creek falls
   {const F=G(-1155,1947);const down=new THREE.Vector3(-79.4,0,432.1).normalize();const ry=Math.atan2(down.x,down.z);
   const wf=new THREE.Group();wf.position.copy(F);wf.rotation.y=ry;wf.scale.setScalar(0.6);world.add(wf);
