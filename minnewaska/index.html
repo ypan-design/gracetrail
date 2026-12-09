@@ -344,7 +344,7 @@ function rot(m,x,y,z){m.rotation.set(x,y,z);if(m.userData.hull)m.userData.hull.r
 
 /* tile & organic boundary */
 const C={x0:-6000,x1:5500,n0:-11800,n1:6800,ve:1.8};
-const LMCLEAR=[[-240, 4060, 330.0]];const lmClear=(x,n)=>LMCLEAR.some(([a,b,r])=>Math.hypot(x-a,n-b)<r);
+const LMCLEAR=[[-253, 4113, 330], [300, 940, 650]];const lmClear=(x,n)=>LMCLEAR.some(([a,b,r])=>Math.hypot(x-a,n-b)<r);
 const LMFALLS=[{"x0": -240, "n0": 4060, "e0": 1326, "x1": -300, "n1": 4190, "e1": 1236, "w": 40, "wx": 3.0, "R": 150, "cols": 17, "arc": 70, "taper": 0.15, "out": 0.15, "rock": ["#D8D4C8", "#C9C4B6", "#E2DED2", "#BFB9AA"], "moss": "#7C9A5A"}];
 const w=C.x1-C.x0,d=C.n1-C.n0,cx=(C.x0+C.x1)/2,cn=(C.n0+C.n1)/2,S=100/Math.max(w,d),VE=C.ve;
 function qOf(x,n){return Math.max(Math.abs((x-cx)/(w/2)),Math.abs((n-cn)/(d/2)));}
@@ -597,7 +597,7 @@ const anim={};
   LMFALLS.forEach(o=>cliffFall(Object.assign({mat:fallMat},o)));
   // Lake Minnewaska: flat water inside the carriage-road loop, ringed by white cliffs
   {const LK=[[-358, 1430], [-314, 1370], [-246, 1277], [-197, 1226], [-214, 1195], [-412, 1236], [-451, 1196], [-419, 1158], [-312, 1134], [-260, 1089], [-251, 967], [-237, 898], [-251, 845], [-245, 772], [-285, 677], [-260, 592], [-209, 562], [-189, 325], [-157, 271], [-71, 220], [80, 183], [339, -48], [357, -83], [400, -84], [403, -41], [436, -56], [516, -112], [586, -193], [600, -265], [633, -212], [620, -140], [587, -86], [541, -39], [514, -1], [531, 12], [594, 1], [656, 11], [684, 52], [675, 128], [667, 202], [653, 272], [647, 342], [641, 402], [668, 463], [749, 490], [831, 529], [874, 574], [816, 597], [767, 651], [801, 700], [842, 761], [874, 827], [898, 901], [896, 980], [887, 1026], [870, 1072], [856, 1098], [841, 1157], [809, 1200], [752, 1244], [681, 1287], [658, 1334], [661, 1374], [628, 1406], [591, 1451], [606, 1584], [568, 1599], [508, 1613], [484, 1630], [451, 1693], [443, 1821], [416, 1889], [369, 1915], [313, 1933], [238, 1970], [218, 1945], [174, 1912], [127, 1886], [103, 1860], [42, 1823], [5, 1779], [-6, 1758], [-22, 1720], [-27, 1687], [-45, 1642], [-77, 1598], [-113, 1587], [-148, 1594], [-196, 1577], [-264, 1519], [-321, 1490], [-355, 1454], [-358, 1430]];const sh=new THREE.Shape(LK.map(([x,n])=>{const v=G(x,n);return new THREE.Vector2(v.x,-v.z);}));
-   const g=new THREE.ShapeGeometry(sh);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0x6FB3C4}));m.position.y=Wv(LK[0][0],LK[0][1],1628).y+0.05;world.add(m);
+   const g=new THREE.ShapeGeometry(sh);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0x6FB3C4}));m.position.y=Wv(LK[0][0],LK[0][1],1647).y+0.05;world.add(m);
    LK.forEach(([x,n],i)=>{if(i%3)return;const v=G(x,n);part(world,box,"#E6E2D6",v.x,m.position.y+0.25,v.z,0.5,0.6,0.5,1.04);});}
   bench(-3405,-9349,1.2);slab(491,3099,4,3,"#D9D4C8",0.2);slab(-944,4499,3,2,"#D9D4C8",0.2);
 
