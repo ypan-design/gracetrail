@@ -322,8 +322,8 @@ function rot(m,x,y,z){m.rotation.set(x,y,z);if(m.userData.hull)m.userData.hull.r
 
 /* tile & organic boundary */
 const C={x0:-5400,x1:1800,n0:-1400,n1:4200,ve:1.8};
-const LMCLEAR=[[-4085, 2945, 220], [-3566, 2133, 150]];const lmClear=(x,n)=>LMCLEAR.some(([a,b,r])=>Math.hypot(x-a,n-b)<r);
-const LMFALLS=[{"x0": -4105, "n0": 2972, "e0": 1358, "x1": -4062, "n1": 2918, "e1": 1305, "w": 14, "wx": 3.0, "R": 80, "cols": 15, "arc": 80, "taper": 0.3, "out": 0.15, "rock": ["#8E8A80", "#9A968C", "#7F7B72", "#A6A296"], "moss": "#6E8F4E"}];
+const LMCLEAR=[[-4085, 2945, 320], [-3566, 2133, 150]];const lmClear=(x,n)=>LMCLEAR.some(([a,b,r])=>Math.hypot(x-a,n-b)<r);
+const LMFALLS=[{"x0": -4105, "n0": 2972, "e0": 1395, "x1": -4062, "n1": 2918, "e1": 1305, "w": 20, "wx": 5.0, "R": 130, "cols": 17, "arc": 80, "taper": 0.3, "out": 0.15, "rock": ["#8E8A80", "#9A968C", "#7F7B72", "#A6A296"], "moss": "#6E8F4E"}];
 const w=C.x1-C.x0,d=C.n1-C.n0,cx=(C.x0+C.x1)/2,cn=(C.n0+C.n1)/2,S=100/Math.max(w,d),VE=C.ve;
 function qOf(x,n){return Math.max(Math.abs((x-cx)/(w/2)),Math.abs((n-cn)/(d/2)));}
 const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
