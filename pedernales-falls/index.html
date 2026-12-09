@@ -257,10 +257,9 @@ const STOPS=[{"id":"1","trails":["A","B"],"x":708,"n":854,"name":"Falls trailhea
  {"id":"B2","trails":["B"],"x":1884,"n":997,"name":"River bank","desc":"The trail runs close to the river on the way back to the falls area. If the water rises or turns muddy, go to higher ground right away."}];
 const ORDER={"A":["1","A1"],"B":["1","B1","B2"]};
 const SPECIES={
- sunflower:{name:"California bush sunflower",latin:"Encelia californica",color:"#F5C232",shape:"cup",bloom:[2,3,4,5,6],sum:"A rounded coastal shrub covered in yellow daisies with dark brown centers, blooming through spring.",rule:(d,e,g,s)=>d>80&&s>-0.2},
- buckwheat:{name:"California buckwheat",latin:"Eriogonum fasciculatum",color:"#F5E6DC",shape:"dome",bloom:[4,5,6,7,8,9,10],sum:"Round clusters of tiny white-pink flowers that dry to rust brown in fall. Important food for native bees.",rule:(d,e,g,s)=>s>-0.1&&d>160}
+ bluebonnet:{name:"Texas bluebonnet",latin:"Lupinus texensis",color:"#3E5FC9",shape:"spike",bloom:[3,4],sum:"The Texas state flower. Blue spikes tipped in white cover open ground in the Hill Country in March and April.",rule:(d,e,g,s)=>g<0.5}
 };
-const FLORA={"A":["sunflower"],"B":["sunflower","buckwheat"]};
+const FLORA={"A":["bluebonnet"],"B":["bluebonnet"]};
 const WILD={
  deer:{name:"White-tailed deer",color:"#B98A5E",sum:"White-tailed deer are common in the park, especially at dawn and dusk."},
  armadillo:{name:"Nine-banded armadillo",color:"#A8968A",sum:"Nine-banded armadillos root through the leaf litter for insects, mostly at night."},
@@ -269,7 +268,7 @@ const WILD={
  heron:{name:"Great blue heron",color:"#8B9BAE",sum:"Great blue herons fish the pools of the Pedernales River."}
 };
 
-const PHOTOS={"stop":{},"animal":{"deer":[{"f":"../photos/sp_deer_2.jpg","by":"LassenNPS","lic":"BY 2.0","src":"https://www.flickr.com/photos/61860846@N05/9401081133","t":"Pair of Mule Deer: Odocoileus hemionus californicus"}]},"flower":{"buckwheat":[{"f":"../photos/sp_buckwheat_1.jpg","by":"pellaea","lic":"BY 2.0","src":"https://www.flickr.com/photos/7147684@N03/4776487528","t":"California Buckwheat"}]}};
+const PHOTOS={"stop":{},"animal":{"deer":[{"f":"../photos/sp_deer_2.jpg","by":"LassenNPS","lic":"BY 2.0","src":"https://www.flickr.com/photos/61860846@N05/9401081133","t":"Pair of Mule Deer: Odocoileus hemionus californicus"}]},"flower":{}};
 /* wildlife7:start */if(WILD["lion"])WILD["lion"].sum="Rare here: a specially protected mammal in California; Monrovia's preserve plan records numerous sightings by visitors and staff, and the hills serve as a wildlife corridor.";PHOTOS.animal["goldeneagle"]=[{"f": "../photos/sp_goldeneagle_0.jpg", "by": "Giles Laurent", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:015_Wild_Golden_Eagle_in_flight_at_Pfyn-Finges_(Switzerland)_Photo_by_Giles_Laurent.jpg", "t": "Golden eagle"}];/* wildlife7:end */
 /* ================= terrain ================= */
 const X0=-1700,X1=3900,N0=-1700,N1=3900,STEP=25;
