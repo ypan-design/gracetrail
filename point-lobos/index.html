@@ -20,7 +20,7 @@
 :root{
   color-scheme:light;
   --paper:#EEF4F1; --sheet:#FFFFFF; --ink:#1D2B26; --muted:#5F6F69; --rule:#D3DED9;
-  --tA:#E2553F; --tB:#E39A21; --tC:#6E4AA8;
+  --tA:#E2553F; --tB:#E39A21; --tC:#6E4AA8; --tD:#2F8F83; --tE:#C2457A; --tF:#3E6FB0; --tG:#7A9A2E; --tH:#B0682E; --tI:#5A5A9E;
   --display:"Archivo","Helvetica Neue",Arial,sans-serif;
   --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
@@ -230,7 +230,7 @@ button{font:inherit;color:inherit}
 <p>0.8 mi loop · 30–45 min · Easy</p>
 <p>A short loop through Allan Memorial Grove, one of only two native stands of Monterey cypress, with views into the coves on both sides of the headland. Mostly easy, with a few short rough sections.</p>
 <ol>
-<li><strong>Cypress Grove trailhead</strong>: The trail starts at the small lot off the reserve road. A free trail guide is available at the Information Station.</li>
+<li><strong>Cypress Grove trailhead</strong>: A small lot off the reserve road where the Cypress Grove loop starts and the North Shore Trail ends. A free trail guide is available at the Information Station.</li>
 <li><strong>Allan Memorial Grove</strong>: The loop runs through a grove of ancient Monterey cypress on the headland. Point Lobos is one of only two places where Monterey cypress grows naturally. The Allan family gave this grove in memory of Alexander and Satie Morgan Allan.</li>
 </ol>
 </section>
@@ -252,7 +252,7 @@ button{font:inherit;color:inherit}
 <li><strong>Whalers Cove</strong>: A sheltered cove on the north side of the reserve. Portuguese whalers worked here from 1862 to 1879, and it is one of the two coves where diving is allowed.</li>
 <li><strong>Big Dome</strong>: A rounded hill above the north shore with a viewpoint over the coves.</li>
 <li><strong>Old Veteran cypress</strong>: A Monterey cypress growing on the rock above the water near the west end of the North Shore Trail. The paved stretch from the Sea Lion Point lot to here is wheelchair accessible.</li>
-<li><strong>Cypress Grove trailhead</strong>: The North Shore Trail ends near the Cypress Grove and Sea Lion Point parking areas, 1.4 miles from Whalers Cove.</li>
+<li><strong>Cypress Grove trailhead</strong>: A small lot off the reserve road where the Cypress Grove loop starts and the North Shore Trail ends. A free trail guide is available at the Information Station.</li>
 </ol>
 </section>
 <section>
@@ -287,18 +287,17 @@ const TRAILS=[{"id":"A","name":"Sea Lion Point Trail","short":"Sea Lion Point","
 const STOPS=[{"id":"A1","trails":["A"],"x":-1691,"n":610,"name":"Sea Lion Point parking area","desc":"The lot at the end of the main reserve road, with restrooms and the Information Station. Several trails start here."},
  {"id":"A2","trails":["A"],"x":-2329,"n":356,"name":"Sea Lion Point","desc":"The rocky point at the end of the trail. Sea lions bark from the offshore rocks, and sea otters often float in the kelp below."},
  {"id":"A3","trails":["A"],"x":-1955,"n":132,"name":"Sand Hill","desc":"A low sandy rise between Sea Lion Point and the South Shore. The Sand Hill Trail loops back to the parking area from here."},
- {"id":"B1","trails":["B"],"x":-1653,"n":814,"name":"Cypress Grove trailhead","desc":"The trail starts at the small lot off the reserve road. A free trail guide is available at the Information Station."},
- {"id":"B2","trails":["B"],"x":-2446,"n":1851,"name":"Allan Memorial Grove","desc":"The loop runs through a grove of ancient Monterey cypress on the headland. Point Lobos is one of only two places where Monterey cypress grows naturally. The Allan family gave this grove in memory of Alexander and Satie Morgan Allan."},
+ {"id":"1","trails":["B","D"],"x":-1653,"n":814,"name":"Cypress Grove trailhead","desc":"A small lot off the reserve road where the Cypress Grove loop starts and the North Shore Trail ends. A free trail guide is available at the Information Station."},
+ {"id":"B1","trails":["B"],"x":-2446,"n":1851,"name":"Allan Memorial Grove","desc":"The loop runs through a grove of ancient Monterey cypress on the headland. Point Lobos is one of only two places where Monterey cypress grows naturally. The Allan family gave this grove in memory of Alexander and Satie Morgan Allan."},
  {"id":"C1","trails":["C"],"x":701,"n":-2613,"name":"Bird Island parking area","desc":"The lot at the south end of the reserve, where the Bird Island Trail and the South Shore Trail start."},
  {"id":"C2","trails":["C"],"x":742,"n":-2868,"name":"China Cove","desc":"A small cove of clear green water below the trail, where harbor seals nurse their pups."},
  {"id":"C3","trails":["C"],"x":831,"n":-3525,"name":"Bird Island overlook","desc":"The overlook at the end of the trail faces Bird Island, where cormorants, Western gulls and, in spring, black-crowned night herons nest."},
  {"id":"D1","trails":["D"],"x":1002,"n":1337,"name":"Whalers Cove","desc":"A sheltered cove on the north side of the reserve. Portuguese whalers worked here from 1862 to 1879, and it is one of the two coves where diving is allowed."},
  {"id":"D2","trails":["D"],"x":-867,"n":1805,"name":"Big Dome","desc":"A rounded hill above the north shore with a viewpoint over the coves."},
  {"id":"D3","trails":["D"],"x":-1538,"n":1276,"name":"Old Veteran cypress","desc":"A Monterey cypress growing on the rock above the water near the west end of the North Shore Trail. The paved stretch from the Sea Lion Point lot to here is wheelchair accessible."},
- {"id":"D4","trails":["D"],"x":-1644,"n":742,"name":"Cypress Grove trailhead","desc":"The North Shore Trail ends near the Cypress Grove and Sea Lion Point parking areas, 1.4 miles from Whalers Cove."},
  {"id":"E1","trails":["E"],"x":1090,"n":723,"name":"Whalers Cabin","desc":"A small wood cabin built in the 1850s for Chinese fishermen, later used by Japanese fishermen. It is the only building of its era kept at Point Lobos and is now a museum (9 AM to 5 PM, as staffing permits)."},
  {"id":"E2","trails":["E"],"x":2182,"n":1881,"name":"Granite Point","desc":"The end of the trail, on the bluff past Carmelo Meadow, with a view of Moss Cove."}];
-const ORDER={"A":["A1","A2","A3"],"B":["B1","B2"],"C":["C1","C2","C3"],"D":["D1","D2","D3","D4"],"E":["E1","E2"]};
+const ORDER={"A":["A1","A2","A3"],"B":["1","B1"],"C":["C1","C2","C3"],"D":["D1","D2","D3","1"],"E":["E1","E2"]};
 const SPECIES={
  poppy:{name:"California poppy",latin:"Eschscholzia californica",color:"#F28A1E",shape:"cup",bloom:[2,3,4,5],sum:"The state flower. Silky orange cups that open in sun and fold shut on cloudy days and at night. Grows in open, grassy patches.",rule:(d,e,g,s)=>e>15&&s>-0.05&&d>150&&g<0.6},
  seabuck:{name:"Seaside buckwheat",latin:"Eriogonum latifolium",color:"#F3E3E6",shape:"dome",bloom:[5,6,7,8,9],sum:"A low, woolly-leaved buckwheat of coastal bluffs, with round heads of white to pink flowers.",rule:(d,e,g,s)=>e>15&&d>80},
@@ -1133,7 +1132,7 @@ function renderPanel(){let h="";const {ws,fs}=speciesHere();
     h=`<div><div class="eyebrow">All trails</div><h2>Cypress headlands and coves south of Carmel</h2></div>
     <p>Point Lobos State Natural Reserve is a granite headland on the Monterey coast, with one of only two native groves of Monterey cypress and coves full of sea lions, harbor seals and sea otters. A goes out to Sea Lion Point, B loops the Cypress Grove, C follows the bluff to the Bird Island overlook, D runs the North Shore cliffs from Whalers Cove, and E goes from Whalers Cabin to Granite Point. Pick a trail to focus the model; click anything on it for a quick note.</p>
     <div class="cards">${TRAILS.map(T=>`<button class="tcard" data-go="${T.id}"><span class="bd t" style="--c:var(${T.color})">${T.id}</span><span class="tn">${T.name}</span><span class="tm">${T.official} mi ${T.unit} · ↑ ${r10(T.gain)} ft · ${T.level}</span>${spark(T,70,26)}</button>`).join("")}</div>
-    <div><h3>How the numbers work</h3><p class="note">Each stop here is on one trail only, so stops are lettered by trail: C2 is the second stop on Trail C.</p></div>
+    <div><h3>How the numbers work</h3><p class="note">Plain numbers mark spots more than one trail passes, like the Cypress Grove trailhead. Lettered stops belong to one trail: C2 is the second stop on Trail C.</p></div>
     <div><h3>Wildlife at Point Lobos</h3>${wildList(ws)}</div>
     <div><h3>Flowers on the model</h3>${floraList(fs)}</div>
     <p class="note">Point Lobos State Natural Reserve, Highway 1, three miles south of Carmel. Open 8 AM to 5 PM, last entry 4:30 PM; $10 per vehicle. No dogs anywhere in the reserve. Stay 50 yards from seals and sea lions. Terrain from USGS elevation data, stylized; not for navigation.</p>`;
@@ -1200,7 +1199,7 @@ $("#zin").onclick=()=>goal.zoom=Math.min(30,goal.zoom*1.3);$("#zout").onclick=()
 $("#zfit").onclick=()=>{goal.az=VIEWAZ[view];goal.el=view==="all"?0.58:0.66;fitGoal();};
 const tog=(id,fn)=>$(id).addEventListener("click",e=>{const v=fn();e.currentTarget.setAttribute("aria-pressed",String(v));applyVisibility();});
 tog("#tgTopo",()=>topoOn=!topoOn);tog("#tgBase",()=>baseOn=!baseOn);tog("#tgTrees",()=>treesOn=!treesOn);tog("#tgAnimals",()=>animalsOn=!animalsOn);tog("#tgFlowers",()=>flowersOn=!flowersOn);
-addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey)return;const k={"0":"all","1":"A","2":"B","3":"C",Escape:"esc"}[e.key];if(!k)return;if(k==="esc"){if(cardItem){closeCard();return;}select("all");}else select(k);});
+addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey)return;const k={"0":"all","1":"A","2":"B","3":"C","4":"D","5":"E",Escape:"esc"}[e.key];if(!k)return;if(k==="esc"){if(cardItem){closeCard();return;}select("all");}else select(k);});
 function resize(){const W=stage.clientWidth,Hh=stage.clientHeight;if(!W||!Hh)return;renderer.setSize(W,Hh,false);const a=W/Hh;cam.left=-VIEW*a/2;cam.right=VIEW*a/2;cam.top=VIEW/2;cam.bottom=-VIEW/2;}
 new ResizeObserver(()=>{resize();fitGoal();}).observe(stage);
 
