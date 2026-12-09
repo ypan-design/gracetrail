@@ -349,7 +349,7 @@ function rot(m,x,y,z){m.rotation.set(x,y,z);if(m.userData.hull)m.userData.hull.r
 /* tile & organic boundary */
 const C={x0:-12000,x1:11000,n0:-12000,n1:9500,ve:3.0};
 const LMCLEAR=[[-6600, -5560, 1300], [5950, 4900, 900]];const lmClear=(x,n)=>LMCLEAR.some(([a,b,r])=>Math.hypot(x-a,n-b)<r);
-const LMFALLS=[{"x0": -6690, "n0": -5545, "e0": 747, "x1": -6420, "n1": -5640, "e1": 587, "w": 420, "wx": 1.5, "R": 480, "cols": 27, "arc": 68, "taper": 0.1, "out": 0.08, "rock": ["#7A5638", "#8C6442", "#6B4B31", "#94704E"], "moss": "#5F7F45"}, {"x0": 5860, "n0": 5235, "e0": 649, "x1": 6120, "n1": 5360, "e1": 589, "w": 240, "wx": 1.6, "R": 220, "cols": 13, "arc": 60, "taper": 0.2, "out": 0.15, "rock": ["#7A5638", "#8C6442", "#6B4B31"], "moss": "#5F7F45"}, {"x0": 5900, "n0": 4440, "e0": 662, "x1": 6160, "n1": 4560, "e1": 602, "w": 240, "wx": 1.6, "R": 220, "cols": 13, "arc": 60, "taper": 0.2, "out": 0.15, "rock": ["#7A5638", "#8C6442", "#6B4B31"], "moss": "#5F7F45"}];
+const LMFALLS=[{"x0": -6690, "n0": -5545, "e0": 747, "x1": -6420, "n1": -5640, "e1": 587, "w": 520, "wx": 1.6, "R": 420, "cols": 21, "arc": 55, "taper": 0.1, "out": 0.3, "rock": ["#7A5638", "#8C6442", "#6B4B31", "#94704E"], "moss": "#5F7F45"}, {"x0": 5860, "n0": 5235, "e0": 649, "x1": 6120, "n1": 5360, "e1": 589, "w": 240, "wx": 1.6, "R": 220, "cols": 13, "arc": 60, "taper": 0.2, "out": 0.15, "rock": ["#7A5638", "#8C6442", "#6B4B31"], "moss": "#5F7F45"}, {"x0": 5900, "n0": 4440, "e0": 662, "x1": 6160, "n1": 4560, "e1": 602, "w": 240, "wx": 1.6, "R": 220, "cols": 13, "arc": 60, "taper": 0.2, "out": 0.15, "rock": ["#7A5638", "#8C6442", "#6B4B31"], "moss": "#5F7F45"}];
 const w=C.x1-C.x0,d=C.n1-C.n0,cx=(C.x0+C.x1)/2,cn=(C.n0+C.n1)/2,S=100/Math.max(w,d),VE=C.ve;
 function qOf(x,n){return Math.max(Math.abs((x-cx)/(w/2)),Math.abs((n-cn)/(d/2)));}
 const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
@@ -907,7 +907,7 @@ const animals=[];
 const ANIMALS=[
  {k:"bear",at:[-2729,-1242]},
  {k:"deer",path:[1511,-50,1399,971],per:30},
- {k:"deer",path:[-5549,-5751,-6180,-5886],per:28,ph:0.4},
+ {k:"deer",path:[4184,2876,4261,2989],per:28,ph:0.4},
  {k:"fox",at:[3638,2724]},
  {k:"otter",at:[20,-1843]},
  {k:"beaver",at:[-3428,-4650]}
