@@ -474,10 +474,11 @@ const nearTrail=v=>{const i=Math.floor(v.x/1.6),j=Math.floor(v.z/1.6);for(let a=
     const mk=mask(x,n),e=surf(x,n),gx=(surf(x+dx*.5,n)-surf(x-dx*.5,n))/dx,gn=(surf(x,n+dn*.5)-surf(x,n-dn*.5))/dn,g=Math.hypot(gx,gn),south=g>1e-4?gn/g:0;
     const cd=creekDist(x,n);if(cd*S<0.8)continue;
     const cl=fbm(x/900+5,n/900-2);let type=null,p=0;
-    if(mk<0.25){type=tr()<.6?"oak":"conifer";p=0.06;}
-    else if(cd<230){type=tr()<.4?"syc":"oak";p=0.4;}
-    else if(g>1.25)type=null;
-    else{const r0=tr();type=r0<.6?"oak":r0<.78?"syc":r0<.9?"gold":"conifer";p=0.38+cl*.25;}
+    if(mk<0.25){type=null;}
+    else if(cd<230){type=tr()<.5?"syc":"shrub";p=0.25;}
+    else if(g>0.9)type=null;
+    else if(e>6800){type=tr()<.6?"conifer":"oak";p=0.12+cl*.08;}
+    else{type=tr()<.35?"oak":"shrub";p=0.035+cl*.03;}
     if(!type||tr()>p||inst[type].length>420)continue;
     const v=Wv(x,n,e);if(nearTrail(v))continue;
     inst[type].push({v,s:0.8+tr()*0.45,ry:tr()*6.28});
