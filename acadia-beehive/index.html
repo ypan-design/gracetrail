@@ -428,11 +428,13 @@ CANYONS.forEach(cy=>{const pts=[];let done=false;
 const trailPts=[],trailMesh={};
 
 
+/* drape v1: trails follow the faceted terrain (resampled, heights from the surface) */
+function drape(pts){if(!pts||pts.length<2)return pts;const out=[],st=0.3;const hy=(x,z)=>(surf(x/S+cx,-z/S+cn)-base)*S*VE;for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],d=Math.hypot(b.x-a.x,b.z-a.z),k=Math.max(1,Math.ceil(d/st));for(let s=0;s<k;s++){const t=s/k,x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t;out.push(new THREE.Vector3(x,hy(x,z),z));}}const L=pts[pts.length-1];out.push(new THREE.Vector3(L.x,hy(L.x,L.z),L.z));return out;}
 /* elevated trail pipes */
-const PIPE={lift:0.6,r:0.15,edge:0};
-function pipeCurve(pts,lift){const P=[];for(let i=0;i<pts.length;i+=1){const p=pts[i];let y=p.y;for(let k=-2;k<=2;k++){const q=pts[Math.max(0,Math.min(pts.length-1,i+k))];y=Math.max(y,q.y);}P.push(new THREE.Vector3(p.x,y+lift,p.z));}
+const PIPE={lift:0.3,r:0.15,edge:0};
+function pipeCurve(pts,lift){const P=[];for(let i=0;i<pts.length;i+=1){const p=pts[i];let y=p.y;for(let k=-1;k<=1;k++){const q=pts[Math.max(0,Math.min(pts.length-1,i+k))];y=Math.max(y,q.y);}P.push(new THREE.Vector3(p.x,y+lift,p.z));}
   return new THREE.CatmullRomCurve3(P,false,"centripetal");}
-function pipe(pts,r,mat,lift,edgeR,edgeMat){const g=new THREE.Group(),cu=pipeCurve(pts,lift),n=Math.max(8,pts.length*3);
+function pipe(pts,r,mat,lift,edgeR,edgeMat){const g=new THREE.Group(),cu=pipeCurve(pts,lift),n=Math.max(8,Math.round(pts.length*1.5));
   g.add(new THREE.Mesh(new THREE.TubeGeometry(cu,n,r,10,false),mat));
   if(edgeR)g.add(new THREE.Mesh(new THREE.TubeGeometry(cu,n,edgeR,10,false),edgeMat));
   [0,1].forEach(e=>{const t=e?cu.getPoint(1):cu.getPoint(0);const s=new THREE.Mesh(new THREE.SphereGeometry(r,10,8),mat);s.position.copy(t);g.add(s);});
@@ -459,7 +461,7 @@ function METRO(){const lane=0.46,th=0.8,R=4,SP=0.6;
       const ref=g[0],rp=ref===ti?T._perp[i]:TRAILS[ref]._perp[near[ref][0]];
       const o=(g.indexOf(ti)-(g.length-1)/2)*lane;dx[i]=rp[0]*o;dz[i]=rp[1]*o;}
     T.draw=W.map((p,i)=>{let sx=0,sz=0,c=0;for(let k=-R;k<=R;k++){const j=i+k;if(j>=0&&j<n){sx+=dx[j];sz+=dz[j];c++;}}return new THREE.Vector3(p.x+sx/c,p.y,p.z+sz/c);});});}
-TRAILS.forEach(T=>{const pts=T.pts.map(p=>{const v=G(p.x,p.n);trailPts.push(v);return v;});T.world=pts;});METRO();TRAILS.forEach(T=>{const pts=T.draw;
+TRAILS.forEach(T=>{const pts=T.pts.map(p=>{const v=G(p.x,p.n);trailPts.push(v);return v;});T.world=pts;});METRO();TRAILS.forEach(T=>{T.draw=drape(T.draw);});TRAILS.forEach(T=>{const pts=T.draw;
   const c=getComputedStyle(document.documentElement).getPropertyValue(T.color).trim();
   const bright=new THREE.Group();bright.add(pipe(pts,PIPE.r,new THREE.MeshLambertMaterial({color:c,emissive:c,emissiveIntensity:0.18}),PIPE.lift,PIPE.edge,PIPE_EDGE),ribbon(pts,0.42,new THREE.MeshBasicMaterial({color:0x1D2B26,transparent:true,opacity:0.13,side:THREE.DoubleSide,depthWrite:false}),0.06));
   const dim=new THREE.Group();dim.add(pipe(pts,0.11,new THREE.MeshLambertMaterial({color:0xF2ECE0}),PIPE.lift*0.8,0,null));dim.visible=false;
