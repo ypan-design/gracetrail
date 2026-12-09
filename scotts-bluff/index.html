@@ -502,7 +502,7 @@ const nearTrail=v=>{const i=Math.floor(v.x/1.6),j=Math.floor(v.z/1.6);for(let a=
     else if(g>1.15)type=null;
     else{type="shrub";p=0.02+cl*.02;}
     if(!type||tr()>p||inst[type].length>420)continue;
-    const v=Wv(x,n,e);if(nearTrail(v)||lmClear(x,n)||tr()<0.82)continue;
+    const v=Wv(x,n,e);if(nearTrail(v)||lmClear(x,n)||tr()<0.93)continue;
     inst[type].push({v,s:0.8+tr()*0.45,ry:tr()*6.28});
   }
   const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),pv=new THREE.Vector3(),up=new THREE.Vector3(0,1,0),trunks=[];
