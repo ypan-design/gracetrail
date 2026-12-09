@@ -355,6 +355,7 @@ function rot(m,x,y,z){m.rotation.set(x,y,z);if(m.userData.hull)m.userData.hull.r
 
 /* tile & organic boundary */
 const C={x0:-7000,x1:7800,n0:-2450,n1:9600,ve:1.8};
+const LMCLEAR=[[-6404,5714,650],[-10,-120,420]];const lmClear=(x,n)=>LMCLEAR.some(([a,b,r])=>Math.hypot(x-a,n-b)<r);
 const w=C.x1-C.x0,d=C.n1-C.n0,cx=(C.x0+C.x1)/2,cn=(C.n0+C.n1)/2,S=100/Math.max(w,d),VE=C.ve;
 function qOf(x,n){return Math.max(Math.abs((x-cx)/(w/2)),Math.abs((n-cn)/(d/2)));}
 const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
@@ -507,7 +508,7 @@ const nearTrail=v=>{const i=Math.floor(v.x/1.6),j=Math.floor(v.z/1.6);for(let a=
     else if(g>1.15)type=null;
     else{type="shrub";p=0.02+cl*.02;}
     if(!type||tr()>p||inst[type].length>420)continue;
-    const v=Wv(x,n,e);if(nearTrail(v))continue;
+    const v=Wv(x,n,e);if(nearTrail(v)||lmClear(x,n))continue;
     inst[type].push({v,s:0.8+tr()*0.45,ry:tr()*6.28});
   }
   const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),pv=new THREE.Vector3(),up=new THREE.Vector3(0,1,0),trunks=[];
@@ -551,7 +552,7 @@ const flowerGroups={},clusters=[];
       while(got<want&&tries<5000){tries++;const p=T.pts[Math.floor(r()*T.pts.length)];const x=p.x+(r()-.5)*500,n=p.n+(r()-.5)*500;
         if(qOf(x,n)>0.85)continue;
         const e=surf(x,n),gx=(surf(x+40,n)-surf(x-40,n))/80,gn=(surf(x,n+40)-surf(x,n-40))/80,g=Math.hypot(gx,gn),s=g>1e-4?gn/g:0;
-        if(!sp.rule(creekDist(x,n),e,g,s))continue;const v=Wv(x,n,e);if(nearTrail(v))continue;
+        if(!sp.rule(creekDist(x,n),e,g,s))continue;const v=Wv(x,n,e);if(nearTrail(v)||lmClear(x,n))continue;
         const B=new THREE.Matrix4().compose(v,new THREE.Quaternion(),new THREE.Vector3(FS,FS,FS));
         plant(k,(g2,c,m)=>{const key=g2+"|"+c;(buckets[key]||(buckets[key]={g:g2,c,list:[]})).list.push(B.clone().multiply(m));},r);
         clusters.push({k,trail:T.id,x,n,v,dist:distToTrail(T,x,n)});got++;}});
@@ -559,6 +560,47 @@ const flowerGroups={},clusters=[];
     world.add(grp);flowerGroups[T.id]=grp;});
 })();
 
+/* lm2: Griffith Observatory, front (south) toward +z */
+function observatory2(x,n,s,ry){const g=new THREE.Group();g.position.copy(G(x,n));g.rotation.y=ry||0;world.add(g);
+  const box=new THREE.BoxGeometry(1,1,1),cyl=new THREE.CylinderGeometry(1,1,1,24),hemi=new THREE.SphereGeometry(1,24,12,0,Math.PI*2,0,Math.PI/2);
+  const W="#F3EEE3",W2="#E4DDCE",CU="#4F5F5A",CU2="#6E807A",DK="#3B4A47",LAWN="#8DBF6A",PAV="#E9E2D3";
+  // terrace + lawn in front
+  part(g,box,PAV,0,0.06*s,0.15*s,8.2*s,0.12*s,3.4*s,0);
+  part(g,box,LAWN,0,0.13*s,1.25*s,3.0*s,0.04*s,1.3*s,0);
+  // Astronomers Monument: white shaft with an armillary sphere on top
+  part(g,box,W,0,0.75*s,1.25*s,0.16*s,1.3*s,0.16*s,1.08);
+  part(g,box,W,0,0.2*s,1.25*s,0.42*s,0.18*s,0.42*s,1.06);
+  const ring=new THREE.TorusGeometry(1,0.12,6,20);
+  [0,Math.PI/2,Math.PI/4].forEach(a=>{const r=part(g,ring,"#C9A45C",0,1.55*s,1.25*s,0.2*s,0.2*s,0.2*s,0);rot(r,a,a*0.7,0);});
+  // central block + entrance piers
+  part(g,box,W,0,0.55*s,-0.35*s,2.4*s,1.1*s,1.8*s,1.05);
+  part(g,box,W,0,0.75*s,0.62*s,1.0*s,1.5*s,0.35*s,1.05);
+  for(let i=-2;i<=2;i++)part(g,box,W2,i*0.2*s,0.75*s,0.82*s,0.07*s,1.4*s,0.06*s,0);
+  part(g,box,DK,0,0.35*s,0.8*s,0.42*s,0.6*s,0.04*s,0);
+  // big central dome (planetarium) on a drum
+  part(g,cyl,W,0,1.25*s,-0.35*s,1.0*s,0.32*s,1.0*s,1.04);
+  part(g,hemi,CU,0,1.41*s,-0.35*s,1.0*s,0.95*s,1.0*s,1.04);
+  part(g,cyl,CU2,0,2.38*s,-0.35*s,0.12*s,0.12*s,0.12*s,0);
+  // wings with arcades
+  [-1,1].forEach(k=>{
+    part(g,box,W,k*2.25*s,0.38*s,-0.2*s,2.1*s,0.76*s,1.0*s,1.05);
+    for(let i=0;i<5;i++)part(g,box,DK,k*(1.45+i*0.38)*s,0.36*s,0.31*s,0.2*s,0.4*s,0.03*s,0);
+    // end towers with telescope domes
+    part(g,box,W,k*3.55*s,0.62*s,-0.2*s,1.05*s,1.24*s,1.05*s,1.05);
+    part(g,box,W2,k*3.55*s,1.27*s,-0.2*s,1.12*s,0.08*s,1.12*s,0);
+    part(g,cyl,W,k*3.55*s,1.42*s,-0.2*s,0.45*s,0.24*s,0.45*s,1.04);
+    part(g,hemi,CU,k*3.55*s,1.54*s,-0.2*s,0.45*s,0.45*s,0.45*s,1.04);
+    part(g,box,DK,k*3.55*s,0.75*s,0.33*s,0.12*s,0.7*s,0.03*s,0);
+  });
+  return g;}
+function antenna2(x,n,h){/*lm2*/const p=G(x,n);const g=new THREE.Group();g.position.copy(p);world.add(g);
+  const cyl=new THREE.CylinderGeometry(1,1,1,6),box=new THREE.BoxGeometry(1,1,1);
+  part(g,box,"#D9D4C8",0.9,0.35,0.5,1.6,0.7,1.0,1.06);part(g,box,"#C8C2B5",-0.8,0.25,-0.4,1.0,0.5,0.8,1.06);
+  const H=h*2.4,R="#C2412D",Wt="#F2F0EA";
+  [[-.35,-.35],[.35,-.35],[.35,.35],[-.35,.35]].forEach(([a,b])=>{const m=part(g,cyl,"#8E948F",a*0.6,H/2,b*0.6,0.05,H,0.05,0);rot(m,-b*0.04,0,a*0.04);});
+  for(let i=0;i<6;i++){const y=H*(i+0.5)/6,w=0.55*(1-0.35*i/6);part(g,box,i%2?R:Wt,0,y,0,w,0.12,w,0);}
+  part(g,cyl,"#8E948F",0,H+0.5,0,0.04,1.0,0.04,0);
+  return g;}
 /* ================= landmarks + waterfall ================= */
 const anim={};
 (function(){
@@ -580,13 +622,13 @@ const anim={};
     [-1.1,1.1].forEach(dx=>part(world,new THREE.SphereGeometry(1,10,6,0,Math.PI*2,0,Math.PI/2),"#B8C2C4",p.x+dx*s,p.y+1.4*s,p.z,0.45*s,0.45*s,0.45*s,1.05));}
   function rock(x,n,s,c){const p=G(x,n);part(world,ico,c||PAL.stone,p.x,p.y+0.4*s,p.z,1.3*s,0.9*s,1.1*s);}
   gate(-1948,-2071,0.3);gate(49,624,1.5);gate(-4534,1448,0.7);
-  dome(-10,-120,0.9);
+  observatory2(-10,-120,2.0,0);
   // Hollywood Sign: drawn by landmark.py (letters on the true east-west line, facing south)
   bench(641,3949,0.6);bench(-711,-36,2.4);bench(-183,3556,0.2);
   // Captain's Roost palms
   [[0,0],[60,-50],[120,-100],[-60,50]].forEach(([dx,dn],i)=>palm(-476+dx-60,3412+dn+20,3.4+(i%2)*0.5,i));
   // Mount Lee antenna
-  tower(-6104,5964,2.6,"#D9D4C8");   // Mount Lee antenna compound, NE of the sign (checked on satellite imagery)
+  antenna2(-6104,5964,2.6);   // Mount Lee antenna compound, NE of the sign (checked on satellite imagery)
 
   anim.water=anim.water||{fallTex:{offset:{y:0}},rings:[],mist:[]};
 })();
@@ -637,13 +679,28 @@ const LMS=[];const LMPHOTOS={"hwsign": [{"f": "../photos/pl_griffith_c5_1.jpg", 
   function letterTex2(ch,fill,stroke){const cv=document.createElement("canvas");cv.width=128;cv.height=192;const x=cv.getContext("2d");
     x.font="900 190px Helvetica, Arial, sans-serif";x.textAlign="center";x.textBaseline="middle";x.lineWidth=14;x.lineJoin="round";x.strokeStyle=stroke;x.fillStyle=fill;
     x.save();x.translate(64,100);x.scale(0.8,1);x.strokeText(ch,0,0);x.fillText(ch,0,0);x.restore();const t=new THREE.CanvasTexture(cv);t.anisotropy=4;return t;}
-  function signOnSlope(L){/*sign3d*/const ks=3.0,k=L.s,wd=30*S*ks*1.15,ht=45*S*VE*k*0.8,dp=Math.max(0.3,wd*0.22),N=8,TF={},TS={};
-    "HOLLYWOOD".split("").forEach((ch,i)=>{const lx=L.x+(i-4)*39*ks,ln=L.n;const p=G(lx,ln);
-      TF[ch]=TF[ch]||letterTex(ch);TS[ch]=TS[ch]||letterTex2(ch,"#B9B6AD","#9C998F");
-      const g=new THREE.Group();g.position.set(p.x,p.y+ht*0.55,p.z);g.rotation.x=-0.3;world.add(g);
-      for(let j=N;j>=0;j--){const m=new THREE.Mesh(new THREE.PlaneGeometry(wd,ht),new THREE.MeshBasicMaterial({map:j?TS[ch]:TF[ch],transparent:true,alphaTest:0.3,side:THREE.DoubleSide}));m.position.z=-dp*j/N;m.position.y=-dp*0.15*j/N;g.add(m);}
-      [-0.27,0.27].forEach(o=>add(world,cyl,"#6F766F",p.x+o*wd,p.y+ht*0.38,p.z-dp-0.12*ht,0.07,ht*0.85,0.07));
-      add(world,box,"#6F766F",p.x,p.y+ht*0.5,p.z-dp-0.12*ht,wd*0.6,0.07,0.07);add(world,box,"#6F766F",p.x,p.y+ht*0.15,p.z-dp-0.12*ht,wd*0.6,0.07,0.07);});}
+  function signOnSlope(L){/*sign4*/const ks=3.0,sp=39*ks,k=L.s,ht=45*S*VE*k*0.62,wd=sp*S*0.78;
+    const P=(a)=>a.map(([x,y])=>new THREE.Vector2(x,y));
+    const shp=pts=>new THREE.Shape(P(pts));
+    const SH={
+      H:()=>shp([[-.5,-.7],[-.22,-.7],[-.22,-.12],[.22,-.12],[.22,-.7],[.5,-.7],[.5,.7],[.22,.7],[.22,.14],[-.22,.14],[-.22,.7],[-.5,.7]]),
+      L:()=>shp([[-.45,-.7],[.45,-.7],[.45,-.44],[-.17,-.44],[-.17,.7],[-.45,.7]]),
+      Y:()=>shp([[-.14,-.7],[.14,-.7],[.14,-.02],[.52,.7],[.22,.7],[0,.27],[-.22,.7],[-.52,.7],[-.14,-.02]]),
+      W:()=>shp([[-.6,.7],[-.38,-.7],[-.16,-.7],[0,-.2],[.16,-.7],[.38,-.7],[.6,.7],[.34,.7],[.25,-.12],[.11,.32],[-.11,.32],[-.25,-.12],[-.34,.7]]),
+      O:()=>{const s=new THREE.Shape();s.absellipse(0,0,.5,.7,0,Math.PI*2,false);const h=new THREE.Path();h.absellipse(0,0,.23,.43,0,Math.PI*2,true);s.holes.push(h);return s;},
+      D:()=>{const s=new THREE.Shape();s.moveTo(-.48,-.7);s.lineTo(-.02,-.7);s.absellipse(-.02,0,.5,.7,-Math.PI/2,Math.PI/2,false);s.lineTo(-.48,.7);s.lineTo(-.48,-.7);
+        const h=new THREE.Path();h.moveTo(-.2,-.44);h.lineTo(-.04,-.44);h.absellipse(-.04,0,.24,.44,-Math.PI/2,Math.PI/2,false);h.lineTo(-.2,.44);h.lineTo(-.2,-.44);s.holes.push(h);return s;}};
+    const GEO={};const WH=new THREE.MeshLambertMaterial({color:0xFFFFFF,emissive:0x3a3a3a}),OUT=new THREE.LineBasicMaterial({color:0x1D2B26,transparent:true,opacity:0.7});
+    const STEEL="#5E655F";const jit=[0.0,0.35,-0.2,0.5,0.1,-0.3,0.4,-0.1,0.25];
+    "HOLLYWOOD".split("").forEach((ch,i)=>{const lx=L.x+(i-4)*sp,ln=L.n+jit[i]*12;const p=G(lx,ln);
+      GEO[ch]=GEO[ch]||new THREE.ExtrudeGeometry(SH[ch](),{depth:0.09,bevelEnabled:false,curveSegments:20});
+      const g=new THREE.Group();g.position.set(p.x,p.y+ht*0.62+jit[i]*ht*0.08,p.z);g.rotation.x=-0.18;world.add(g);
+      const m=new THREE.Mesh(GEO[ch],WH);m.scale.set(wd,ht/1.4,wd);g.add(m);
+      const e=new THREE.LineSegments(new THREE.EdgesGeometry(GEO[ch],20),OUT);e.scale.copy(m.scale);g.add(e);
+      // steel scaffold behind each letter, down to the slope
+      [-0.32,0.32].forEach(o=>add(world,new THREE.CylinderGeometry(1,1,1,6),STEEL,p.x+o*wd,p.y+ht*0.36,p.z-0.35*wd,0.035*wd,ht*0.9,0.035*wd));
+      add(world,box,STEEL,p.x,p.y+ht*0.55,p.z-0.36*wd,wd*0.75,0.03*wd,0.03*wd);
+      add(world,box,STEEL,p.x,p.y+ht*0.2,p.z-0.36*wd,wd*0.75,0.03*wd,0.03*wd);});}
   const bearing=(dx,dn)=>["north","northeast","east","southeast","south","southwest","west","northwest"][Math.round(((Math.atan2(dx,dn)*180/Math.PI)+360)%360/45)%8];
   const LMDATA=[{"id": "hwsign", "name": "Hollywood Sign", "short": "Hollywood Sign", "desc": "Put up in 1923 as an ad for the Hollywoodland housing tract. The letters are 45 ft tall and the sign is about 350 ft long. A fence keeps hikers off the slope; Trail C ends just above it on Mount Lee.", "type": "sign", "x": -6404, "n": 5714, "s": 3.0, "theta": 0, "elev": 1581}];
   LMDATA.forEach(L=>{

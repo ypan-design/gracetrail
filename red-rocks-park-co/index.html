@@ -606,14 +606,30 @@ const anim={};
       if(nx*ox+ny*oy+nz*oz<0){const k=idx[t+1];idx[t+1]=idx[t+2];idx[t+2]=k;}}
     let geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setIndex(idx);geo=geo.toNonIndexed();geo.computeVertexNormals();
     const m=part(world,geo,rk.h>300?"#B9563B":"#C4644A",c0.x,c0.y,c0.z,1,1,1,1.02);});
-  // Red Rocks Amphitheatre (opened 1941): stage at the east end, stone rows climbing west between Ship Rock and Creation Rock (exaggerated)
-  {const ys=G(150,-40).y,yt=G(-400,-40).y,top=Math.max(yt,ys+1.6),X=x=>-120+(x+120)*1.25;
-   for(let i=0;i<11;i++){const x=110-i*50,L=(130+i*12),q=G(X(x),-40),y=Math.max(ys+(top-ys)*i/10+0.3,q.y+0.35);
-     part(world,box,i%2?"#E6D8BE":"#D9C8A8",q.x,y-0.7,q.z,0.34,1.4,L*S,1.04);
-     part(world,box,"#A3442E",q.x+0.12,y+0.03,q.z,0.08,0.06,L*S*0.92,0);}
-   const s=G(X(165),-40),sy=Math.max(ys,s.y)+0.1;part(world,box,"#8E8A84",s.x,sy,s.z,1.0,0.5,2.2,1.04);
-   [-1.0,1.0].forEach(dz=>part(world,box,"#3B3B3B",s.x+0.3,sy+1.0,s.z+dz,0.14,1.8,0.14,0));
-   part(world,box,"#2F2F33",s.x+0.1,sy+1.95,s.z,1.3,0.14,2.4,1.04);}
+  // Red Rocks Amphitheatre (opened 1941), lm2: fan of curved stone rows climbing west from the stage between Ship Rock and Creation Rock, black stage roof, upper plaza (exaggerated)
+  {const ys=G(150,-40).y,yt=G(-420,-40).y,top=Math.max(yt,ys+3.2),X=x=>-120+(x+120)*1.25,NR=22;
+   for(let i=0;i<NR;i++){const x=110-i*26,half=(90+i*7)/2,cx0=X(x),y0=ys+0.4+(top-ys)*i/(NR-1);
+     const segs=7;for(let k=0;k<segs;k++){const t0=-1+2*k/segs,t1=-1+2*(k+1)/segs,tm=(t0+t1)/2;
+       const bow=-(tm*tm)*18;const q=G(cx0+bow,-40+tm*half);const yy=Math.max(y0,q.y+0.3);
+       const seg=part(world,box,(i%2?"#F0E6D2":"#CDB894"),q.x,yy-0.6,q.z,0.42,1.2,(t1-t0)*half*S*1.02,1.03);
+       rot(seg,0,Math.atan2(36*tm*half*(t1-t0)/2,(t1-t0)*half)*0.0+(-tm*0.35),0);
+       if(k===1||k===segs-2)part(world,box,"#9C8E78",q.x,yy+0.02,q.z,0.44,0.05,0.08*half*S,0);}
+   }
+   // side walls of the seating bowl
+
+   // stage deck, back wall and the big black roof on four posts
+   const s=G(X(175),-40),sy=Math.max(ys,s.y)+0.05;
+   part(world,box,"#5A5652",s.x,sy,s.z,1.3,0.5,2.4,1.04);
+   
+   [[-0.6,-1.15],[-0.6,1.15],[0.75,-1.15],[0.75,1.15]].forEach(([dx,dz])=>part(world,box,"#2B2B2E",s.x+dx,sy+1.1,s.z+dz,0.1,2.2,0.1,0));
+   const rf=part(world,box,"#1F1F22",s.x+0.05,sy+2.25,s.z,1.8,0.16,2.6,1.04);rot(rf,0,0,-0.1);
+   for(let k=-2;k<=2;k++)part(world,box,"#F2E3A8",s.x-0.55,sy+2.08,s.z+k*0.5,0.07,0.07,0.07,0);
+   // speaker towers each side
+   [-1.5,1.5].forEach(dz=>part(world,box,"#2B2B2E",s.x-0.4,sy+0.8,s.z+dz,0.3,1.6,0.3,1.04));
+   // upper plaza and the Visitor Center tucked into the slope at the top of the rows
+   const u=G(X(110-NR*26)-30,-40),uy=Math.max(top,u.y)+0.2;
+   part(world,box,"#D9CBB0",u.x,uy,u.z,2.4,0.25,(60+NR*5.5)*S*1.05,1.03);
+   part(world,box,"#C98C6A",u.x-1.2,uy+0.6,u.z,1.0,1.0,(60+NR*5.5)*S*0.6,1.05);}
   {const q=G(689,-570);part(world,box,"#D8B48C",q.x,q.y+0.45,q.z,1.6,0.9,1.0,1.05);part(world,box,"#D2AC82",q.x-0.35,q.y+1.15,q.z,0.9,0.5,0.8,1.05);
    for(let i=0;i<5;i++)part(world,cyl,"#6B4F3A",q.x-0.7+i*0.35,q.y+0.85,q.z+0.52,0.04,0.04,0.25,0);}
   {const q=G(250,2440);part(world,box,"#B9A58A",q.x,q.y+0.45,q.z,0.5,0.9,0.35,1.06);part(world,box,"#8C7A62",q.x,q.y+0.95,q.z,0.62,0.12,0.45,1.06);
