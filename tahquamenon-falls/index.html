@@ -348,7 +348,8 @@ function rot(m,x,y,z){m.rotation.set(x,y,z);if(m.userData.hull)m.userData.hull.r
 
 /* tile & organic boundary */
 const C={x0:-12000,x1:11000,n0:-12000,n1:9500,ve:3.0};
-const LMFALLS=[{"x0": -6690, "n0": -5545, "e0": 677, "x1": -6570, "n1": -5585, "e1": 629, "w": 200, "wx": 1.5, "R": 190, "cols": 25, "arc": 68, "taper": 0.1, "out": 0.08, "rock": ["#7A5638", "#8C6442", "#6B4B31", "#94704E"], "moss": "#5F7F45"}, {"x0": 5860, "n0": 5235, "e0": 625, "x1": 5990, "n1": 5300, "e1": 611, "w": 110, "wx": 1.6, "R": 90, "cols": 13, "arc": 60, "taper": 0.2, "out": 0.15, "rock": ["#7A5638", "#8C6442", "#6B4B31"], "moss": "#5F7F45"}, {"x0": 5900, "n0": 4440, "e0": 638, "x1": 6040, "n1": 4500, "e1": 624, "w": 120, "wx": 1.6, "R": 90, "cols": 13, "arc": 60, "taper": 0.2, "out": 0.15, "rock": ["#7A5638", "#8C6442", "#6B4B31"], "moss": "#5F7F45"}];
+const LMCLEAR=[[-6600, -5560, 1300], [5950, 4900, 900]];const lmClear=(x,n)=>LMCLEAR.some(([a,b,r])=>Math.hypot(x-a,n-b)<r);
+const LMFALLS=[{"x0": -6690, "n0": -5545, "e0": 677, "x1": -6420, "n1": -5640, "e1": 629, "w": 420, "wx": 1.5, "R": 480, "cols": 27, "arc": 68, "taper": 0.1, "out": 0.08, "rock": ["#7A5638", "#8C6442", "#6B4B31", "#94704E"], "moss": "#5F7F45"}, {"x0": 5860, "n0": 5235, "e0": 625, "x1": 6120, "n1": 5360, "e1": 611, "w": 240, "wx": 1.6, "R": 220, "cols": 13, "arc": 60, "taper": 0.2, "out": 0.15, "rock": ["#7A5638", "#8C6442", "#6B4B31"], "moss": "#5F7F45"}, {"x0": 5900, "n0": 4440, "e0": 638, "x1": 6160, "n1": 4560, "e1": 624, "w": 240, "wx": 1.6, "R": 220, "cols": 13, "arc": 60, "taper": 0.2, "out": 0.15, "rock": ["#7A5638", "#8C6442", "#6B4B31"], "moss": "#5F7F45"}];
 const w=C.x1-C.x0,d=C.n1-C.n0,cx=(C.x0+C.x1)/2,cn=(C.n0+C.n1)/2,S=100/Math.max(w,d),VE=C.ve;
 function qOf(x,n){return Math.max(Math.abs((x-cx)/(w/2)),Math.abs((n-cn)/(d/2)));}
 const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
@@ -502,7 +503,7 @@ const nearTrail=v=>{const i=Math.floor(v.x/1.6),j=Math.floor(v.z/1.6);for(let a=
     else if(g>1.25)type=null;
     else{const r0=tr();type=r0<.6?"oak":r0<.78?"syc":r0<.9?"gold":"conifer";p=0.38+cl*.25;}
     if(!type||tr()>p||inst[type].length>420)continue;
-    const v=Wv(x,n,e);if(nearTrail(v))continue;
+    const v=Wv(x,n,e);if(nearTrail(v)||lmClear(x,n))continue;
     inst[type].push({v,s:0.8+tr()*0.45,ry:tr()*6.28});
   }
   const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),pv=new THREE.Vector3(),up=new THREE.Vector3(0,1,0),trunks=[];
@@ -546,7 +547,7 @@ const flowerGroups={},clusters=[];
       while(got<want&&tries<5000){tries++;const p=T.pts[Math.floor(r()*T.pts.length)];const x=p.x+(r()-.5)*500,n=p.n+(r()-.5)*500;
         if(qOf(x,n)>0.85)continue;
         const e=surf(x,n),gx=(surf(x+40,n)-surf(x-40,n))/80,gn=(surf(x,n+40)-surf(x,n-40))/80,g=Math.hypot(gx,gn),s=g>1e-4?gn/g:0;
-        if(!sp.rule(creekDist(x,n),e,g,s))continue;const v=Wv(x,n,e);if(nearTrail(v))continue;
+        if(!sp.rule(creekDist(x,n),e,g,s))continue;const v=Wv(x,n,e);if(nearTrail(v)||lmClear(x,n))continue;
         const B=new THREE.Matrix4().compose(v,new THREE.Quaternion(),new THREE.Vector3(FS,FS,FS));
         plant(k,(g2,c,m)=>{const key=g2+"|"+c;(buckets[key]||(buckets[key]={g:g2,c,list:[]})).list.push(B.clone().multiply(m));},r);
         clusters.push({k,trail:T.id,x,n,v,dist:distToTrail(T,x,n)});got++;}});
