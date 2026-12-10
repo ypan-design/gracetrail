@@ -571,19 +571,19 @@ const anim={};
    const dx=p0.x-t0.x,dz=p0.z-t0.z,L=Math.hypot(dx,dz)||1;const g=new THREE.Group();g.position.set(t0.x,yb,t0.z);g.rotation.y=Math.atan2(dx/L,dz/L);world.add(g);
    const H=yt-yb,k=o.wx||3,W=Math.max(0.35,o.w*S*k),R=Math.max(W*0.75,(o.R||o.w)*S*k*0.7),N=o.cols||15,arc=(o.arc||150)*Math.PI/180;
    const hex=new THREE.CylinderGeometry(1,1,1,6),rc=o.rock||["#3F4441","#4B514D","#565C57","#474C48"];const cw=Math.max(0.14,R*arc/(N-1)*0.62);
-   for(let i=0;i<N;i++){const a=-arc/2+arc*i/(N-1),cx=Math.sin(a)*R,cz=R-Math.cos(a)*R,hh=H*(1.06-0.22*Math.abs(a)/(arc/2))+((i*37)%5-2)*0.03*H;
+   for(let i=0;i<N;i++){const a=-arc/2+arc*i/(N-1),cx=Math.sin(a)*R,cz=R-Math.cos(a)*R,hh=H*(1.08-0.5*Math.pow(Math.abs(a)/(arc/2),1.5))+((i*37)%5-2)*0.03*H;
      part(g,hex,rc[i%rc.length],cx,hh/2-0.3,cz-cw*0.6,cw,hh+0.6,cw,1.02);part(g,hex,o.moss||"#6E8F4E",cx,hh-0.28,cz-cw*0.6,cw*1.03,0.12,cw*1.03,0);}
    const wt=new THREE.MeshBasicMaterial({color:0xF4FBFF,side:THREE.DoubleSide}),wb=new THREE.MeshBasicMaterial({color:0x9FD4EA,side:THREE.DoubleSide});
    const segs=o.curtain?Math.max(3,Math.round(N*0.6)):1;
    for(let s=0;s<segs;s++){const a=segs===1?0:-arc*0.36+arc*0.72*s/(segs-1),cx=Math.sin(a)*(R-cw*0.1),cz=R-Math.cos(a)*(R-cw*0.1),ww=segs===1?W:Math.min(W/segs*1.25,R*arc*0.8/segs);
-     const hh=segs===1?H:H*(0.9-0.15*Math.abs(a)/(arc/2));const back=new THREE.Mesh(new THREE.PlaneGeometry(ww*1.12,hh),wb);back.position.set(cx,hh/2,cz+0.02);back.rotation.y=-a;g.add(back);
-     const fr=new THREE.Mesh(new THREE.PlaneGeometry(ww,hh),fallMat);fr.position.set(cx,hh/2,cz+0.08);fr.rotation.y=-a;fr.renderOrder=2;g.add(fr);
-     for(let m=0;m<3;m++)part(g,new THREE.SphereGeometry(1,10,8),"#FFFFFF",cx+(m-1)*ww*0.3,0.25+m*0.12,cz+0.4+m*0.15,ww*0.35+0.2,0.3+0.1*m,ww*0.3+0.2,0);}
+     const hh=segs===1?H:H*(0.9-0.15*Math.abs(a)/(arc/2));const back=new THREE.Mesh(new THREE.PlaneGeometry(ww*1.12,hh),wb);back.position.set(cx,hh/2,cz+cw*0.45+0.06);back.rotation.y=-a;g.add(back);
+     const fr=new THREE.Mesh(new THREE.PlaneGeometry(ww,hh),fallMat);fr.position.set(cx,hh/2,cz+cw*0.45+0.12);fr.rotation.y=-a;fr.renderOrder=2;g.add(fr);
+     for(let m=0;m<3;m++)part(g,new THREE.SphereGeometry(1,10,8),"#FFFFFF",cx+(m-1)*ww*0.3,0.25+m*0.12,cz+cw*0.5+0.4+m*0.15,ww*0.35+0.2,0.3+0.1*m,ww*0.3+0.2,0);}
    part(g,new THREE.CylinderGeometry(1,1,0.08,28),"#7CC3D6",0,0.06,R*0.95,R*0.95,1,R*0.85,1.03,false);
    return g;}
 
   // Palouse Falls: one free plunge of about 200 ft from a notch in dark columnar basalt into a round bowl-shaped pool
-  gtFall({x:975,n:-195,px:800,pn:-250,h:200,w:40,wx:2.5,R:150,arc:200,cols:19,rock:["#2F2C29","#3A3632","#45403A","#34302C"],moss:"#8F8A5C"});
+  gtFall({x:975,n:-195,px:800,pn:-250,h:200,w:40,wx:3.5,R:150,arc:150,cols:15,rock:["#2F2C29","#3A3632","#45403A","#34302C"],moss:"#8F8A5C"});
   // Fryxell Overlook shelter: small roof on posts at the highest viewpoint
   {const v=G(-190,-596,0);const g=new THREE.Group();g.position.copy(v);world.add(g);
    [[-0.6,-0.4],[0.6,-0.4],[-0.6,0.4],[0.6,0.4]].forEach(([a,b])=>part(g,box,"#6B5A48",a,0.45,b,0.08,0.9,0.08,0));
@@ -923,7 +923,7 @@ const STOP={};STOPS.forEach(s=>{s.v=G(s.x,s.n,0.6);STOP[s.id]=s;});
 function viewPoints(v){
   if(v==="all"){const p=[];boundary.forEach((b,i)=>{const X=(b.x-cx)*S,Z=-(b.n-cn)*S;p.push(new THREE.Vector3(X,-BAND-BASEH,Z),new THREE.Vector3(X,0,Z));});p.push(new THREE.Vector3(0,MAXY*0.8,0));return p;}
   const T=TR[v],p=[];T.world.forEach((q,i)=>{if(i%3===0)p.push(q.clone(),q.clone().add(new THREE.Vector3(0,3,0)));});ORDER[v].forEach(id=>p.push(STOP[id].v.clone()));return p;}
-const VIEWAZ={"all":0.9,"A":0.9,"B":0.9};
+const VIEWAZ={"all":4.0,"A":4.0,"B":4.0};
 function fitFor(v,az,el){
   const W=stage.clientWidth,Hh=stage.clientHeight,m=margins();
   const fwd=dirOf(az,el).negate(),right=new THREE.Vector3().crossVectors(fwd,new THREE.Vector3(0,1,0)).normalize(),up=new THREE.Vector3().crossVectors(right,fwd).normalize();
