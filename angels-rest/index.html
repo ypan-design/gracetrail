@@ -630,13 +630,13 @@ const anim={};
    for(let s=0;s<segs;s++){const a=segs===1?0:-arc*0.36+arc*0.72*s/(segs-1),cx=Math.sin(a)*(R-cw*0.1),cz=R-Math.cos(a)*(R-cw*0.1),ww=segs===1?W:R*arc*0.72/(segs-1)*0.9;
      const hh=segs===1?H:H*(0.9-0.15*Math.abs(a)/(arc/2));const back=new THREE.Mesh(new THREE.PlaneGeometry(ww*1.12,hh),wb);back.position.set(cx,hh/2,cz+cw*0.45+0.06);back.rotation.y=-a;g.add(back);
      const fr=new THREE.Mesh(new THREE.PlaneGeometry(ww,hh),fallMat);fr.position.set(cx,hh/2,cz+cw*0.45+0.12);fr.rotation.y=-a;fr.renderOrder=2;g.add(fr);
-     for(let m=0;m<3;m++)part(g,new THREE.SphereGeometry(1,10,8),"#FFFFFF",cx+(m-1)*ww*0.3,0.25+m*0.12,cz+cw*0.5+0.4+m*0.15,ww*0.35+0.2,0.3+0.1*m,ww*0.3+0.2,0);}
+     {const ms=Math.min(1,H/3);for(let m=0;m<3;m++)part(g,new THREE.SphereGeometry(1,10,8),"#FFFFFF",cx+(m-1)*ww*0.3,(0.25+m*0.12)*ms,cz+cw*0.5+(0.4+m*0.15)*ms,(ww*0.35+0.2)*ms,(0.3+0.1*m)*ms,(ww*0.3+0.2)*ms,0);}}
    part(g,new THREE.CylinderGeometry(1,1,0.08,28),"#7CC3D6",0,0.06,R*0.95,R*0.95,1,R*0.85,1.03,false);
    return g;}
   /* lm2 2026-12-10 retrofit: Bridal Veil Falls (two plunges into mossy basalt, flowing north) and Coopey Falls (one tall plunge, flowing west), drawn as rock alcoves with bright ribbons so they read as in photos */
-  gtFall({x:-1947,n:-2126,px:-1942,pn:-2066,h:60,w:18,wx:3,R:45,arc:140,cols:11,rock:["#2F3A33","#3A453D","#46524A","#34403A"],moss:"#5E8A48"});
-  gtFall({x:-1940,n:-2058,px:-1915,pn:-2000,h:40,w:22,wx:3,R:45,arc:140,cols:11,rock:["#2F3A33","#3A453D","#46524A","#34403A"],moss:"#5E8A48"});
-  gtFall({x:1978,n:777,px:1890,pn:806,h:150,w:18,wx:3,R:60,arc:140,cols:13,rock:["#2F3A33","#3A453D","#46524A","#34403A"],moss:"#5E8A48"});
+  gtFall({x:-1947,n:-2126,px:-1942,pn:-2066,h:60,w:18,wx:5,R:40,arc:140,cols:11,rock:["#2F3A33","#3A453D","#46524A","#34403A"],moss:"#5E8A48"});
+  gtFall({x:-1940,n:-2058,px:-1915,pn:-2000,h:40,w:22,wx:5,R:40,arc:140,cols:11,rock:["#2F3A33","#3A453D","#46524A","#34403A"],moss:"#5E8A48"});
+  gtFall({x:1978,n:777,px:1890,pn:806,h:150,w:18,wx:5,R:55,arc:140,cols:13,rock:["#2F3A33","#3A453D","#46524A","#34403A"],moss:"#5E8A48"});
   const rings=[],mist=[];for(let i=0;i<4;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(0.18,8,6),new THREE.MeshBasicMaterial({color:"#FFFFFF",transparent:true}));
     const v=Wv(1878+(i%2?25:-25),810+(i>1?20:-10),230);m.position.copy(v);world.add(m);mist.push({m,ph:i/4,x:(i%2-0.5)*0.3});}
   anim.water={fallTex,rings,mist};
