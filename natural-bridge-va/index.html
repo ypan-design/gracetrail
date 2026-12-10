@@ -565,7 +565,7 @@ const anim={};
      part(g,hex,rc[i%rc.length],cx,hh/2-0.3,cz-cw*0.6,cw,hh+0.6,cw,1.02);part(g,hex,o.moss||"#6E8F4E",cx,hh-0.28,cz-cw*0.6,cw*1.03,0.12,cw*1.03,0);}
    const wt=new THREE.MeshBasicMaterial({color:0xF4FBFF,side:THREE.DoubleSide}),wb=new THREE.MeshBasicMaterial({color:0x9FD4EA,side:THREE.DoubleSide});
    const segs=o.curtain?Math.max(3,Math.round(N*0.6)):1;
-   for(let s=0;s<segs;s++){const a=segs===1?0:-arc*0.36+arc*0.72*s/(segs-1),cx=Math.sin(a)*(R-cw*0.1),cz=R-Math.cos(a)*(R-cw*0.1),ww=segs===1?W:Math.min(W/segs*1.25,R*arc*0.8/segs);
+   for(let s=0;s<segs;s++){const a=segs===1?0:-arc*0.36+arc*0.72*s/(segs-1),cx=Math.sin(a)*(R-cw*0.1),cz=R-Math.cos(a)*(R-cw*0.1),ww=segs===1?W:R*arc*0.72/(segs-1)*0.9;
      const hh=segs===1?H:H*(0.9-0.15*Math.abs(a)/(arc/2));const back=new THREE.Mesh(new THREE.PlaneGeometry(ww*1.12,hh),wb);back.position.set(cx,hh/2,cz+cw*0.45+0.06);back.rotation.y=-a;g.add(back);
      const fr=new THREE.Mesh(new THREE.PlaneGeometry(ww,hh),fallMat);fr.position.set(cx,hh/2,cz+cw*0.45+0.12);fr.rotation.y=-a;fr.renderOrder=2;g.add(fr);
      for(let m=0;m<3;m++)part(g,new THREE.SphereGeometry(1,10,8),"#FFFFFF",cx+(m-1)*ww*0.3,0.25+m*0.12,cz+cw*0.5+0.4+m*0.15,ww*0.35+0.2,0.3+0.1*m,ww*0.3+0.2,0);}
