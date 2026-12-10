@@ -617,6 +617,26 @@ const anim={};
   fall(-1947,-2126,168,-1942,-2066,108,55,10);fall(-1940,-2058,104,-1915,-2000,70,60,10);pool(-1912,-1990,66,0.9);
   // Coopey Falls: about 150 ft, flowing west
   fall(1978,777,356,1890,806,210,70,12);pool(1878,810,205,0.9);
+
+  /* gt2 waterfall: dark rock horseshoe behind a bright striped ribbon (or curtain) dropping into a round pool, sized from the photos */
+  function gtFall(o){const t0=G(o.x,o.n),p0=G(o.px,o.pn);const yb=p0.y,yt=Math.max(t0.y,yb+o.h*S*VE);
+   const dx=p0.x-t0.x,dz=p0.z-t0.z,L=Math.hypot(dx,dz)||1;const g=new THREE.Group();g.position.set(t0.x,yb,t0.z);g.rotation.y=Math.atan2(dx/L,dz/L);world.add(g);
+   const H=yt-yb,k=o.wx||3,W=Math.max(0.35,o.w*S*k),R=Math.max(W*0.75,(o.R||o.w)*S*k*0.7),N=o.cols||15,arc=(o.arc||150)*Math.PI/180;
+   const hex=new THREE.CylinderGeometry(1,1,1,6),rc=o.rock||["#3F4441","#4B514D","#565C57","#474C48"];const cw=Math.max(0.14,R*arc/(N-1)*0.62);
+   for(let i=0;i<N;i++){const a=-arc/2+arc*i/(N-1),cx=Math.sin(a)*R,cz=R-Math.cos(a)*R,hh=H*(1.08-0.5*Math.pow(Math.abs(a)/(arc/2),1.5))+((i*37)%5-2)*0.03*H;
+     part(g,hex,rc[i%rc.length],cx,hh/2-0.3,cz-cw*0.6,cw,hh+0.6,cw,1.02);part(g,hex,o.moss||"#6E8F4E",cx,hh-0.28,cz-cw*0.6,cw*1.03,0.12,cw*1.03,0);}
+   const wt=new THREE.MeshBasicMaterial({color:0xF4FBFF,side:THREE.DoubleSide}),wb=new THREE.MeshBasicMaterial({color:0x9FD4EA,side:THREE.DoubleSide});
+   const segs=o.curtain?Math.max(3,Math.round(N*0.6)):1;
+   for(let s=0;s<segs;s++){const a=segs===1?0:-arc*0.36+arc*0.72*s/(segs-1),cx=Math.sin(a)*(R-cw*0.1),cz=R-Math.cos(a)*(R-cw*0.1),ww=segs===1?W:R*arc*0.72/(segs-1)*0.9;
+     const hh=segs===1?H:H*(0.9-0.15*Math.abs(a)/(arc/2));const back=new THREE.Mesh(new THREE.PlaneGeometry(ww*1.12,hh),wb);back.position.set(cx,hh/2,cz+cw*0.45+0.06);back.rotation.y=-a;g.add(back);
+     const fr=new THREE.Mesh(new THREE.PlaneGeometry(ww,hh),fallMat);fr.position.set(cx,hh/2,cz+cw*0.45+0.12);fr.rotation.y=-a;fr.renderOrder=2;g.add(fr);
+     for(let m=0;m<3;m++)part(g,new THREE.SphereGeometry(1,10,8),"#FFFFFF",cx+(m-1)*ww*0.3,0.25+m*0.12,cz+cw*0.5+0.4+m*0.15,ww*0.35+0.2,0.3+0.1*m,ww*0.3+0.2,0);}
+   part(g,new THREE.CylinderGeometry(1,1,0.08,28),"#7CC3D6",0,0.06,R*0.95,R*0.95,1,R*0.85,1.03,false);
+   return g;}
+  /* lm2 2026-12-10 retrofit: Bridal Veil Falls (two plunges into mossy basalt, flowing north) and Coopey Falls (one tall plunge, flowing west), drawn as rock alcoves with bright ribbons so they read as in photos */
+  gtFall({x:-1947,n:-2126,px:-1942,pn:-2066,h:60,w:18,wx:3,R:45,arc:140,cols:11,rock:["#2F3A33","#3A453D","#46524A","#34403A"],moss:"#5E8A48"});
+  gtFall({x:-1940,n:-2058,px:-1915,pn:-2000,h:40,w:22,wx:3,R:45,arc:140,cols:11,rock:["#2F3A33","#3A453D","#46524A","#34403A"],moss:"#5E8A48"});
+  gtFall({x:1978,n:777,px:1890,pn:806,h:150,w:18,wx:3,R:60,arc:140,cols:13,rock:["#2F3A33","#3A453D","#46524A","#34403A"],moss:"#5E8A48"});
   const rings=[],mist=[];for(let i=0;i<4;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(0.18,8,6),new THREE.MeshBasicMaterial({color:"#FFFFFF",transparent:true}));
     const v=Wv(1878+(i%2?25:-25),810+(i>1?20:-10),230);m.position.copy(v);world.add(m);mist.push({m,ph:i/4,x:(i%2-0.5)*0.3});}
   anim.water={fallTex,rings,mist};
