@@ -555,8 +555,8 @@ const anim={};
   const fallMat=new THREE.MeshBasicMaterial({map:fallTex,side:THREE.DoubleSide});
   
   /* gt2 waterfall: dark rock horseshoe behind a bright striped ribbon (or curtain) dropping into a round pool, sized from the photos */
-  function gtFall(o){const t0=G(o.x,o.n),p0=G(o.px,o.pn);const yb=p0.y,yt=Math.max(t0.y,yb+o.h*S*VE);
-   const dx=p0.x-t0.x,dz=p0.z-t0.z,L=Math.hypot(dx,dz)||1;const g=new THREE.Group();g.position.set(t0.x,yb,t0.z);g.rotation.y=Math.atan2(dx/L,dz/L);world.add(g);
+  function gtFall3(o){const t0=G(o.x,o.n),p0=G(o.px,o.pn);const yb=p0.y,yt=Math.max(t0.y,yb+o.h*S*VE);
+   const dx=p0.x-t0.x,dz=p0.z-t0.z,L=Math.hypot(dx,dz)||1;const g=new THREE.Group();const fq=o.fq===undefined?1:o.fq;g.position.set(p0.x+(t0.x-p0.x)*fq,yb,p0.z+(t0.z-p0.z)*fq);g.rotation.y=Math.atan2(dx/L,dz/L);world.add(g);
    const H=yt-yb,k=o.wx||3,W=Math.max(0.35,o.w*S*k),R=Math.max(W*0.75,(o.R||o.w)*S*k*0.7),N=o.cols||15,arc=(o.arc||150)*Math.PI/180;
    const hex=new THREE.CylinderGeometry(1,1,1,6),rc=o.rock||["#3F4441","#4B514D","#565C57","#474C48"];const cw=Math.max(0.14,R*arc/(N-1)*0.62);
    for(let i=0;i<N;i++){const a=-arc/2+arc*i/(N-1),cx=Math.sin(a)*R,cz=R-Math.cos(a)*R,hh=H*(1.08-0.5*Math.pow(Math.abs(a)/(arc/2),1.5))+((i*37)%5-2)*0.03*H;
@@ -571,10 +571,10 @@ const anim={};
    return g;}
 
   // Kent Falls: a staircase of white cascades over gray schist ledges, the last and longest drop (about 70 ft) fanning into a round reflecting pool
-  gtFall({x:1128,n:-1055,px:1074,pn:-941,h:45,w:22,wx:4.5,R:38,arc:120,cols:9,rock:["#6D6A63","#7A766E","#5F5C56","#8A857B"],moss:"#5E8048"});
-  gtFall({x:1055,n:-839,px:950,pn:-725,h:36,w:24,wx:4.5,R:38,arc:120,cols:9,rock:["#6D6A63","#7A766E","#5F5C56","#8A857B"],moss:"#5E8048"});
-  gtFall({x:810,n:-533,px:735,pn:-462,h:30,w:26,wx:4.5,R:38,arc:120,cols:9,rock:["#6D6A63","#7A766E","#5F5C56","#8A857B"],moss:"#5E8048"});
-  gtFall({x:660,n:-420,px:540,pn:-300,h:70,w:40,wx:4.5,R:55,arc:140,cols:11,rock:["#6D6A63","#7A766E","#5F5C56","#8A857B"],moss:"#5E8048"});
+  gtFall3({fq:0.25,x:1128,n:-1055,px:1074,pn:-941,h:45,w:22,wx:4.5,R:38,arc:120,cols:9,rock:["#6D6A63","#7A766E","#5F5C56","#8A857B"],moss:"#5E8048"});
+  gtFall3({fq:0.25,x:1055,n:-839,px:950,pn:-725,h:36,w:24,wx:4.5,R:38,arc:120,cols:9,rock:["#6D6A63","#7A766E","#5F5C56","#8A857B"],moss:"#5E8048"});
+  gtFall3({fq:0.25,x:810,n:-533,px:735,pn:-462,h:30,w:26,wx:4.5,R:38,arc:120,cols:9,rock:["#6D6A63","#7A766E","#5F5C56","#8A857B"],moss:"#5E8048"});
+  gtFall3({fq:0.25,x:660,n:-420,px:540,pn:-300,h:70,w:40,wx:4.5,R:55,arc:140,cols:11,rock:["#6D6A63","#7A766E","#5F5C56","#8A857B"],moss:"#5E8048"});
   // Replica covered bridge over Falls Brook: red board sides, gray gable roof
   {const v=G(153,-11,0);const g=new THREE.Group();g.position.copy(v);g.rotation.y=0.35;world.add(g);
    part(g,box,"#9C3B2E",0,0.55,0.55,3.2,1.0,0.08,1.04);part(g,box,"#9C3B2E",0,0.55,-0.55,3.2,1.0,0.08,1.04);part(g,box,"#7A5A3E",0,0.06,0,3.2,0.1,1.2,1.04);
