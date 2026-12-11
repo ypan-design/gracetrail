@@ -584,7 +584,7 @@ const anim={};
    return g;}
 
   // High Falls of the Baptism River: a 70 ft white plunge in a curved amphitheatre of reddish-brown rock walls, into a wide rocky pool
-  gtFall3({fq:0.15,x:-2473,n:2980,px:-2381,pn:2891,h:190,w:60,wx:5,R:230,arc:160,cols:15,rock:["#7A5546","#8C6450","#5E4036","#9A7462"],moss:"#5E7A48"});
+  gtFall3({fq:0.15,x:-2473,n:2980,px:-2381,pn:2891,h:190,w:60,wx:5,R:150,arc:150,cols:17,rock:["#7A5546","#8C6450","#5E4036","#9A7462"],moss:"#5E7A48"});
   // Two Step Falls: two short ledges
   gtFall3({fq:0.15,x:-1612,n:1729,px:-1555,pn:1744,h:50,w:40,wx:4,R:110,arc:130,cols:9,rock:["#3A3532","#4A423D","#2F2A27","#57504A"],moss:"#5E7A48"});
   // High Falls suspension footbridge over the gorge just above the falls: two dark towers each end, sagging cables, plank deck
@@ -927,7 +927,7 @@ const STOP={};STOPS.forEach(s=>{s.v=G(s.x,s.n,0.6);STOP[s.id]=s;});
 function viewPoints(v){
   if(v==="all"){const p=[];boundary.forEach((b,i)=>{const X=(b.x-cx)*S,Z=-(b.n-cn)*S;p.push(new THREE.Vector3(X,-BAND-BASEH,Z),new THREE.Vector3(X,0,Z));});p.push(new THREE.Vector3(0,MAXY*0.8,0));return p;}
   const T=TR[v],p=[];T.world.forEach((q,i)=>{if(i%3===0)p.push(q.clone(),q.clone().add(new THREE.Vector3(0,3,0)));});ORDER[v].forEach(id=>p.push(STOP[id].v.clone()));return p;}
-const VIEWAZ={"all":2.4,"A":2.4,"B":2.4};
+const VIEWAZ={"all":2.4,"A":2.4,"B":0.76};
 function fitFor(v,az,el){
   const W=stage.clientWidth,Hh=stage.clientHeight,m=margins();
   const fwd=dirOf(az,el).negate(),right=new THREE.Vector3().crossVectors(fwd,new THREE.Vector3(0,1,0)).normalize(),up=new THREE.Vector3().crossVectors(right,fwd).normalize();
