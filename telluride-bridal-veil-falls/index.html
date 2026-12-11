@@ -573,7 +573,7 @@ const anim={};
     return {pool:pd,top:lv};}
   LMFALLS.forEach(o=>cliffFall(Object.assign({mat:fallMat},o)));
   // Smuggler-Union powerhouse (1907): a white two-story house with a steep gray gable roof on the cliff edge, a lower wing, and a round bay with arched windows on the rock spur
-  {const v=G(1754,-1576,0);const g=new THREE.Group();g.position.copy(v);g.rotation.y=0.1;world.add(g);const W="#F1EFE8",RF="#4F5557",DK="#2E3437";
+  {const v=G(1754,-1576,0);const g=new THREE.Group();g.position.copy(v);g.rotation.y=0.1;g.scale.set(1.8,1.8,1.8);world.add(g);const W="#FFFFFF",RF="#4F5557",DK="#2E3437";
    part(g,box,W,0,0.75,0,2.2,1.5,1.4,1.05);
    const r1=part(g,box,RF,0,1.72,0.36,2.4,0.1,0.95,1.04);rot(r1,0.72,0,0);const r2=part(g,box,RF,0,1.72,-0.36,2.4,0.1,0.95,1.04);rot(r2,-0.72,0,0);
    part(g,box,W,-1.5,0.45,0.1,1.1,0.9,1.0,1.05);const r3=part(g,box,RF,-1.5,1.0,0.1,1.2,0.08,1.1,1.04);rot(r3,0,0,0.25);

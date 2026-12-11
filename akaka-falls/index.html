@@ -319,8 +319,8 @@ function rot(m,x,y,z){m.rotation.set(x,y,z);if(m.userData.hull)m.userData.hull.r
 
 /* tile & organic boundary */
 const C={x0:-2150,x1:750,n0:-950,n1:1750,ve:1.3};
-const LMCLEAR=[[-1260, -275, 330], [-280, 1180, 140]];const lmClear=(x,n)=>LMCLEAR.some(([a,b,r])=>Math.hypot(x-a,n-b)<r);
-const LMFALLS=[{"x0": -1310, "n0": -282, "e0": 1100, "x1": -1120, "n1": -266, "e1": 660, "w": 16, "wx": 3.5, "R": 150, "cols": 19, "arc": 95, "taper": 0.25, "out": 0.12, "rock": ["#3B3F3A", "#45493F", "#363A35", "#4E5347"], "moss": "#3E7A36"}, {"x0": -300, "n0": 1190, "e0": 955, "x1": -225, "n1": 1158, "e1": 855, "w": 8, "wx": 3, "R": 55, "cols": 11, "arc": 90, "taper": 0.25, "out": 0.15, "rock": ["#3B3F3A", "#45493F", "#363A35", "#4E5347"], "moss": "#3E7A36"}];
+const LMCLEAR=[[-1240, -275, 260], [-270, 1175, 140]];const lmClear=(x,n)=>LMCLEAR.some(([a,b,r])=>Math.hypot(x-a,n-b)<r);
+const LMFALLS=[];
 const w=C.x1-C.x0,d=C.n1-C.n0,cx=(C.x0+C.x1)/2,cn=(C.n0+C.n1)/2,S=100/Math.max(w,d),VE=C.ve;
 function qOf(x,n){return Math.max(Math.abs((x-cx)/(w/2)),Math.abs((n-cn)/(d/2)));}
 const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
@@ -550,28 +550,27 @@ const anim={};
   function rock(x,n,s,c){const p=G(x,n);part(world,ico,c||PAL.stone,p.x,p.y+0.4*s,p.z,1.3*s,0.9*s,1.1*s);}
   const fallTex=stripeTex("#D9EEE8","#FFFFFF",64,128,22,9,14);fallTex.repeat.set(1,3);
   const fallMat=new THREE.MeshBasicMaterial({map:fallTex,side:THREE.DoubleSide});
-  // ʻAkaka Falls (442 ft, single plunge) and Kahūnā Falls: white ribbons off dark, fern-covered basalt lips into carved plunge basins in the gorge
-  function cliffFall(o){const x0=o.x0,n0=o.n0,e0=o.e0,x1=o.x1,n1=o.n1,e1=o.e1;const L=Math.hypot(x0-x1,n0-n1)||1,ux=(x0-x1)/L,un=(n0-n1)/L,px=-un,pn=ux;
-    const R=o.R||Math.max(L*0.5,o.w*1.6),cx=x0-ux*R*0.9,cn=n0-un*R*0.9,arc=(o.arc||95)*Math.PI/180,NC=o.cols||17;
-    const hex=new THREE.CylinderGeometry(1,1,1,6),rockC=o.rock||["#3F4441","#4B514D","#565C57","#474C48"];
-    const yb=Wv(x1,n1,e1-25).y,yt=Wv(x0,n0,e0).y;
-    [1,1.28].forEach((rr,ring)=>{for(let i=0;i<NC;i++){const a=-arc+2*arc*i/(NC-1);const x=cx+R*rr*(ux*Math.cos(a)+px*Math.sin(a)),n=cn+R*rr*(un*Math.cos(a)+pn*Math.sin(a));
-      const v=Wv(x,n,e1);const top=yt-(Math.abs(a)/arc)*(yt-yb)*(o.taper||0.25)+((i*37+ring*11)%7-3)*0.04;const bot=Math.min(yb,Wv(x,n,surf(x,n)).y-0.3);
-      const rad=R*rr*S*(2*arc/(NC-1))*0.62;const sy=Wv(x,n,surf(x,n)).y;if(top-bot<0.1||sy>top-0.25)continue;
-      part(world,hex,rockC[(i+ring)%rockC.length],v.x,(top+bot)/2,v.z,rad,top-bot,rad,1.02);
-      part(world,hex,o.moss||"#6E8F4E",v.x,top+0.05,v.z,rad*1.02,0.12,rad*1.02,0);}});
-    // water ribbon: leaves the lip, arcs out a little, falls to the pool
-    const W=o.w*S*(o.wx||1.7),N=18,pos=[],uv=[],idx=[];const lip=R*0.9,out=o.out||0.18;
-    for(let i=0;i<=N;i++){const t=i/N,d=lip-R*out*Math.sin(t*Math.PI/2),x=cx+ux*d,n=cn+un*d,y=yt-(yt-(Wv(x1,n1,e1).y+0.05))*t;
-      [-1,1].forEach(sd=>{const v=Wv(x+px*sd*W/S/2*(1+0.25*t),n+pn*sd*W/S/2*(1+0.25*t),e1);pos.push(v.x,y,v.z);uv.push(sd<0?0:1,1-t);});
-      if(i<N){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}}
-    const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));geo.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));geo.setIndex(idx);
-    const m=new THREE.Mesh(geo,o.mat);m.renderOrder=2;world.add(m);
-    // lip notch and pool
-    const lv=Wv(cx+ux*lip,cn+un*lip,e0);
-    const pd=Wv(cx+ux*R*0.55,cn+un*R*0.55,e1);part(world,new THREE.CylinderGeometry(1,1,0.06,24),"#BFE7EC",pd.x,Wv(x1,n1,e1).y+0.03,pd.z,R*S*0.75,1,R*S*0.6,1.03,false);
-    return {pool:pd,top:lv};}
-  LMFALLS.forEach(o=>cliffFall(Object.assign({mat:fallMat},o)));
+  
+  /* gt2 waterfall: dark rock horseshoe behind a bright striped ribbon (or curtain) dropping into a round pool, sized from the photos */
+  function gtFall3(o){const t0=G(o.x,o.n),p0=G(o.px,o.pn);const yb=p0.y,yt=Math.max(t0.y,yb+o.h*S*VE);
+   const dx=p0.x-t0.x,dz=p0.z-t0.z,L=Math.hypot(dx,dz)||1;const g=new THREE.Group();const fq=o.fq===undefined?1:o.fq;g.position.set(p0.x+(t0.x-p0.x)*fq,yb,p0.z+(t0.z-p0.z)*fq);g.rotation.y=Math.atan2(dx/L,dz/L);world.add(g);
+   const H=yt-yb,k=o.wx||3,W=Math.max(0.35,o.w*S*k),R=Math.max(W*0.75,(o.R||o.w)*S*k*0.7),N=o.cols||15,arc=(o.arc||150)*Math.PI/180;
+   const hex=new THREE.CylinderGeometry(1,1,1,6),rc=o.rock||["#3F4441","#4B514D","#565C57","#474C48"];const cw=Math.max(0.14,R*arc/(N-1)*0.62);
+   for(let i=0;i<N;i++){const a=-arc/2+arc*i/(N-1),cx=Math.sin(a)*R,cz=R-Math.cos(a)*R,hh=H*(1.08-0.5*Math.pow(Math.abs(a)/(arc/2),1.5))+((i*37)%5-2)*0.03*H;
+     part(g,hex,rc[i%rc.length],cx,hh/2-0.3,cz-cw*0.6,cw,hh+0.6,cw,1.02);part(g,hex,o.moss||"#6E8F4E",cx,hh-0.28,cz-cw*0.6,cw*1.03,0.12,cw*1.03,0);}
+   const wt=new THREE.MeshBasicMaterial({color:0xF4FBFF,side:THREE.DoubleSide}),wb=new THREE.MeshBasicMaterial({color:0x9FD4EA,side:THREE.DoubleSide});
+   const segs=o.curtain?Math.max(3,Math.round(N*0.6)):1;
+   for(let s=0;s<segs;s++){const a=segs===1?0:-arc*0.36+arc*0.72*s/(segs-1),cx=Math.sin(a)*(R-cw*0.1),cz=R-Math.cos(a)*(R-cw*0.1),ww=segs===1?W:R*arc*0.72/(segs-1)*0.9;
+     const hh=segs===1?H:H*(0.9-0.15*Math.abs(a)/(arc/2));const back=new THREE.Mesh(new THREE.PlaneGeometry(ww*1.12,hh),wb);back.position.set(cx,hh/2,cz+cw*0.45+0.06);back.rotation.y=-a;g.add(back);
+     const fr=new THREE.Mesh(new THREE.PlaneGeometry(ww,hh),fallMat);fr.position.set(cx,hh/2,cz+cw*0.45+0.12);fr.rotation.y=-a;fr.renderOrder=2;g.add(fr);
+     {const ms=Math.min(1,H/3);for(let m=0;m<3;m++)part(g,new THREE.SphereGeometry(1,10,8),"#FFFFFF",cx+(m-1)*ww*0.3,(0.25+m*0.12)*ms,cz+cw*0.5+(0.4+m*0.15)*ms,(ww*0.35+0.2)*ms,(0.3+0.1*m)*ms,(ww*0.3+0.2)*ms,0);}}
+   part(g,new THREE.CylinderGeometry(1,1,0.08,28),"#7CC3D6",0,0.06,R*0.95,R*0.95,1,R*0.85,1.03,false);
+   return g;}
+
+  // ʻAkaka Falls: one tall, narrow white ribbon plunging off a dark, fern-covered basalt lip into a round pool at the head of the gorge
+  gtFall3({fq:0.15,x:-1310,n:-282,px:-1150,pn:-268,h:280,w:14,wx:4,R:60,arc:190,cols:17,rock:["#3B3F3A","#45493F","#363A35","#4E5347"],moss:"#3E7A36"});
+  // Kahūnā Falls: a lower, narrower fall down the green gorge wall on the side stream
+  gtFall3({fq:0.2,x:-300,n:1190,px:-240,pn:1160,h:90,w:7,wx:4,R:30,arc:170,cols:11,rock:["#3B3F3A","#45493F","#363A35","#4E5347"],moss:"#3E7A36"});
 
   anim.water=anim.water||{fallTex:{offset:{y:0}},rings:[],mist:[]};
 })();
