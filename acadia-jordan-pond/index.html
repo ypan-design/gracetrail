@@ -1243,7 +1243,7 @@ function animate(tt,dt){
     /* timeline: walk each leg, then pause */
     const v=(small?0.0028:0.0042)*tile*(0.85+0.3*rnd()),legs=[];let T=0;
     for(let i=0;i<W.length;i++){const p=W[i],q2=W[(i+1)%W.length],L=Math.hypot(q2[0]-p[0],q2[1]-p[1]),dur=Math.max(1.5,L/v),pause=1.5+rnd()*3.5;legs.push({p,q:q2,t0:T,dur,pause});T+=dur+pause;}
-    a.roam={legs,T,ph:rnd()*T,small};a.x=h0[0];a.n=h0[1];
+    a.roam={legs,T,ph:rnd()*T,small};a.x=W[0][0];a.n=W[0][1];
   });
   if(CUT.length){const z=new THREE.Matrix4().makeScale(0,0,0);treeGroup.children.forEach(o=>{if(!o.isInstancedMesh)return;let ch=false;for(let i=0;i<o.count;i++){o.getMatrixAt(i,m4);m4.decompose(pv,q,sc);const x=pv.x*T2F+cx,n=-pv.z*T2F+cn;if(CUT.some(c=>Math.hypot(c[0]-x,c[1]-n)<c[2]+Math.max(sc.x,sc.z)*T2F)){o.setMatrixAt(i,z);ch=true;}}if(ch)o.instanceMatrix.needsUpdate=true;});}
   function roamTick(tt){animals.forEach(a=>{const r=a.roam;if(!r)return;let u=(tt+r.ph)%r.T,L=r.legs[0];for(const g of r.legs){if(u<g.t0+g.dur+g.pause){L=g;break;}}
