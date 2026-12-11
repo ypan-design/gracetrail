@@ -268,7 +268,7 @@ const WILD={
  bear:{name:"Black bear",color:"#3E2C22",sum:"Black bears live in the forest around Steamboat; keep food packed away."}
 };
 
-const PHOTOS={"stop":{},"animal":{"bear":[{"f":"../photos/sp_bear_0.jpg","by":"Gregory 'Slobirdr' Smith","lic":"BY-SA 2.0","src":"https://www.flickr.com/photos/22170893@N06/51514425465","t":"American Black Bear - Ursus americanus"}],"deer":[{"f":"../photos/sp_deer_2.jpg","by":"LassenNPS","lic":"BY 2.0","src":"https://www.flickr.com/photos/61860846@N05/9401081133","t":"Pair of Mule Deer: Odocoileus hemionus californicus"}]},"flower":{}};
+const PHOTOS={"stop":{"A2":[{"f":"../photos/pl_fishcreek_lf_0.jpg","by":"KimonBerlin","lic":"CC BY-SA 2.0","src":"https://commons.wikimedia.org/wiki/File:Fish_Creek_Falls,_near_Steamboat_Springs_(2619517095).jpg","t":"Fish Creek Falls, near Steamboat Springs (2619517095)"},{"f":"../photos/pl_fishcreek_lf_3.jpg","by":"KimonBerlin","lic":"CC BY-SA 2.0","src":"https://commons.wikimedia.org/wiki/File:Fish_Creek_Falls,_near_Steamboat_Springs_(2620341464).jpg","t":"Fish Creek Falls, near Steamboat Springs (2620341464)"}],"B2":[{"f":"../photos/pl_fishcreek_br_0.jpg","by":"Paulmcdonald","lic":"CC BY-SA 4.0","src":"https://commons.wikimedia.org/wiki/File:Footbridge_at_base_of_Fish_Creek_Falls.jpg","t":"Footbridge at base of Fish Creek Falls"},{"f":"../photos/pl_fishcreek_lf_2.jpg","by":"KimonBerlin","lic":"CC BY-SA 2.0","src":"https://commons.wikimedia.org/wiki/File:Fish_Creek_Falls,_near_Steamboat_Springs_(2621508465).jpg","t":"Fish Creek Falls, near Steamboat Springs (2621508465)"}],"B1":[{"f":"../photos/pl_fishcreek_lf_1.jpg","by":"KimonBerlin","lic":"CC BY-SA 2.0","src":"https://commons.wikimedia.org/wiki/File:Fish_Creek_Falls,_near_Steamboat_Springs_(2620339794).jpg","t":"Fish Creek Falls, near Steamboat Springs (2620339794)"}]},"animal":{"bear":[{"f":"../photos/sp_bear_0.jpg","by":"Gregory 'Slobirdr' Smith","lic":"BY-SA 2.0","src":"https://www.flickr.com/photos/22170893@N06/51514425465","t":"American Black Bear - Ursus americanus"}],"deer":[{"f":"../photos/sp_deer_2.jpg","by":"LassenNPS","lic":"BY 2.0","src":"https://www.flickr.com/photos/61860846@N05/9401081133","t":"Pair of Mule Deer: Odocoileus hemionus californicus"}]},"flower":{}};
 /* wildlife7:start */if(WILD["lion"])WILD["lion"].sum="Rare here: a specially protected mammal in California; Monrovia's preserve plan records numerous sightings by visitors and staff, and the hills serve as a wildlife corridor.";PHOTOS.animal["goldeneagle"]=[{"f": "../photos/sp_goldeneagle_0.jpg", "by": "Giles Laurent", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:015_Wild_Golden_Eagle_in_flight_at_Pfyn-Finges_(Switzerland)_Photo_by_Giles_Laurent.jpg", "t": "Golden eagle"}];/* wildlife7:end */
 /* ================= terrain ================= */
 const X0=-5300,X1=-1700,N0=-1300,N1=2600,STEP=18;
@@ -584,9 +584,9 @@ const anim={};
 
   // Fish Creek Falls: a narrow white plunge about 280 ft down a notch in gray granite cliffs into a rocky pool
   gtFall3({fq:0.15,x:-2690,n:495,px:-2930,pn:600,h:240,w:18,wx:4.5,R:90,arc:190,cols:19,rock:["#7D7A73","#8C8880","#6E6B65","#9A958B"],moss:"#5E7F45"});
-  // 1921 footbridge at the base, rebuilt 1988: a low wooden truss bridge with railings over the creek
+  // 1921 footbridge at the base, rebuilt 1988: a dark brown truss bridge with diagonal braces over the creek
   {const v=G(-3099,706,0);const g=new THREE.Group();g.position.copy(v);g.rotation.y=0.25;world.add(g);
-   part(g,box,"#7A5A3E",0,0.12,0,0.9,0.12,3.2,1.04);[-0.42,0.42].forEach(x=>{part(g,box,"#6A4C33",x,0.45,0,0.08,0.55,3.2,1.04);part(g,box,"#6A4C33",x,0.75,0,0.1,0.08,3.2,0);});}
+   part(g,box,"#7A5A3E",0,0.12,0,0.9,0.12,3.2,1.04);[-0.45,0.45].forEach(x=>{part(g,box,"#5C3B2A",x,1.0,0,0.1,0.1,3.2,1.04);part(g,box,"#5C3B2A",x,0.5,0,0.06,0.06,3.2,0);[-1.5,0,1.5].forEach(z=>part(g,box,"#5C3B2A",x,0.55,z,0.1,0.95,0.1,1.04));[-0.75,0.75].forEach(z=>{const d=part(g,box,"#5C3B2A",x,0.55,z,0.07,1.1,0.07,0);rot(d,z>0?0.9:-0.9,0,0);});});}
 
   anim.water=anim.water||{fallTex:{offset:{y:0}},rings:[],mist:[]};
 })();
