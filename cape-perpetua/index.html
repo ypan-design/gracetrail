@@ -379,7 +379,7 @@ let MAXY=0;
     const g=Math.hypot(Nx,Nz)/Ny,south=g>1e-4?(-Nz/Ny)/g:0;
     const mx=(A[0]+B[0]+Q[0])/3,mn=(A[1]+B[1]+Q[1])/3,me=(A[2]+B[2]+Q[2])/3,cd=creekDist(mx,mn),mk=mask(mx,mn);
     let c;
-    if(me<3)c=col(me<1?"#9CCFE0":"#E9DDBF");else if(me<14&&g<0.25)c=col("#EADFC4");else if(mk<0.02)c=col(PAL.ground);else if(cd<140)c=col(PAL.riparian);
+    if(me<3)c=col(me<1?"#9CCFE0":"#E9DDBF");else if(me<14&&g<0.25)c=col("#EADFC4");else if(me<2.5&&mk>0.6)c=col("#9CCFE0");else if(mk<0.02)c=col(PAL.ground);else if(cd<140)c=col(PAL.riparian);
     else if(g>1.0&&mk>0.9)c=col(g>1.2?PAL.rockDeep:PAL.rock);
     else if(me>700&&south>-0.3)c=col(PAL.ridge);else if(south<-0.15)c=col(PAL.groundN);else c=col(PAL.ground);
     if(mk>0.02)c.offsetHSL(0,0,(r()-.5)*0.035);
@@ -500,7 +500,7 @@ const nearTrail=v=>{const i=Math.floor(v.x/1.6),j=Math.floor(v.z/1.6);for(let a=
     else if(g>1.25)type=null;
     else{const r0=tr();type=r0<.6?"oak":r0<.78?"syc":r0<.9?"gold":"conifer";p=0.38+cl*.25;}
     if(!type||tr()>p||inst[type].length>420)continue;
-    const v=Wv(x,n,e);if(nearTrail(v)||lmClear(x,n))continue;
+    const v=Wv(x,n,e);if(nearTrail(v)||lmClear(x,n)||surf(x,n)<2.5+2)continue;
     inst[type].push({v,s:0.8+tr()*0.45,ry:tr()*6.28});
   }
   const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),pv=new THREE.Vector3(),up=new THREE.Vector3(0,1,0),trunks=[];
@@ -544,7 +544,7 @@ const flowerGroups={},clusters=[];
       while(got<want&&tries<5000){tries++;const p=T.pts[Math.floor(r()*T.pts.length)];const x=p.x+(r()-.5)*500,n=p.n+(r()-.5)*500;
         if(qOf(x,n)>0.85)continue;
         const e=surf(x,n),gx=(surf(x+40,n)-surf(x-40,n))/80,gn=(surf(x,n+40)-surf(x,n-40))/80,g=Math.hypot(gx,gn),s=g>1e-4?gn/g:0;
-        if(!sp.rule(creekDist(x,n),e,g,s))continue;const v=Wv(x,n,e);if(nearTrail(v)||lmClear(x,n))continue;
+        if(!sp.rule(creekDist(x,n),e,g,s))continue;const v=Wv(x,n,e);if(nearTrail(v)||lmClear(x,n)||surf(x,n)<2.5+2)continue;
         const B=new THREE.Matrix4().compose(v,new THREE.Quaternion(),new THREE.Vector3(FS,FS,FS));
         plant(k,(g2,c,m)=>{const key=g2+"|"+c;(buckets[key]||(buckets[key]={g:g2,c,list:[]})).list.push(B.clone().multiply(m));},r);
         clusters.push({k,trail:T.id,x,n,v,dist:distToTrail(T,x,n)});got++;}});
