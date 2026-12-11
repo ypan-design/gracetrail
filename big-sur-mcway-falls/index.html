@@ -1274,9 +1274,9 @@ function animate(tt,dt){
   W.rings.forEach((rg,i)=>{const u=(tt*0.5+i/3)%1;rg.scale.setScalar(0.5+u*1.6);rg.material.opacity=(1-u)*0.85;});
   W.mist.forEach(m=>{const u=(tt*0.35+m.ph)%1;m.m.position.set(m.x+Math.sin(tt+m.ph*6)*0.15,0.2+u*1.6,0.9+u*0.4);m.m.scale.setScalar(0.6+u*1.2);m.m.material.opacity=(1-u)*0.7;});
 }
-/* gt-roam v1 (2026-12-11): every land animal walks a wide loop of waypoints around its home spot, on land, away from the tile edge and corners, clear of trees, with short pauses */
+/* gt-roam v1 (2026-12-11, tiers): every land animal walks a wide loop of waypoints around its home spot, on land, away from the tile edge and corners, clear of trees, with short pauses */
 (function(){try{
-  const WET=/heron|egret|otter|turtle|beaver|alligator|seal|plover|dipper|goose|mink|watersnake|salamander|newt|blandings|slug|nene/;
+  const WET=/heron|egret|otter|turtle|beaver|alligator|seal|plover|dipper|goose|mink|watersnake|salamander|newt|blandings|slug|nene|whale|pelican|dolphin|fish|frog|duck|loon|crab/;
   const CLIMB=/bighorn|goat|pika|marmot|chukar|rocksq|cliffchip|ringtail|lion/;
   const SMALL=/squirrel|chipmunk|pika|quail|snake|rattler|lizard|gopher|marmot|grouse|groundhog|prairiedog|armadillo|ringtail|weasel|chip_|gsq|gmgs|rocksq|copperhead|kingsnake|gila|francolin|chukar|abert|douglassq|cliffchip|uinta|antsquirrel|montquail|gophersnake|turkey/;
   const T2F=1/S, tile=Math.max(C.x1-C.x0,C.n1-C.n0);
@@ -1292,26 +1292,29 @@ function animate(tt,dt){
   function slope(x,n){const e=Math.max(8,tile/400);return Math.hypot(surf(x+e,n)-surf(x-e,n),surf(x,n+e)-surf(x,n-e))/(2*e);}
   function ok(x,n,a,clear){if(qOf(x,n)>0.72)return false;if(wet(x,n))return false;if(!CLIMB.test(a.k)&&slope(x,n)>0.85)return false;return treeGap(x,n)>clear;}
   function segOK(p,q2,a,clear){const L=Math.hypot(q2[0]-p[0],q2[1]-p[1]),N=Math.max(2,Math.ceil(L/(tile/80)));for(let i=1;i<N;i++){const t=i/N,x=p[0]+(q2[0]-p[0])*t,n=p[1]+(q2[1]-p[1])*t;if(!ok(x,n,a,clear*0.5))return false;}return true;}
-  let seed=1;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+  const CUT=[];let seed=1;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
   animals.forEach((a,idx)=>{
     if(!a.items||!a.items.length||a.rock||a.label||WET.test(a.k))return;
     seed=1000+idx*7919;
     const small=SMALL.test(a.k);
     const hx=a.x,hn=a.n;const plen=a.path?Math.hypot(a.path[2]-a.path[0],a.path[3]-a.path[1]):0;
     const R=Math.max(plen*1.5,Math.min(small?900:1600,Math.max(small?220:380,tile*(small?0.045:0.08))));
-    const clear=(0.9*a.s+0.4)*T2F;
-    /* if home itself is in a bad spot (edge, corner, inside a tree), move home to the nearest good spot */
-    let h0=[hx,hn];if(!ok(hx,hn,a,clear)){let got=null;for(let t=0;t<60&&!got;t++){const ang=t*2.399,rr=R*0.15*(1+t/6);const x=hx+Math.cos(ang)*rr,n=hn+Math.sin(ang)*rr;if(ok(x,n,a,clear))got=[x,n];}if(!got){const ccx=hx+(cx-hx)*0.25,ccn=hn+(cn-hn)*0.25;if(ok(ccx,ccn,a,clear))got=[ccx,ccn];}if(got)h0=got;}
-    const NW=small?5:6,W=[h0];
-    for(let k=1;k<NW;k++){let got=null;for(let t=0;t<16&&!got;t++){const ang=(k/NW)*Math.PI*2+(rnd()-.5)*0.9+idx,rr=R*(0.45+0.55*rnd());const x=h0[0]+Math.cos(ang)*rr,n=h0[1]+Math.sin(ang)*rr;
-        if(ok(x,n,a,clear)&&segOK(W[W.length-1],[x,n],a,clear))got=[x,n];}if(got)W.push(got);}
-    while(W.length>2&&!segOK(W[W.length-1],W[0],a,clear))W.pop();
-    if(W.length<3)return;
+    const clear0=(0.9*a.s+0.4)*T2F;let W=null,clear=clear0,tier=0;
+    for(const [cf,rf] of [[1,1],[0.5,1],[0.5,0.6],[0,0.6],[0,0.35]]){clear=clear0*cf;const Rr=R*rf;seed=1000+idx*7919;
+      let h0=[hx,hn];if(!ok(hx,hn,a,clear)){let got=null;for(let t=0;t<60&&!got;t++){const ang=t*2.399,rr=Rr*0.15*(1+t/6);const x=hx+Math.cos(ang)*rr,n=hn+Math.sin(ang)*rr;if(ok(x,n,a,clear))got=[x,n];}if(!got){const ccx=hx+(cx-hx)*0.25,ccn=hn+(cn-hn)*0.25;if(ok(ccx,ccn,a,clear))got=[ccx,ccn];}if(!got)continue;h0=got;}
+      const NW=small?5:6,Wt=[h0];
+      for(let k=1;k<NW;k++){let got=null;for(let t=0;t<16&&!got;t++){const ang=(k/NW)*Math.PI*2+(rnd()-.5)*0.9+idx,rr=Rr*(0.45+0.55*rnd());const x=h0[0]+Math.cos(ang)*rr,n=h0[1]+Math.sin(ang)*rr;
+          if(ok(x,n,a,clear)&&segOK(Wt[Wt.length-1],[x,n],a,clear))got=[x,n];}if(got)Wt.push(got);}
+      while(Wt.length>2&&!segOK(Wt[Wt.length-1],Wt[0],a,clear))Wt.pop();
+      if(Wt.length>=3){W=Wt;break;}tier++;}
+    if(!W)return;
+    if(clear<clear0)W.forEach(p=>CUT.push([p[0],p[1],clear0*1.3]));
     /* timeline: walk each leg, then pause */
     const v=(small?0.0028:0.0042)*tile*(0.85+0.3*rnd()),legs=[];let T=0;
     for(let i=0;i<W.length;i++){const p=W[i],q2=W[(i+1)%W.length],L=Math.hypot(q2[0]-p[0],q2[1]-p[1]),dur=Math.max(1.5,L/v),pause=1.5+rnd()*3.5;legs.push({p,q:q2,t0:T,dur,pause});T+=dur+pause;}
     a.roam={legs,T,ph:rnd()*T,small};a.x=h0[0];a.n=h0[1];
   });
+  if(CUT.length){const z=new THREE.Matrix4().makeScale(0,0,0);treeGroup.children.forEach(o=>{if(!o.isInstancedMesh)return;let ch=false;for(let i=0;i<o.count;i++){o.getMatrixAt(i,m4);m4.decompose(pv,q,sc);const x=pv.x*T2F+cx,n=-pv.z*T2F+cn;if(CUT.some(c=>Math.hypot(c[0]-x,c[1]-n)<c[2]+Math.max(sc.x,sc.z)*T2F)){o.setMatrixAt(i,z);ch=true;}}if(ch)o.instanceMatrix.needsUpdate=true;});}
   function roamTick(tt){animals.forEach(a=>{const r=a.roam;if(!r)return;let u=(tt+r.ph)%r.T,L=r.legs[0];for(const g of r.legs){if(u<g.t0+g.dur+g.pause){L=g;break;}}
     const s=Math.min(1,Math.max(0,(u-L.t0)/L.dur)),e=s*s*(3-2*s),walking=s>0&&s<1;
     const x=L.p[0]+(L.q[0]-L.p[0])*e,n=L.p[1]+(L.q[1]-L.p[1])*e,head=Math.atan2(L.q[1]-L.p[1],L.q[0]-L.p[0]);
