@@ -573,12 +573,13 @@ const anim={};
     [-1.1,1.1].forEach(dx=>part(world,new THREE.SphereGeometry(1,10,6,0,Math.PI*2,0,Math.PI/2),"#B8C2C4",p.x+dx*s,p.y+1.4*s,p.z,0.45*s,0.45*s,0.45*s,1.05));}
   function rock(x,n,s,c){const p=G(x,n);part(world,ico,c||PAL.stone,p.x,p.y+0.4*s,p.z,1.3*s,0.9*s,1.1*s);}
 
-  // Horsetooth Rock: the notched summit block that looks like a horse's molar from Fort Collins (two big cusps with a deep notch, smaller knobs at the ends), long axis north-south
-  {const q=G(-3970,5633);const g=new THREE.Group();g.position.copy(q);g.rotation.y=0.15;world.add(g);const k=1.5;
-   const C1="#9A8A7A",C2="#8B7B6C",C3="#A89887";
-   [[-2.6,1.2,1.3,1.6,C2],[-1.3,2.3,1.5,1.9,C1],[0.0,1.0,0.5,1.5,C3],[1.3,2.6,1.6,2.0,C1],[2.7,1.5,1.3,1.7,C2],[3.6,0.7,0.9,1.3,C3]].forEach(([z,h,dz,dx,c])=>{
-     part(g,box,c,0,h*k/2,z*k,dx*k,h*k,dz*k,1.05);part(g,box,"#B3A595",0,h*k+0.04,z*k,dx*k*0.9,0.08,dz*k*0.9,0);});
-   part(g,box,"#857565",0,0.35,0.6,2.4*k,0.7,8.4*k,1.04);}
+  // Horsetooth Rock: the notched summit block that looks like a horse's molar from Fort Collins: a long pale-grey granite ridge with sheer sides, its top split by deep notches into rounded cusps (two big ones in the middle), long axis north-south
+  {const q=G(-3970,5633);const g=new THREE.Group();g.position.copy(q);g.rotation.y=0.15;world.add(g);const k=1.7;
+   const C=["#C9C3B6","#BDB6A8","#D3CDC1","#B2AB9D"];
+   const rock=(x,y,z,sx,sy,sz,c)=>{const m=new THREE.Mesh(new THREE.DodecahedronGeometry(1,0),new THREE.MeshLambertMaterial({color:c,flatShading:true}));m.position.set(x*k,y*k,z*k);m.scale.set(sx*k,sy*k,sz*k);m.rotation.set(x*0.7,z*0.9,0);g.add(m);};
+   part(g,box,"#B8B1A3",0,0.55*k,0.2*k,1.7*k,1.1*k,7.4*k,1.04);
+   [[-3.0,1.25,0.8,0.9,C[1]],[-1.7,1.85,0.95,1.0,C[0]],[-0.45,1.55,0.85,0.75,C[2]],[0.95,2.05,1.0,1.05,C[0]],[2.3,1.6,0.9,0.85,C[3]],[3.3,1.15,0.7,0.7,C[1]]].forEach(([z,h,sx,sz,c])=>{
+     rock(0,h*0.55,z,sx,h*0.6,sz,c);rock(0.15,h*0.85,z+0.1,sx*0.75,h*0.35,sz*0.7,c);});}
   const fallTex=stripeTex("#E4F6F6","#FFFFFF",64,128,22,9,14);fallTex.repeat.set(1,2.5);
   const fallMat=new THREE.MeshBasicMaterial({map:fallTex,side:THREE.DoubleSide,transparent:true,opacity:0.95});
   const rings=[],mist=[];
