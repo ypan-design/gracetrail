@@ -316,7 +316,7 @@ function rot(m,x,y,z){m.rotation.set(x,y,z);if(m.userData.hull)m.userData.hull.r
 
 /* tile & organic boundary */
 const C={x0:-3600,x1:10200,n0:-3300,n1:4300,ve:1.5};
-const LMCLEAR=[[-1651, -1432, 320], [113, 401, 360], [-1704.5, -1611.0, 520], [59, 899, 160]];const lmClear=(x,n)=>LMCLEAR.some(([a,b,r])=>Math.hypot(x-a,n-b)<r);
+const LMCLEAR=[[-1651, -1432, 320], [113, 401, 360], [-1704.5, -1611.0, 520], [59, 899, 160], [6330, 1360, 420], [6650, 1430, 260]];const lmClear=(x,n)=>LMCLEAR.some(([a,b,r])=>Math.hypot(x-a,n-b)<r);
 const LMFALLS=[];
 const w=C.x1-C.x0,d=C.n1-C.n0,cx=(C.x0+C.x1)/2,cn=(C.n0+C.n1)/2,S=100/Math.max(w,d),VE=C.ve;
 function qOf(x,n){return Math.max(Math.abs((x-cx)/(w/2)),Math.abs((n-cn)/(d/2)));}
