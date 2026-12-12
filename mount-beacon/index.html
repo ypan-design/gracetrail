@@ -20,7 +20,7 @@
 :root{
   color-scheme:light;
   --paper:#EEF4F1; --sheet:#FFFFFF; --ink:#1D2B26; --muted:#5F6F69; --rule:#D3DED9;
-  --tA:#E2553F; --tB:#E39A21; --tC:#6E4AA8;
+  --tA:#E2553F; --tB:#E39A21; --tC:#6E4AA8; --tD:#2F8F83; --tE:#C2457A; --tF:#3E6FB0; --tG:#7A9A2E; --tH:#B0682E; --tI:#5A5A9E;
   --display:"Archivo","Helvetica Neue",Arial,sans-serif;
   --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
@@ -85,7 +85,7 @@ button{font:inherit;color:inherit}
 .panel{position:absolute;left:0;top:0;bottom:0;width:var(--panel);display:flex;flex-direction:column;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-right:1px solid var(--rule);z-index:2}
 .head{padding:18px 22px 12px;display:flex;flex-direction:column;gap:4px}
 .head h1{font-family:var(--display);font-stretch:116%;font-weight:300;font-size:30px;line-height:1;margin:2px 0 0;letter-spacing:-.01em}
-.switch{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:4px;padding:6px 22px 12px;border-bottom:1px solid var(--rule)}
+.switch{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:4px;padding:6px 22px 12px;border-bottom:1px solid var(--rule)}
 .switch button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:7px 8px 8px;border:1px solid var(--rule);background:var(--sheet);border-radius:6px;cursor:pointer;text-align:left;transition:border-color .2s,background .2s}
 .switch button:hover{border-color:var(--ink)}
 .switch button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--sheet)}
@@ -214,18 +214,7 @@ button{font:inherit;color:inherit}
   </div>
 </div>
 
-<noscript id="trail-text">
-<section>
-<h2>Casino Trail to the casino site</h2>
-<p>1.0 mi one way · 1 to 1.5 hr up · Strenuous</p>
-<p>The red-blazed Casino Trail climbs steeply from Mount Beacon Park beside the old incline railway, by stairs and then switchbacks, to the ruins at the casino site on the north summit. No official distance is published; it is measured on the map.</p>
-<ol>
-<li><strong>Mount Beacon Park trailhead</strong>: Scenic Hudson's Mount Beacon Park sits at the foot of the mountain on Wolcott Avenue (Route 9D) in Beacon. The lower station of the incline railway stood on Wolcott Avenue.</li>
-<li><strong>Stairs beside the old railway</strong>: Where the Casino Trail begins, a long series of steps climbs beside the bed of the abandoned railway. The first mile climbs about 1,000 feet.</li>
-<li><strong>Casino site and incline ruins</strong>: The Mount Beacon Incline Railway opened on Memorial Day 1902 and was the steepest in existence while it ran, with an average grade of 65 percent. A hotel and casino stood at the top; fire burned both in 1927 and they were rebuilt within a year. The railway stopped running in 1978. A concrete platform at the casino site looks up the Hudson River to Poughkeepsie and across to the Catskills and Shawangunks.</li>
-</ol>
-</section>
-</noscript>
+<noscript id="trail-text"> <section> <h2>Casino Trail to the casino site</h2> <p>1.0 mi one way · 1 to 1.5 hr up · Strenuous</p> <p>The red-blazed Casino Trail climbs steeply from Mount Beacon Park beside the old incline railway, by stairs and then switchbacks, to the ruins at the casino site on the north summit. No official distance is published; it is measured on the map.</p> <ol> <li><strong>Mount Beacon Park trailhead</strong>: Scenic Hudson's Mount Beacon Park sits at the foot of the mountain on Wolcott Avenue (Route 9D) in Beacon. The lower station of the incline railway stood on Wolcott Avenue.</li> <li><strong>Stairs beside the old railway</strong>: Where the Casino Trail begins, a long series of steps climbs beside the bed of the abandoned railway. The first mile climbs about 1,000 feet.</li> <li><strong>Casino site and incline ruins</strong>: The Mount Beacon Incline Railway opened on Memorial Day 1902 and was the steepest in existence while it ran, with an average grade of 65 percent. A hotel and casino stood at the top; fire burned both in 1927 and they were rebuilt within a year. The railway stopped running in 1978. A concrete platform at the casino site looks up the Hudson River to Poughkeepsie and across to the Catskills and Shawangunks.</li> </ol> </section> <section> <h2>North Beacon and the DAR monument</h2> <p>3.6 mi round trip · 2.5 to 3 hr · Strenuous</p> <p>Up the Casino Trail to the casino site, then on along the ridge to the north summit and the monument to the Revolutionary War signal fires. Distance from AllTrails. The fire tower on South Beacon is on the Breakneck Ridge page.</p> <ol> <li><strong>Mount Beacon Park trailhead</strong>: Scenic Hudson's Mount Beacon Park sits at the foot of the mountain on Wolcott Avenue (Route 9D) in Beacon. The lower station of the incline railway stood on Wolcott Avenue.</li> <li><strong>Stairs beside the old railway</strong>: Where the Casino Trail begins, a long series of steps climbs beside the bed of the abandoned railway. The first mile climbs about 1,000 feet.</li> <li><strong>Casino site and incline ruins</strong>: The Mount Beacon Incline Railway opened on Memorial Day 1902 and was the steepest in existence while it ran, with an average grade of 65 percent. A hotel and casino stood at the top; fire burned both in 1927 and they were rebuilt within a year. The railway stopped running in 1978. A concrete platform at the casino site looks up the Hudson River to Poughkeepsie and across to the Catskills and Shawangunks.</li> <li><strong>North Beacon and the signal fire monument</strong>: The 1,516-foot north summit, with radio antennas. Signal fires lit on the mountain during the American Revolution gave the mountain and the city of Beacon their name; in 1901 the local chapter of the Daughters of the American Revolution raised a tall fieldstone monument at the site of the original signal fire.</li> </ol> </section> </noscript>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
@@ -240,16 +229,18 @@ const PAL={ground:"#BFE3D3",groundN:"#A3D0BE",riparian:"#D2EDE2",rock:"#DDB28A",
 
 /* ================= data ================= */
 const CANYONS=[];
-const TRAILS=[{"id":"A","name":"Casino Trail to the casino site","short":"Casino Trail","official":1.0,"unit":"one way","route":"Out & back","time":"1 to 1.5 hr up","level":"Strenuous","color":"--tA","desc":"The red-blazed Casino Trail climbs steeply from Mount Beacon Park beside the old incline railway, by stairs and then switchbacks, to the ruins at the casino site on the north summit. No official distance is published; it is measured on the map.","anchors":[[-4045,2413,212,0.0],[-4034,2327,214,0.016],[-4025,2263,217,0.029],[-4002,2159,224,0.049],[-3994,2113,228,0.058],[-3987,2084,231,0.063],[-3969,2038,237,0.073],[-3946,1996,240,0.082],[-3917,1961,243,0.09],[-3888,1935,245,0.098],[-3844,1911,252,0.107],[-3750,1908,256,0.125],[-3689,1907,259,0.137],[-3638,1902,263,0.146],[-3598,1903,266,0.155],[-3568,1914,269,0.161],[-3536,1914,273,0.167],[-3501,1906,277,0.174],[-3431,1891,285,0.187],[-3401,1887,290,0.193],[-3353,1877,298,0.202],[-3317,1869,305,0.209],[-3292,1844,316,0.216],[-3258,1826,326,0.224],[-3230,1814,338,0.23],[-3203,1802,348,0.236],[-3161,1774,362,0.245],[-3109,1713,388,0.262],[-3080,1725,407,0.268],[-3043,1739,417,0.276],[-3009,1754,424,0.283],[-2978,1773,433,0.29],[-2929,1800,441,0.301],[-2880,1833,453,0.312],[-2833,1864,470,0.322],[-2786,1895,484,0.333],[-2736,1929,495,0.344],[-2710,1947,502,0.35],[-2682,1973,508,0.358],[-2656,1996,512,0.364],[-2623,2024,517,0.372],[-2592,2035,523,0.379],[-2593,2006,531,0.385],[-2612,1981,535,0.391],[-2629,1949,539,0.398],[-2641,1916,545,0.405],[-2655,1877,551,0.413],[-2672,1833,557,0.422],[-2683,1790,563,0.43],[-2692,1755,570,0.437],[-2695,1711,581,0.445],[-2671,1701,594,0.452],[-2650,1724,599,0.458],[-2622,1757,603,0.466],[-2597,1783,608,0.473],[-2571,1806,614,0.48],[-2540,1828,621,0.487],[-2509,1841,629,0.494],[-2473,1848,641,0.5],[-2429,1854,656,0.509],[-2376,1864,673,0.519],[-2345,1870,682,0.525],[-2287,1882,701,0.536],[-2232,1897,717,0.547],[-2182,1917,729,0.557],[-2130,1939,739,0.568],[-2081,1952,749,0.578],[-2035,1956,758,0.586],[-2001,1949,765,0.593],[-1977,1924,771,0.6],[-1959,1898,777,0.606],[-1935,1879,781,0.612],[-1904,1853,787,0.619],[-1894,1817,794,0.627],[-1916,1785,803,0.634],[-1947,1780,808,0.64],[-1990,1776,816,0.648],[-2025,1766,821,0.655],[-2057,1755,827,0.662],[-2087,1726,837,0.67],[-2091,1683,849,0.678],[-2076,1646,861,0.686],[-2047,1615,870,0.694],[-2025,1581,878,0.702],[-2022,1542,885,0.709],[-2013,1506,891,0.716],[-1988,1480,911,0.723],[-1889,1429,924,0.744],[-1793,1376,942,0.765],[-1716,1283,975,0.788],[-1731,1242,1005,0.796],[-1775,1211,1012,0.806],[-1796,1189,1026,0.812],[-1834,1170,1043,0.82],[-1937,1127,1052,0.841],[-1951,1097,1069,0.848],[-1980,1038,1086,0.86],[-2010,982,1097,0.872],[-2032,943,1108,0.881],[-2041,900,1118,0.889],[-2050,856,1136,0.898],[-2058,822,1147,0.904],[-2060,784,1152,0.912],[-2040,759,1160,0.918],[-2001,752,1165,0.926],[-1962,735,1170,0.934],[-1987,683,1177,0.945],[-2025,653,1188,0.954],[-2048,626,1191,0.961],[-2066,590,1201,0.969],[-2104,625,1204,0.978],[-2130,647,1210,0.985],[-2155,630,1212,0.991],[-2186,606,1209,0.998],[-2219,591,1204,1.005],[-2247,606,1200,1.012],[-2290,617,1198,1.021],[-2310,602,1197,1.026]]}];
-const STOPS=[{"id":"A1","trails":["A"],"x":-4045,"n":2413,"name":"Mount Beacon Park trailhead","desc":"Scenic Hudson's Mount Beacon Park sits at the foot of the mountain on Wolcott Avenue (Route 9D) in Beacon. The lower station of the incline railway stood on Wolcott Avenue."},
- {"id":"A2","trails":["A"],"x":-3203,"n":1802,"name":"Stairs beside the old railway","desc":"Where the Casino Trail begins, a long series of steps climbs beside the bed of the abandoned railway. The first mile climbs about 1,000 feet."},
- {"id":"A3","trails":["A"],"x":-2310,"n":602,"name":"Casino site and incline ruins","desc":"The Mount Beacon Incline Railway opened on Memorial Day 1902 and was the steepest in existence while it ran, with an average grade of 65 percent. A hotel and casino stood at the top; fire burned both in 1927 and they were rebuilt within a year. The railway stopped running in 1978. A concrete platform at the casino site looks up the Hudson River to Poughkeepsie and across to the Catskills and Shawangunks."}];
-const ORDER={"A":["A1","A2","A3"]};
+const TRAILS=[{"id":"A","name":"Casino Trail to the casino site","short":"Casino Trail","official":1.0,"unit":"one way","route":"Out & back","time":"1 to 1.5 hr up","level":"Strenuous","color":"--tA","desc":"The red-blazed Casino Trail climbs steeply from Mount Beacon Park beside the old incline railway, by stairs and then switchbacks, to the ruins at the casino site on the north summit. No official distance is published; it is measured on the map.","anchors":[[-4045,2413,212,0.0],[-4034,2327,214,0.016],[-4025,2263,217,0.029],[-4002,2159,224,0.049],[-3994,2113,228,0.058],[-3987,2084,231,0.063],[-3969,2038,237,0.073],[-3946,1996,240,0.082],[-3917,1961,243,0.09],[-3888,1935,245,0.098],[-3844,1911,252,0.107],[-3750,1908,256,0.125],[-3689,1907,259,0.137],[-3638,1902,263,0.146],[-3598,1903,266,0.155],[-3568,1914,269,0.161],[-3536,1914,273,0.167],[-3501,1906,277,0.174],[-3431,1891,285,0.187],[-3401,1887,290,0.193],[-3353,1877,298,0.202],[-3317,1869,305,0.209],[-3292,1844,316,0.216],[-3258,1826,326,0.224],[-3230,1814,338,0.23],[-3203,1802,348,0.236],[-3161,1774,362,0.245],[-3109,1713,388,0.262],[-3080,1725,407,0.268],[-3043,1739,417,0.276],[-3009,1754,424,0.283],[-2978,1773,433,0.29],[-2929,1800,441,0.301],[-2880,1833,453,0.312],[-2833,1864,470,0.322],[-2786,1895,484,0.333],[-2736,1929,495,0.344],[-2710,1947,502,0.35],[-2682,1973,508,0.358],[-2656,1996,512,0.364],[-2623,2024,517,0.372],[-2592,2035,523,0.379],[-2593,2006,531,0.385],[-2612,1981,535,0.391],[-2629,1949,539,0.398],[-2641,1916,545,0.405],[-2655,1877,551,0.413],[-2672,1833,557,0.422],[-2683,1790,563,0.43],[-2692,1755,570,0.437],[-2695,1711,581,0.445],[-2671,1701,594,0.452],[-2650,1724,599,0.458],[-2622,1757,603,0.466],[-2597,1783,608,0.473],[-2571,1806,614,0.48],[-2540,1828,621,0.487],[-2509,1841,629,0.494],[-2473,1848,641,0.5],[-2429,1854,656,0.509],[-2376,1864,673,0.519],[-2345,1870,682,0.525],[-2287,1882,701,0.536],[-2232,1897,717,0.547],[-2182,1917,729,0.557],[-2130,1939,739,0.568],[-2081,1952,749,0.578],[-2035,1956,758,0.586],[-2001,1949,765,0.593],[-1977,1924,771,0.6],[-1959,1898,777,0.606],[-1935,1879,781,0.612],[-1904,1853,787,0.619],[-1894,1817,794,0.627],[-1916,1785,803,0.634],[-1947,1780,808,0.64],[-1990,1776,816,0.648],[-2025,1766,821,0.655],[-2057,1755,827,0.662],[-2087,1726,837,0.67],[-2091,1683,849,0.678],[-2076,1646,861,0.686],[-2047,1615,870,0.694],[-2025,1581,878,0.702],[-2022,1542,885,0.709],[-2013,1506,891,0.716],[-1988,1480,911,0.723],[-1889,1429,924,0.744],[-1793,1376,942,0.765],[-1716,1283,975,0.788],[-1731,1242,1005,0.796],[-1775,1211,1012,0.806],[-1796,1189,1026,0.812],[-1834,1170,1043,0.82],[-1937,1127,1052,0.841],[-1951,1097,1069,0.848],[-1980,1038,1086,0.86],[-2010,982,1097,0.872],[-2032,943,1108,0.881],[-2041,900,1118,0.889],[-2050,856,1136,0.898],[-2058,822,1147,0.904],[-2060,784,1152,0.912],[-2040,759,1160,0.918],[-2001,752,1165,0.926],[-1962,735,1170,0.934],[-1987,683,1177,0.945],[-2025,653,1188,0.954],[-2048,626,1191,0.961],[-2066,590,1201,0.969],[-2104,625,1204,0.978],[-2130,647,1210,0.985],[-2155,630,1212,0.991],[-2186,606,1209,0.998],[-2219,591,1204,1.005],[-2247,606,1200,1.012],[-2290,617,1198,1.021],[-2310,602,1197,1.026]]},
+ {"id":"B","name":"North Beacon and the DAR monument","short":"North Beacon","official":3.6,"unit":"round trip","route":"Out & back","time":"2.5 to 3 hr","level":"Strenuous","color":"--tB","desc":"Up the Casino Trail to the casino site, then on along the ridge to the north summit and the monument to the Revolutionary War signal fires. Distance from AllTrails. The fire tower on South Beacon is on the Breakneck Ridge page.","anchors":[[-4045,2413,212,0.0],[-4034,2327,214,0.016],[-4025,2263,217,0.029],[-4002,2159,224,0.049],[-3994,2113,228,0.058],[-3987,2084,231,0.063],[-3969,2038,237,0.073],[-3946,1996,240,0.082],[-3917,1961,243,0.09],[-3888,1935,245,0.098],[-3844,1911,252,0.107],[-3750,1908,256,0.125],[-3689,1907,259,0.137],[-3638,1902,263,0.146],[-3598,1903,266,0.155],[-3568,1914,269,0.161],[-3536,1914,273,0.167],[-3501,1906,277,0.174],[-3431,1891,285,0.187],[-3401,1887,290,0.193],[-3353,1877,298,0.202],[-3317,1869,305,0.209],[-3292,1844,316,0.216],[-3258,1826,326,0.224],[-3230,1814,338,0.23],[-3203,1802,348,0.236],[-3161,1774,362,0.245],[-3109,1713,388,0.262],[-3080,1725,407,0.268],[-3043,1739,417,0.276],[-3009,1754,424,0.283],[-2978,1773,433,0.29],[-2929,1800,441,0.301],[-2880,1833,453,0.312],[-2833,1864,470,0.322],[-2786,1895,484,0.333],[-2736,1929,495,0.344],[-2710,1947,502,0.35],[-2682,1973,508,0.358],[-2656,1996,512,0.364],[-2623,2024,517,0.372],[-2592,2035,523,0.379],[-2593,2006,531,0.385],[-2612,1981,535,0.391],[-2629,1949,539,0.398],[-2641,1916,545,0.405],[-2655,1877,551,0.413],[-2672,1833,557,0.422],[-2683,1790,563,0.43],[-2692,1755,570,0.437],[-2695,1711,581,0.445],[-2671,1701,594,0.452],[-2650,1724,599,0.458],[-2622,1757,603,0.466],[-2597,1783,608,0.473],[-2571,1806,614,0.48],[-2540,1828,621,0.487],[-2509,1841,629,0.494],[-2473,1848,641,0.5],[-2429,1854,656,0.509],[-2376,1864,673,0.519],[-2345,1870,682,0.525],[-2287,1882,701,0.536],[-2232,1897,717,0.547],[-2182,1917,729,0.557],[-2130,1939,739,0.568],[-2081,1952,749,0.578],[-2035,1956,758,0.586],[-2001,1949,765,0.593],[-1977,1924,771,0.6],[-1959,1898,777,0.606],[-1935,1879,781,0.612],[-1904,1853,787,0.619],[-1894,1817,794,0.627],[-1916,1785,803,0.634],[-1947,1780,808,0.64],[-1990,1776,816,0.648],[-2025,1766,821,0.655],[-2057,1755,827,0.662],[-2087,1726,837,0.67],[-2091,1683,849,0.678],[-2076,1646,861,0.686],[-2047,1615,870,0.694],[-2025,1581,878,0.702],[-2022,1542,885,0.709],[-2013,1506,891,0.716],[-1988,1480,911,0.723],[-1889,1429,924,0.744],[-1793,1376,942,0.765],[-1716,1283,975,0.788],[-1731,1242,1005,0.796],[-1775,1211,1012,0.806],[-1796,1189,1026,0.812],[-1834,1170,1043,0.82],[-1937,1127,1052,0.841],[-1951,1097,1069,0.848],[-1980,1038,1086,0.86],[-2010,982,1097,0.872],[-2032,943,1108,0.881],[-2041,900,1118,0.889],[-2050,856,1136,0.898],[-2058,822,1147,0.904],[-2060,784,1152,0.912],[-2040,759,1160,0.918],[-2001,752,1165,0.926],[-1962,735,1170,0.934],[-1987,683,1177,0.945],[-2025,653,1188,0.954],[-2048,626,1191,0.961],[-2066,590,1201,0.969],[-2104,625,1204,0.978],[-2130,647,1210,0.985],[-2155,630,1212,0.991],[-2186,606,1209,0.998],[-2219,591,1204,1.005],[-2247,606,1200,1.012],[-2290,617,1198,1.021],[-2290,617,1198,1.03],[-2247,606,1200,1.039],[-2219,591,1204,1.046],[-2186,606,1209,1.053],[-2162,624,1212,1.059],[-2130,647,1210,1.066],[-2104,625,1205,1.073],[-2066,590,1203,1.083],[-2073,547,1201,1.091],[-2060,510,1202,1.099],[-2038,446,1203,1.111],[-1983,426,1204,1.122],[-1943,423,1207,1.13],[-1910,431,1208,1.137],[-1850,447,1211,1.148],[-1817,429,1212,1.156],[-1792,394,1213,1.164],[-1767,371,1215,1.17],[-1717,337,1216,1.182],[-1607,278,1218,1.205],[-1547,244,1220,1.218],[-1495,226,1224,1.229],[-1399,186,1234,1.248],[-1310,156,1240,1.266],[-1208,100,1249,1.288],[-1144,48,1257,1.304],[-1035,-5,1264,1.327],[-1006,-30,1271,1.334],[-968,-46,1279,1.342],[-810,-46,1284,1.372],[-761,-37,1289,1.381],[-790,-18,1299,1.388],[-799,17,1307,1.395],[-791,60,1318,1.403],[-786,102,1328,1.411],[-775,148,1337,1.42],[-758,197,1346,1.43],[-743,262,1355,1.443],[-711,302,1365,1.453],[-669,332,1376,1.462],[-629,360,1385,1.472],[-618,409,1394,1.481],[-587,436,1401,1.49],[-537,458,1407,1.501],[-518,491,1409,1.508],[-495,516,1412,1.514],[-471,540,1415,1.521],[-433,515,1421,1.53],[-428,482,1424,1.536],[-426,452,1428,1.542],[-417,414,1432,1.549],[-396,370,1435,1.559],[-379,338,1437,1.566],[-342,289,1438,1.577],[-313,263,1438,1.585],[-278,236,1439,1.593],[-246,234,1442,1.599],[-212,253,1446,1.607],[-177,255,1449,1.613],[-121,247,1454,1.624],[-85,231,1457,1.632],[-45,276,1461,1.643],[-25,312,1464,1.651],[-35,336,1470,1.657],[-97,334,1473,1.669],[-132,358,1477,1.677],[-180,384,1481,1.687],[-218,411,1487,1.696],[-212,453,1494,1.705],[-166,475,1501,1.715],[-112,474,1507,1.725],[-65,498,1511,1.735],[-52,526,1513,1.741]]}];
+const STOPS=[{"id":"1","trails":["A","B"],"x":-4045,"n":2413,"name":"Mount Beacon Park trailhead","desc":"Scenic Hudson's Mount Beacon Park sits at the foot of the mountain on Wolcott Avenue (Route 9D) in Beacon. The lower station of the incline railway stood on Wolcott Avenue."},
+ {"id":"2","trails":["A","B"],"x":-3203,"n":1802,"name":"Stairs beside the old railway","desc":"Where the Casino Trail begins, a long series of steps climbs beside the bed of the abandoned railway. The first mile climbs about 1,000 feet."},
+ {"id":"3","trails":["A","B"],"x":-2310,"n":602,"name":"Casino site and incline ruins","desc":"The Mount Beacon Incline Railway opened on Memorial Day 1902 and was the steepest in existence while it ran, with an average grade of 65 percent. A hotel and casino stood at the top; fire burned both in 1927 and they were rebuilt within a year. The railway stopped running in 1978. A concrete platform at the casino site looks up the Hudson River to Poughkeepsie and across to the Catskills and Shawangunks."},
+ {"id":"B1","trails":["B"],"x":-52,"n":526,"name":"North Beacon and the signal fire monument","desc":"The 1,516-foot north summit, with radio antennas. Signal fires lit on the mountain during the American Revolution gave the mountain and the city of Beacon their name; in 1901 the local chapter of the Daughters of the American Revolution raised a tall fieldstone monument at the site of the original signal fire."}];
+const ORDER={"A":["1","2","3"],"B":["1","2","3","B1"]};
 const SPECIES={
  mtlaurel:{name:"Mountain laurel",latin:"Kalmia latifolia",color:"#F4C9D8",shape:"dome",bloom:[5,6],sum:"An evergreen shrub of rocky ridges, covered in early summer with clusters of pink-and-white cup-shaped flowers.",rule:(d,e,g,s)=>e>800},
  aster:{name:"White wood aster",latin:"Eurybia divaricata",color:"#F6F4EC",shape:"dome",bloom:[8,9,10],sum:"Loose clusters of small white daisies on zigzag stems in the late-summer woods.",rule:(d,e,g,s)=>true}
 };
-const FLORA={"A":["aster","mtlaurel"]};
+const FLORA={"A":["aster","mtlaurel"],"B":["aster","mtlaurel"]};
 const WILD={
  deer:{name:"White-tailed deer",color:"#B98A5E",sum:"White-tailed deer move through the oak woods on the ridge."},
  turkey:{name:"Wild turkey",color:"#4A3A2E",sum:"Wild turkeys feed in the woods along the ridge trails."},
@@ -257,7 +248,7 @@ const WILD={
  hawk:{name:"Red-tailed hawk",color:"#A8572F",sum:"Hawks ride the wind over the Hudson below the summits."}
 };
 
-const PHOTOS={"stop":{"A3":[{"f":"../photos/pl_beacon2_casino_0.jpg","by":"Spavlovic","lic":"CC BY-SA 3.0","src":"https://commons.wikimedia.org/wiki/File:Wheel_house.jpg","t":"Wheel house"}]},"animal":{"deer":[{"f":"../photos/sp_deer_2.jpg","by":"LassenNPS","lic":"BY 2.0","src":"https://www.flickr.com/photos/61860846@N05/9401081133","t":"Pair of Mule Deer: Odocoileus hemionus californicus"}],"squirrel":[{"f":"../photos/sp_squirrel_1.jpg","by":"sonstroem","lic":"BY 2.0","src":"https://www.flickr.com/photos/96964826@N05/19792172568","t":"Western Gray Squirrel"}],"hawk":[{"f":"../photos/sp_hawk_2.jpg","by":"mark6mauno","lic":"BY-SA 2.0","src":"https://www.flickr.com/photos/98147195@N00/6604970029","t":"Buteo jamaicensis (Red-tailed Hawk)"}]},"flower":{}};
+const PHOTOS={"stop":{"3":[{"f":"../photos/pl_beacon2_casino_0.jpg","by":"Spavlovic","lic":"CC BY-SA 3.0","src":"https://commons.wikimedia.org/wiki/File:Wheel_house.jpg","t":"Wheel house"}],"B1":[{"f":"../photos/pl_beacon2_north_0.jpg","by":"Daniel Case","lic":"CC BY-SA 3.0","src":"https://commons.wikimedia.org/wiki/File:North_Beacon_Mountain_DAR_monument.jpg","t":"North Beacon Mountain DAR monument"}]},"animal":{"deer":[{"f":"../photos/sp_deer_2.jpg","by":"LassenNPS","lic":"BY 2.0","src":"https://www.flickr.com/photos/61860846@N05/9401081133","t":"Pair of Mule Deer: Odocoileus hemionus californicus"}],"squirrel":[{"f":"../photos/sp_squirrel_1.jpg","by":"sonstroem","lic":"BY 2.0","src":"https://www.flickr.com/photos/96964826@N05/19792172568","t":"Western Gray Squirrel"}],"hawk":[{"f":"../photos/sp_hawk_2.jpg","by":"mark6mauno","lic":"BY-SA 2.0","src":"https://www.flickr.com/photos/98147195@N00/6604970029","t":"Buteo jamaicensis (Red-tailed Hawk)"}]},"flower":{}};
 /* wildlife7:start */if(WILD["lion"])WILD["lion"].sum="Rare here: a specially protected mammal in California; Monrovia's preserve plan records numerous sightings by visitors and staff, and the hills serve as a wildlife corridor.";PHOTOS.animal["goldeneagle"]=[{"f": "../photos/sp_goldeneagle_0.jpg", "by": "Giles Laurent", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:015_Wild_Golden_Eagle_in_flight_at_Pfyn-Finges_(Switzerland)_Photo_by_Giles_Laurent.jpg", "t": "Golden eagle"}];/* wildlife7:end */
 /* ================= terrain ================= */
 const X0=-5900,X1=1800,N0=-3700,N1=3900,STEP=35;
@@ -320,7 +311,7 @@ function rot(m,x,y,z){m.rotation.set(x,y,z);if(m.userData.hull)m.userData.hull.r
 
 /* tile & organic boundary */
 const C={x0:-5700,x1:1600,n0:-3500,n1:3700,ve:1.4};
-const LMCLEAR=[[119, -2035, 160], [-2311, 610, 160]];const lmClear=(x,n)=>LMCLEAR.some(([a,b,r])=>Math.hypot(x-a,n-b)<r);
+const LMCLEAR=[[-23,605,180],[-60,480,220],[119, -2035, 160], [-2311, 610, 160]];const lmClear=(x,n)=>LMCLEAR.some(([a,b,r])=>Math.hypot(x-a,n-b)<r);
 const LMFALLS=[];
 const w=C.x1-C.x0,d=C.n1-C.n0,cx=(C.x0+C.x1)/2,cn=(C.n0+C.n1)/2,S=100/Math.max(w,d),VE=C.ve;
 function qOf(x,n){return Math.max(Math.abs((x-cx)/(w/2)),Math.abs((n-cn)/(d/2)));}
@@ -517,7 +508,7 @@ const flowerGroups={},clusters=[];
 (function(){
   const r=rng(53),FS=1.8;
   TRAILS.forEach(T=>{const buckets={};
-    FLORA[T.id].forEach(k=>{const sp=SPECIES[k];let got=0,tries=0;const want=T.id==="C"?4:3;
+    FLORA[T.id].forEach(k=>{const sp=SPECIES[k];let got=0,tries=0;const want=3;
       while(got<want&&tries<5000){tries++;const p=T.pts[Math.floor(r()*T.pts.length)];const x=p.x+(r()-.5)*500,n=p.n+(r()-.5)*500;
         if(qOf(x,n)>0.85)continue;
         const e=surf(x,n),gx=(surf(x+40,n)-surf(x-40,n))/80,gn=(surf(x,n+40)-surf(x,n-40))/80,g=Math.hypot(gx,gn),s=g>1e-4?gn/g:0;
@@ -563,6 +554,14 @@ const anim={};
    part(g,box,"#2A2522",-0.6,0.55,-0.56,0.3,0.4,0.02,0);part(g,box,"#2A2522",-0.6,0.55,0.56,0.3,0.4,0.02,0);
    const wh=part(g,new THREE.CylinderGeometry(1,1,0.12,16),"#6B4A36",-0.6,0.45,0,0.32,1,0.32,1.03);wh.rotation.x=Math.PI/2;}
 
+  // North Beacon: the 1901 DAR signal-fire monument, a tall tapering fieldstone obelisk on a low stone base, and the radio masts on the summit
+  {const q=G(-23,605);const g=new THREE.Group();g.position.copy(q);g.scale.set(1.6,1.6,1.6);world.add(g);
+   part(g,box,"#8E8577",0,0.12,0,1.0,0.24,1.0,1.05);
+   part(g,new THREE.CylinderGeometry(0.16,0.3,2.6,4),"#7C6E5E",0,1.54,0,1,1,1,1.05).rotation.y=Math.PI/4;
+   part(g,new THREE.ConeGeometry(0.17,0.25,4),"#6E6152",0,2.96,0,1,1,1,1.05).rotation.y=Math.PI/4;}
+  [[-150,470,3.2],[60,430,2.6]].forEach(([x,n,hh])=>{const p=G(x,n);const g=new THREE.Group();g.position.copy(p);world.add(g);
+   [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([a,b])=>part(g,new THREE.CylinderGeometry(1,1,1,5),"#8E948F",a*0.14,hh/2,b*0.14,0.03,hh,0.03,0));
+   for(let i=1;i<6;i++)part(g,box,i%2?"#C2412D":"#F2F0EA",0,hh*i/6,0,0.32,0.06,0.32,0);});
   anim.water=anim.water||{fallTex:{offset:{y:0}},rings:[],mist:[]};
 })();
 
@@ -900,7 +899,7 @@ const STOP={};STOPS.forEach(s=>{s.v=G(s.x,s.n,0.6);STOP[s.id]=s;});
 function viewPoints(v){
   if(v==="all"){const p=[];boundary.forEach((b,i)=>{const X=(b.x-cx)*S,Z=-(b.n-cn)*S;p.push(new THREE.Vector3(X,-BAND-BASEH,Z),new THREE.Vector3(X,0,Z));});p.push(new THREE.Vector3(0,MAXY*0.8,0));return p;}
   const T=TR[v],p=[];T.world.forEach((q,i)=>{if(i%3===0)p.push(q.clone(),q.clone().add(new THREE.Vector3(0,3,0)));});ORDER[v].forEach(id=>p.push(STOP[id].v.clone()));return p;}
-const VIEWAZ={"all":2.4,"A":2.4};
+const VIEWAZ={"all":2.4,"A":2.4,"B":2.4};
 function fitFor(v,az,el){
   const W=stage.clientWidth,Hh=stage.clientHeight,m=margins();
   const fwd=dirOf(az,el).negate(),right=new THREE.Vector3().crossVectors(fwd,new THREE.Vector3(0,1,0)).normalize(),up=new THREE.Vector3().crossVectors(right,fwd).normalize();
@@ -1031,9 +1030,9 @@ function floraList(ks){return `<ul class="list" data-kind="flower">${ks.map(k=>{
 function renderPanel(){let h="";const {ws,fs}=speciesHere();
   if(view==="all"){
     h=`<div><div class="eyebrow">All trails</div><h2>The old incline railway up Mount Beacon</h2></div>
-    <p>Mount Beacon rises right behind the city of Beacon, New York; its south summit is the highest point of the Hudson Highlands. The Casino Trail climbs beside the old incline railway, once the world's steepest funicular, to the casino ruins and the view up the Hudson. The 1931 fire tower stands on the south summit beyond; the route to it from Breakneck Ridge is on our Breakneck Ridge page.</p>
+    <p>Mount Beacon rises right behind the city of Beacon, New York; its south summit is the highest point of the Hudson Highlands. The Casino Trail climbs beside the old incline railway, once the world's steepest funicular, to the casino ruins and the view up the Hudson. B continues to North Beacon, where signal fires burned during the American Revolution. The 1931 fire tower stands on the south summit beyond; the route to it from Breakneck Ridge is on our Breakneck Ridge page.</p>
     <div class="cards">${TRAILS.map(T=>`<button class="tcard" data-go="${T.id}"><span class="bd t" style="--c:var(${T.color})">${T.id}</span><span class="tn">${T.name}</span><span class="tm">${T.official} mi ${T.unit} · ↑ ${r10(T.gain)} ft · ${T.level}</span>${spark(T,70,26)}</button>`).join("")}</div>
-    <div><h3>How the numbers work</h3><p class="note">Lettered stops belong to one trail: A2 is the second stop on Trail A.</p></div>
+    <div><h3>How the numbers work</h3><p class="note">Plain numbers mark spots both trails pass. Lettered stops belong to one trail: B1 is the first stop on Trail B.</p></div>
     <div><h3>Wildlife on the mountain</h3>${wildList(ws)}</div>
     <div><h3>Flowers on the model</h3>${floraList(fs)}</div>
     <p class="note">Mount Beacon Park (Scenic Hudson), 788 Wolcott Ave, Beacon, New York. Open dawn to dusk. The climb is steep and rocky; bring water. Terrain from USGS elevation data, stylized; not for navigation.</p>`;
@@ -1045,7 +1044,7 @@ function renderPanel(){let h="";const {ws,fs}=speciesHere();
     <div><h3>Stops</h3><ul class="list" data-kind="stop">${ORDER[T.id].map(id=>{const s=STOP[id],mm=mileOf(T,s.x,s.n);return `<li data-id="${id}"><button class="item">${stopBadge(id)}<span class="nm">${s.name}${mm?`<span class="mono">${mm.m.toFixed(2)} mi</span>`:""}</span><span class="ds">${s.desc}</span></button></li>`;}).join("")}</ul></div>
     <div><h3>Wildlife around this trail</h3>${wildList(ws)}</div>
     <div><h3>Flowers along the way</h3>${floraList(fs)}</div>
-    <div><h3>Read more</h3><div class="links">${({A:`<a href="https://www.scenichudson.org/mountbeacon" target="_blank" rel="noopener">Mount Beacon Park · Scenic Hudson</a><a href="https://en.wikipedia.org/wiki/Mount_Beacon_Incline_Railway" target="_blank" rel="noopener">Mount Beacon Incline Railway · Wikipedia</a>`})[T.id]||""}</div></div>`;}
+    <div><h3>Read more</h3><div class="links">${({A:`<a href="https://www.scenichudson.org/mountbeacon" target="_blank" rel="noopener">Mount Beacon Park · Scenic Hudson</a><a href="https://en.wikipedia.org/wiki/Mount_Beacon_Incline_Railway" target="_blank" rel="noopener">Mount Beacon Incline Railway · Wikipedia</a>`,B:`<a href="https://en.wikipedia.org/wiki/Mount_Beacon" target="_blank" rel="noopener">Mount Beacon · Wikipedia</a>`})[T.id]||""}</div></div>`;}
   $("#pbody").innerHTML=h;$("#pbody").scrollTop=0;
   document.querySelectorAll("#pbody [data-go]").forEach(b=>b.addEventListener("click",()=>select(b.dataset.go)));
   document.querySelectorAll('#pbody .list[data-kind="stop"] li').forEach(li=>{const id=li.dataset.id;li.querySelector("button").addEventListener("click",()=>openCard({kind:"stop",id,pos:()=>STOP[id].v}));
@@ -1100,7 +1099,7 @@ $("#zin").onclick=()=>goal.zoom=Math.min(30,goal.zoom*1.3);$("#zout").onclick=()
 $("#zfit").onclick=()=>{goal.az=VIEWAZ[view];goal.el=view==="all"?0.58:0.66;fitGoal();};
 const tog=(id,fn)=>$(id).addEventListener("click",e=>{const v=fn();e.currentTarget.setAttribute("aria-pressed",String(v));applyVisibility();});
 tog("#tgTopo",()=>topoOn=!topoOn);tog("#tgBase",()=>baseOn=!baseOn);tog("#tgTrees",()=>treesOn=!treesOn);tog("#tgAnimals",()=>animalsOn=!animalsOn);tog("#tgFlowers",()=>flowersOn=!flowersOn);
-addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey)return;const k={"0":"all","1":"A","2":"B","3":"C",Escape:"esc"}[e.key];if(!k)return;if(k==="esc"){if(cardItem){closeCard();return;}select("all");}else select(k);});
+addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey)return;const k={"0":"all","1":"A","2":"B",Escape:"esc"}[e.key];if(!k)return;if(k==="esc"){if(cardItem){closeCard();return;}select("all");}else select(k);});
 function resize(){const W=stage.clientWidth,Hh=stage.clientHeight;if(!W||!Hh)return;renderer.setSize(W,Hh,false);const a=W/Hh;cam.left=-VIEW*a/2;cam.right=VIEW*a/2;cam.top=VIEW/2;cam.bottom=-VIEW/2;}
 new ResizeObserver(()=>{resize();fitGoal();}).observe(stage);
 
@@ -1130,6 +1129,58 @@ function animate(tt,dt){
   W.rings.forEach((rg,i)=>{const u=(tt*0.5+i/3)%1;rg.scale.setScalar(0.5+u*1.6);rg.material.opacity=(1-u)*0.85;});
   W.mist.forEach(m=>{const u=(tt*0.35+m.ph)%1;m.m.position.set(m.x+Math.sin(tt+m.ph*6)*0.15,0.2+u*1.6,0.9+u*0.4);m.m.scale.setScalar(0.6+u*1.2);m.m.material.opacity=(1-u)*0.7;});
 }
+/* gt-roam v1 (2026-12-11, tiers): every land animal walks a wide loop of waypoints around its home spot, on land, away from the tile edge and corners, clear of trees, with short pauses */
+(function(){try{
+  const WET=/heron|egret|otter|turtle|beaver|alligator|seal|plover|dipper|goose|mink|watersnake|salamander|newt|blandings|slug|nene|whale|pelican|dolphin|fish|frog|duck|loon|crab/;
+  const CLIMB=/bighorn|goat|pika|marmot|chukar|rocksq|cliffchip|ringtail|lion/;
+  const SMALL=/squirrel|chipmunk|pika|quail|snake|rattler|lizard|gopher|marmot|grouse|groundhog|prairiedog|armadillo|ringtail|weasel|chip_|gsq|gmgs|rocksq|copperhead|kingsnake|gila|francolin|chukar|abert|douglassq|cliffchip|uinta|antsquirrel|montquail|gophersnake|turkey/;
+  const T2F=1/S, tile=Math.max(C.x1-C.x0,C.n1-C.n0);
+  /* tree and boulder spots in feet, bucketed */
+  const TB=new Map(),CELL=Math.max(120,tile/60),key=(i,j)=>i*100003+j;
+  const m4=new THREE.Matrix4(),pv=new THREE.Vector3(),q=new THREE.Quaternion(),sc=new THREE.Vector3();
+  treeGroup.children.forEach(o=>{if(!o.isInstancedMesh)return;if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();const gr=o.geometry.boundingSphere.radius;
+    for(let i=0;i<o.count;i++){o.getMatrixAt(i,m4);m4.decompose(pv,q,sc);const x=pv.x*T2F+cx,n=-pv.z*T2F+cn,r=Math.min(gr*Math.max(sc.x,sc.z),3)*T2F;
+      const k=key(Math.floor(x/CELL),Math.floor(n/CELL));if(!TB.has(k))TB.set(k,[]);TB.get(k).push([x,n,r]);}});
+  function treeGap(x,n){let best=1e9;const i0=Math.floor(x/CELL),j0=Math.floor(n/CELL);for(let i=i0-1;i<=i0+1;i++)for(let j=j0-1;j<=j0+1;j++){const L=TB.get(key(i,j));if(L)for(const t of L){const g=Math.hypot(t[0]-x,t[1]-n)-t[2];if(g<best)best=g;}}return best;}
+  const wetFns=["inLake","lakeAt","inPool","inRiver"].map(nm=>{try{return eval("typeof "+nm+"===\"function\"?"+nm+":null");}catch(e){return null;}}).filter(Boolean);
+  function wet(x,n){if(H(x,n)<=0.8)return true;for(const f of wetFns){try{if(f(x,n))return true;}catch(e){}}return false;}
+  function slope(x,n){const e=Math.max(8,tile/400);return Math.hypot(surf(x+e,n)-surf(x-e,n),surf(x,n+e)-surf(x,n-e))/(2*e);}
+  function ok(x,n,a,clear){if(qOf(x,n)>0.72)return false;if(wet(x,n))return false;if(!CLIMB.test(a.k)&&slope(x,n)>0.85)return false;return treeGap(x,n)>clear;}
+  function segOK(p,q2,a,clear){const L=Math.hypot(q2[0]-p[0],q2[1]-p[1]),N=Math.max(2,Math.ceil(L/(tile/80)));for(let i=1;i<N;i++){const t=i/N,x=p[0]+(q2[0]-p[0])*t,n=p[1]+(q2[1]-p[1])*t;if(!ok(x,n,a,clear*0.5))return false;}return true;}
+  const CUT=[];let seed=1;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+  animals.forEach((a,idx)=>{
+    if(!a.items||!a.items.length||a.rock||a.label||WET.test(a.k))return;
+    seed=1000+idx*7919;
+    const small=SMALL.test(a.k);
+    const hx=a.x,hn=a.n;const plen=a.path?Math.hypot(a.path[2]-a.path[0],a.path[3]-a.path[1]):0;
+    const R=Math.max(plen*1.5,Math.min(small?900:1600,Math.max(small?220:380,tile*(small?0.045:0.08))));
+    const clear0=(0.9*a.s+0.4)*T2F;let W=null,clear=clear0,tier=0;
+    for(const [cf,rf] of [[1,1],[0.5,1],[0.5,0.6],[0,0.6],[0,0.35]]){clear=clear0*cf;const Rr=R*rf;seed=1000+idx*7919;
+      let h0=[hx,hn];if(!ok(hx,hn,a,clear)){let got=null;for(let t=0;t<60&&!got;t++){const ang=t*2.399,rr=Rr*0.15*(1+t/6);const x=hx+Math.cos(ang)*rr,n=hn+Math.sin(ang)*rr;if(ok(x,n,a,clear))got=[x,n];}if(!got){const ccx=hx+(cx-hx)*0.25,ccn=hn+(cn-hn)*0.25;if(ok(ccx,ccn,a,clear))got=[ccx,ccn];}if(!got)continue;h0=got;}
+      const NW=small?5:6,Wt=[h0];
+      for(let k=1;k<NW;k++){let got=null;for(let t=0;t<16&&!got;t++){const ang=(k/NW)*Math.PI*2+(rnd()-.5)*0.9+idx,rr=Rr*(0.45+0.55*rnd());const x=h0[0]+Math.cos(ang)*rr,n=h0[1]+Math.sin(ang)*rr;
+          if(ok(x,n,a,clear)&&segOK(Wt[Wt.length-1],[x,n],a,clear))got=[x,n];}if(got)Wt.push(got);}
+      while(Wt.length>2&&!segOK(Wt[Wt.length-1],Wt[0],a,clear))Wt.pop();
+      if(Wt.length>=3){W=Wt;break;}tier++;}
+    if(!W)return;
+    if(clear<clear0)W.forEach(p=>CUT.push([p[0],p[1],clear0*1.3]));
+    /* timeline: walk each leg, then pause */
+    const v=(small?0.0028:0.0042)*tile*(0.85+0.3*rnd()),legs=[];let T=0;
+    for(let i=0;i<W.length;i++){const p=W[i],q2=W[(i+1)%W.length],L=Math.hypot(q2[0]-p[0],q2[1]-p[1]),dur=Math.max(1.5,L/v),pause=1.5+rnd()*3.5;legs.push({p,q:q2,t0:T,dur,pause});T+=dur+pause;}
+    a.roam={legs,T,ph:rnd()*T,small};a.x=W[0][0];a.n=W[0][1];
+  });
+  if(CUT.length){const z=new THREE.Matrix4().makeScale(0,0,0);treeGroup.children.forEach(o=>{if(!o.isInstancedMesh)return;let ch=false;for(let i=0;i<o.count;i++){o.getMatrixAt(i,m4);m4.decompose(pv,q,sc);const x=pv.x*T2F+cx,n=-pv.z*T2F+cn;if(CUT.some(c=>Math.hypot(c[0]-x,c[1]-n)<c[2]+Math.max(sc.x,sc.z)*T2F)){o.setMatrixAt(i,z);ch=true;}}if(ch)o.instanceMatrix.needsUpdate=true;});}
+  function roamTick(tt){animals.forEach(a=>{const r=a.roam;if(!r)return;let u=(tt+r.ph)%r.T,L=r.legs[0];for(const g of r.legs){if(u<g.t0+g.dur+g.pause){L=g;break;}}
+    const s=Math.min(1,Math.max(0,(u-L.t0)/L.dur)),e=s*s*(3-2*s),walking=s>0&&s<1;
+    const x=L.p[0]+(L.q[0]-L.p[0])*e,n=L.p[1]+(L.q[1]-L.p[1])*e,head=Math.atan2(L.q[1]-L.p[1],L.q[0]-L.p[0]);
+    const hopY=(a.hop&&walking)?Math.abs(Math.sin(tt*6+a.ph*9))*0.35:0;
+    a.items.forEach(it=>{const o=it.o;o.position.copy(G(x+(it.dx||0),n+(it.dn||0),hopY));
+      if(a.k==="snake"||/snake|rattler|copperhead/.test(a.k))o.rotation.y=head;else o.rotation.y+=((head-o.rotation.y+Math.PI*3)%(Math.PI*2)-Math.PI)*0.12;
+      const spd=6,sw=walking?Math.sin(tt*spd+a.ph*20)*0.45:0;(o.userData.legs||[]).forEach((Lg,i)=>Lg.rotation.z=(i%2?sw:-sw)*(i<2?1:-1));
+      if(walking&&!a.hop)o.position.y+=Math.abs(Math.sin(tt*spd))*0.05*a.s;
+      if(o.userData.neck)o.userData.neck.rotation.z=walking?0:-((Math.sin(tt*0.6+a.ph*5)+1)/2)*1.1;});});}
+  const _gtAnimate=animate;animate=function(tt,dt){_gtAnimate(tt,dt);roamTick(tt);};
+}catch(err){console.warn("gt-roam",err);}})();
 let last=performance.now(),T0=last,lastRender=0;
 function frame(t){requestAnimationFrame(frame);if(document.hidden)return;
   const moving=Math.abs(goal.az-cur.az)>1e-3||Math.abs(goal.el-cur.el)>1e-3||Math.abs(goal.zoom-cur.zoom)/goal.zoom>1e-3||cur.target.distanceTo(goal.target)>1e-2||ptrs.size>0;
