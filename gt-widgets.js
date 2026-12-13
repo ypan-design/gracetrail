@@ -40,8 +40,8 @@ function ck(n){var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?dec
 function cur(){var g=ck('googtrans');var m=g.match(/^\/[^\/]+\/(.+)$/);return m&&m[1]!=='en'?m[1]:'en';}
 function setLang(code){
   var host=location.hostname,base=host.replace(/^www\./,'');
-  var exp=code==='en'?'; expires=Thu, 01 Jan 1970 00:00:00 GMT':'; max-age=31536000';
-  var v=code==='en'?'':'/en/'+code;
+  var exp='; max-age=31536000';
+  var v='/en/'+code;
   ['',host,'.'+base].forEach(function(d){document.cookie='googtrans='+v+exp+'; path=/'+(d?'; domain='+d:'');});
   try{localStorage.setItem('gt-lang',code)}catch(e){}
   location.reload();
@@ -62,7 +62,7 @@ function openPop(btn,html){
   if(!pop){pop=document.createElement('div');pop.className='gtw-pop notranslate';pop.setAttribute('role','menu');document.body.appendChild(pop);
     document.addEventListener('click',function(e){if(pop&&!pop.hidden&&!pop.contains(e.target)&&!(owner&&owner.contains(e.target)))closePop();});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
-    window.addEventListener('resize',closePop);}
+    var lw=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==lw){lw=window.innerWidth;closePop();}});}
   pop.innerHTML=html;pop.hidden=false;owner=btn;btn.setAttribute('aria-expanded','true');
   var r=btn.getBoundingClientRect(),w=pop.offsetWidth,vw=window.innerWidth;
   var left=Math.min(Math.max(8,r.left),vw-w-8);
