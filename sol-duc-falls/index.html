@@ -324,7 +324,7 @@ function rot(m,x,y,z){m.rotation.set(x,y,z);if(m.userData.hull)m.userData.hull.r
 /* tile & organic boundary */
 const C={x0:-1200,x1:5600,n0:-3200,n1:1800,ve:1.3};
 const GTB_CLEAR=[[3890, -1260, 300]];function gtbClear(x,n){return GTB_CLEAR.some(c=>Math.hypot(x-c[0],n-c[1])<c[2]);}
-const LMFALLS=[{"x0":3971,"n0":-1251,"e0":2020,"x1":3808,"n1":-1268,"e1":1955,"w":40,"wx":3.0,"R":150,"cols":11,"arc":70,"taper":0.15,"out":0.35,"moss":"#5E8A46"}];
+const LMFALLS=[{"x0":3971,"n0":-1251,"e0":2125,"x1":3808,"n1":-1268,"e1":1955,"w":45,"wx":3.0,"R":200,"cols":13,"arc":75,"taper":0.15,"out":0.35,"moss":"#5E8A46"}];
 const w=C.x1-C.x0,d=C.n1-C.n0,cx=(C.x0+C.x1)/2,cn=(C.n0+C.n1)/2,S=100/Math.max(w,d),VE=C.ve;
 function qOf(x,n){return Math.max(Math.abs((x-cx)/(w/2)),Math.abs((n-cn)/(d/2)));}
 const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
