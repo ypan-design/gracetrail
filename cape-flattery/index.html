@@ -472,11 +472,7 @@ const nearTrail=v=>{const i=Math.floor(v.x/1.6),j=Math.floor(v.z/1.6);for(let a=
     const mk=mask(x,n),e=surf(x,n),gx=(surf(x+dx*.5,n)-surf(x-dx*.5,n))/dx,gn=(surf(x,n+dn*.5)-surf(x,n-dn*.5))/dn,g=Math.hypot(gx,gn),south=g>1e-4?gn/g:0;
     const cd=creekDist(x,n);if(cd*S<0.8)continue;
     const cl=fbm(x/900+5,n/900-2);let type=null,p=0;
-    if(mk<0.25){type="conifer";p=0.05;}
-    else if(cd<230){type=tr()<.3?"gold":"conifer";p=0.3;}
-    else if(g>1.15)type=null;
-    else if(south<-0.1){type=tr()<.88?"conifer":"syc";p=0.34+cl*.25;}
-    else{const r0=tr();type=r0<.72?"conifer":r0<.86?"shrub":"gold";p=0.2+cl*.2;}
+    if(mk<0.25||e<14){type=null;}else if(g>1.2)type=null;else{const r0=tr();type=r0<.88?"conifer":"shrub";p=0.42+cl*.2;}
     if(!type||tr()>p||inst[type].length>420)continue;
     const v=Wv(x,n,e);if(nearTrail(v))continue;
     inst[type].push({v,s:0.8+tr()*0.45,ry:tr()*6.28});
@@ -575,6 +571,7 @@ const anim={};
   anim.water=anim.water||{fallTex:{offset:{y:0}},rings:[],mist:[]};
 })();
 
+TRAILS.forEach(T=>{if(T.id==="A")T.gain=242;});
 /* ================= animals ================= */
 const SPH=new THREE.SphereGeometry(1,10,8),CYL=new THREE.CylinderGeometry(1,1,1,7),CONE=new THREE.ConeGeometry(1,1,6);
 function legs4(g,c,pts,y,len,r){const L=[];pts.forEach(([x,z])=>{const q=new THREE.Group();q.position.set(x,y,z);g.add(q);part(q,CYL,c,0,-len/2,0,r,len,r);L.push(q);});g.userData.legs=L;}
