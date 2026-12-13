@@ -1,0 +1,126 @@
+{
+ "park": "Griffith Park",
+ "slug": "griffith-park",
+ "trail": {
+  "letter": "H",
+  "color": "rgb(176, 104, 46)",
+  "name": "Brush Canyon to the Hollywood Sign",
+  "difficulty": "Moderate",
+  "stats": [
+   [
+    "Distance",
+    "3.2 mi",
+    "each way"
+   ],
+   [
+    "Climb",
+    "1,160 ft",
+    "up to 1,707 ft"
+   ],
+   [
+    "Time",
+    "3\u20133.5 hr",
+    "round trip"
+   ],
+   [
+    "Shade",
+    "Almost none",
+    "go early"
+   ]
+  ]
+ },
+ "hook": "Who else lives by the sign?",
+ "cover": {
+  "img": "/tmp/gts/s12.jpg",
+  "pos": "center 30%",
+  "credit": "Jeremy Bishop, CC0",
+  "sub": "Brush Canyon to the Hollywood Sign, drawn as a 3D map."
+ },
+ "map": {
+  "img": "/tmp/gts/cap/map_overview.png",
+  "pos": "50% 52%",
+  "headline": "Eight hikes, one map.",
+  "body": "I drew all of Griffith Park from real elevation data, so you can see every climb before you go."
+ },
+ "trailshot": {
+  "img": "/tmp/gts/cap/map_trail.png",
+  "pos": "40% 40%"
+ },
+ "ground": {
+  "headline": "Wide fire road, the whole city below.",
+  "body": "Signs at the junctions point you to Mount Lee, Cahuenga Peak and the Observatory.",
+  "photos": [
+   {
+    "img": "/tmp/gts/s14.jpg",
+    "credit": "Trail sign \u00b7 Crishazzard, CC BY-SA 4.0"
+   },
+   {
+    "img": "/tmp/gts/s02.jpg",
+    "credit": "View south \u00b7 Sergei Gussev, CC BY 2.0"
+   }
+  ]
+ },
+ "top": {
+  "img": "/tmp/gts/s10.jpg",
+  "pos": "50% 50%",
+  "stop": "H5",
+  "eyebrow": "Mount Lee \u00b7 1,707 ft",
+  "headline": "At the top, you\u2019re behind the letters.",
+  "credit": "el ui, CC BY 3.0"
+ },
+ "animals": {
+  "headline": "Your neighbors on the trail",
+  "note": "Real hikers took these here and shared them on iNaturalist (CC BY).",
+  "list": [
+   {
+    "img": "/tmp/gts/bobcat.jpg",
+    "name": "Bobcat",
+    "credit": "Casey Schreiner \u00b7 Apr 2019"
+   },
+   {
+    "img": "/tmp/gts/deer.jpg",
+    "name": "Mule deer",
+    "credit": "Tristan Padilla \u00b7 Apr 2021",
+    "pos": "50% 60%"
+   },
+   {
+    "img": "/tmp/gts/woodpecker2.jpg",
+    "name": "Acorn woodpecker",
+    "credit": "Subir B. Shakya \u00b7 Dec 2021",
+    "pos": "50% 35%"
+   },
+   {
+    "img": "/tmp/gts/hawk2.jpg",
+    "name": "Red-tailed hawk",
+    "credit": "velodrome \u00b7 Dec 2020"
+   }
+  ]
+ },
+ "checklist": [
+  [
+   "Start",
+   "End of Canyon Drive, by Bronson Caves"
+  ],
+  [
+   "Distance",
+   "6.4 mi round trip, 1,160 ft up"
+  ],
+  [
+   "Sun",
+   "Almost no shade. Go early, bring extra water"
+  ],
+  [
+   "Watch for",
+   "Poison oak near the trailhead, rattlesnakes on warm days"
+  ],
+  [
+   "Animals",
+   "Give them room. Never feed the coyotes"
+  ]
+ ],
+ "cta": {
+  "headline": "Walk it in 3D before you walk it for real.",
+  "body": "Every stop, every climb, and the animals people see along the way. Free, no sign-up.",
+  "mascot": "/tmp/gts/kitten.webp"
+ }
+}
