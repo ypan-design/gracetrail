@@ -379,7 +379,7 @@ function rot(m,x,y,z){m.rotation.set(x,y,z);if(m.userData.hull)m.userData.hull.r
 /* tile & organic boundary */
 const C={x0:-5500,x1:16800,n0:-4900,n1:6600,ve:1.5};
 const GTB_CLEAR=[[-1944, -2096, 300], [-1928, -2033, 300], [1934, 792, 312]];function gtbClear(x,n){return GTB_CLEAR.some(c=>Math.hypot(x-c[0],n-c[1])<c[2]);}
-const LMFALLS=[{"x0":-1947,"n0":-2126,"e0":260,"x1":-1942,"n1":-2066,"e1":110,"w":55,"wx":3.0,"R":230,"cols":19,"arc":95,"taper":0.2,"out":0.15},{"x0":-1942,"n0":-2066,"e0":110,"x1":-1915,"n1":-2000,"e1":40,"w":65,"wx":3.0,"R":200,"cols":17,"arc":90,"taper":0.2,"out":0.15},{"x0":1978,"n0":777,"e0":420,"x1":1890,"n1":806,"e1":210,"w":60,"wx":3.0,"R":240,"cols":19,"arc":95,"taper":0.2,"out":0.15}];
+const LMFALLS=[{"x0":-1947,"n0":-2126,"e0":330,"x1":-1942,"n1":-2066,"e1":110,"w":90,"wx":4.0,"R":300,"cols":17,"arc":85,"taper":0.2,"out":0.4},{"x0":-1942,"n0":-2066,"e0":110,"x1":-1915,"n1":-2000,"e1":20,"w":100,"wx":4.0,"R":260,"cols":15,"arc":85,"taper":0.2,"out":0.4},{"x0":1978,"n0":777,"e0":520,"x1":1890,"n1":806,"e1":210,"w":90,"wx":4.0,"R":300,"cols":17,"arc":85,"taper":0.2,"out":0.4}];
 const w=C.x1-C.x0,d=C.n1-C.n0,cx=(C.x0+C.x1)/2,cn=(C.n0+C.n1)/2,S=100/Math.max(w,d),VE=C.ve;
 function qOf(x,n){return Math.max(Math.abs((x-cx)/(w/2)),Math.abs((n-cn)/(d/2)));}
 const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
