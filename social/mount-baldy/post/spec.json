@@ -1,0 +1,124 @@
+{
+ "park": "Mount Baldy",
+ "slug": "mount-baldy",
+ "trail": {
+  "letter": "B",
+  "color": "rgb(227, 154, 33)",
+  "name": "Mount Baldy via the Ski Hut Trail",
+  "difficulty": "Strenuous",
+  "stats": [
+   [
+    "Distance",
+    "9 mi",
+    "out and back"
+   ],
+   [
+    "Climb",
+    "3,860 ft",
+    "from 6,166 ft"
+   ],
+   [
+    "Time",
+    "6\u20137 hr",
+    "round trip"
+   ],
+   [
+    "Route",
+    "Ski Hut",
+    "at 8,200 ft"
+   ]
+  ]
+ },
+ "hook": "What lives up near 10,000 feet?",
+ "cover": {
+  "img": "/home/user/gts/mount-baldy/photos/c01.jpg",
+  "pos": "center 40%",
+  "credit": "Skouyoum, CC0",
+  "sub": "The Ski Hut Trail to the top of Mount Baldy, drawn as a 3D map."
+ },
+ "map": {
+  "img": "/home/user/gts/mount-baldy/map_overview.png",
+  "pos": "50% 52%",
+  "headline": "Three hikes, one mountain.",
+  "body": "I drew Mount Baldy from real elevation data, from the falls all the way up to the bare summit."
+ },
+ "trailshot": {
+  "img": "/home/user/gts/mount-baldy/map_trail.png",
+  "pos": "45% 40%"
+ },
+ "ground": {
+  "headline": "Falls first, then the long climb.",
+  "body": "Past San Antonio Falls, a steep single track leaves the fire road and heads up toward the Ski Hut.",
+  "photos": [
+   {
+    "img": "/home/user/gts/mount-baldy/photos/c05.jpg",
+    "credit": "San Antonio Falls \u00b7 Kevin.Daniels, CC BY 3.0"
+   },
+   {
+    "img": "/home/user/gts/mount-baldy/photos/c13.jpg",
+    "credit": "Winter on Baldy \u00b7 inkknife_2000, CC BY-SA 2.0"
+   }
+  ]
+ },
+ "top": {
+  "img": "/home/user/gts/mount-baldy/photos/c02.jpg",
+  "pos": "50% 50%",
+  "stop": "B6",
+  "eyebrow": "Mount Baldy summit \u00b7 10,064 ft",
+  "headline": "The highest point in LA County.",
+  "credit": "Eric T Gunther, CC BY 3.0"
+ },
+ "animals": {
+  "headline": "Your neighbors on the trail",
+  "note": "Real hikers took these near Mount Baldy and shared them on iNaturalist.",
+  "list": [
+   {
+    "img": "/home/user/gts/mount-baldy/photos/c18.jpg",
+    "name": "Steller's jay",
+    "credit": "velodrome \u00b7 Jul 2021"
+   },
+   {
+    "img": "/home/user/gts/mount-baldy/photos/c24.jpg",
+    "name": "Western gray squirrel",
+    "credit": "Dan Horowitz \u00b7 Jun 2017"
+   },
+   {
+    "img": "/home/user/gts/mount-baldy/photos/c28.jpg",
+    "name": "Mountain chickadee",
+    "credit": "Diego Blanco \u00b7 Nov 2023"
+   },
+   {
+    "img": "/home/user/gts/mount-baldy/photos/c20.jpg",
+    "name": "Western fence lizard",
+    "credit": "velodrome \u00b7 Jul 2021"
+   }
+  ]
+ },
+ "checklist": [
+  [
+   "Start",
+   "Manker Flat, gated Falls Road. Adventure Pass to park"
+  ],
+  [
+   "Distance",
+   "9 mi round trip, 3,860 ft up"
+  ],
+  [
+   "Air",
+   "High and thin above 8,000 ft. Bring lots of water"
+  ],
+  [
+   "Watch for",
+   "Rattlesnakes on warm days, ice in the bowl in winter"
+  ],
+  [
+   "Animals",
+   "Give them room. Never feed wildlife"
+  ]
+ ],
+ "cta": {
+  "headline": "Walk it in 3D before you walk it for real.",
+  "body": "Every stop, every climb, and the animals people see along the way. Free, no sign-up.",
+  "mascot": "/home/user/gts/kitten.webp"
+ }
+}
