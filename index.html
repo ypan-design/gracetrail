@@ -521,6 +521,8 @@ var SHEETS=[
 var GROUPS=[{k:'sgv',short:'SGV',name:'San Gabriel Valley',m:'la',pos:'up'},{k:'la',short:'LA & Glendale',name:'Los Angeles & Glendale',m:'la',pos:'down'},{k:'mal',short:'Malibu',name:'Malibu & Santa Monica Mtns',m:'la',pos:'flip'},
  {k:'mtn',short:'High country',name:'San Gabriel high country',m:'la',pos:'right'},{k:'scv',short:'Santa Clarita',name:'Santa Clarita',m:'la',pos:'right'},{k:'oc',short:'OC',name:'Orange County',m:'la',pos:'right'},
  {k:'sf',name:'San Francisco Bay Area',m:'sf',pos:'right'},{k:'sd',name:'San Diego',m:'sd',pos:'right'},{k:'yos',name:'Yosemite',m:'yos',pos:'right'},{k:'seq',name:'Sequoia',m:'seq',pos:'right'},{k:'jt',name:'Joshua Tree',m:'jt',pos:'right'},{k:'tahoe',name:'Lake Tahoe',m:'tahoe',pos:'right'},{k:'shasta',name:'Shasta & Lassen',m:'shasta',pos:'right'},{k:'whitney',short:'Whitney',name:'Mount Whitney',m:'whitney',pos:'right'},{k:'bigsur',short:'Big Sur',name:'Big Sur',m:'bigsur',pos:'right'},{k:'pinn',short:'Pinnacles',name:'Pinnacles',m:'pinn',pos:'right'},{k:'redwoods',short:'Redwoods',name:'Redwood Coast',m:'redwoods',pos:'right'}];
+// phone: California shows five broad regions instead of twelve, and no out-of-state dots, so the screen stays readable (2026-12-14)
+var mobFocus=null,MOBMACROS=[{k:'la',name:'Los Angeles area',has:['la']},{k:'socal',name:'San Diego & Desert',has:['sd','jt']},{k:'coast',name:'Central Coast',has:['bigsur','pinn']},{k:'sierra',name:'Sierra Nevada',has:['yos','seq','whitney','tahoe']},{k:'north',name:'Bay Area & North',has:['sf','shasta','redwoods']}];
 var MACROS=[{k:'la',name:'Los Angeles area',pos:'right'},{k:'pinn',name:'Pinnacles',pos:'right'},{k:'sf',name:'San Francisco Bay Area',pos:'right'},{k:'sd',name:'San Diego',pos:'right'},{k:'yos',name:'Yosemite',pos:'right'},{k:'seq',name:'Sequoia',pos:'right'},{k:'jt',name:'Joshua Tree',pos:'right'},{k:'tahoe',name:'Lake Tahoe',pos:'right'},{k:'shasta',name:'Shasta & Lassen',pos:'right'},{k:'whitney',name:'Mount Whitney',pos:'right'},{k:'bigsur',name:'Big Sur',pos:'right'},{k:'redwoods',name:'Redwood Coast',pos:'right'}];
 var USREG=[{k:'ca',name:'California'},{k:'pnw',name:'Pacific Northwest',sh:'Pacific NW'},{k:'sw',name:'Southwest'},{k:'rk',name:'Rockies'},{k:'mw',name:'Midwest'},{k:'se',name:'Southeast'},{k:'ne',name:'Northeast'},{k:'ah',name:'Alaska & Hawai\u02bbi',sh:'AK & HI'}];
 var STN={NC:'North Carolina',AR:'Arkansas',SD:'South Dakota',RI:'Rhode Island',NJ:'New Jersey',WI:'Wisconsin',MD:'Maryland',PA:'Pennsylvania',NV:'Nevada',UT:'Utah',AZ:'Arizona',CA:'California',WA:'Washington',MT:'Montana',WY:'Wyoming',CO:'Colorado',OR:'Oregon',HI:'Hawai\u02bbi',AK:'Alaska',VA:'Virginia',ME:'Maine',TN:'Tennessee',NH:'New Hampshire',NY:'New York',TX:'Texas',IL:'Illinois',OH:'Ohio',FL:'Florida'};
@@ -554,6 +556,9 @@ function mkMarker(o,kind,num,label,onclick){
 SHEETS.forEach(function(s){mkMarker(s,'park',s.id,s.name,function(o){focusPark(o)});});
 MACROS.forEach(function(m){m.items=SHEETS.filter(function(s){return GROUPS.some(function(g){return g.k===s.grp&&g.m===m.k})});m.p=mean(m.items);
   mkMarker(m,'macro',m.items.length,m.name,function(o){if(o.k==='la')flyTo(fit('la'));else flyTo(fitBox(bbox(o.items,4)));});});
+MOBMACROS.forEach(function(m){m.items=SHEETS.filter(function(s){return GROUPS.some(function(g){return g.k===s.grp&&m.has.indexOf(g.m)>=0})});m.p=mean(m.items);
+  mkMarker(m,'macro',m.items.length,m.name,function(o){if(o.k==='la'){flyTo(fit('la'));return;}mobFocus=o;var v=fitBox(bbox(o.items,4)),need=fit('ca').s*1.8;
+    if(v.s<need){var st=stage(),scx=(st.L+st.R)/2,scy=(st.top+st.bot)/2,wx=v.x0+scx/v.s,wy=v.y0+scy/v.s;v={x0:wx-scx/need,y0:wy-scy/need,s:need};}flyTo(v);});});
 GROUPS.forEach(function(g){g.items=SHEETS.filter(function(s){return s.grp===g.k});g.p=mean(g.items);
   mkMarker(g,'group',g.items.length,g.name,function(o){flyTo(fitBox(bbox(o.items,2.2)));});
   var h=document.createElement('li');h.className='gh';h.textContent=g.name;list.appendChild(h);
@@ -621,7 +626,12 @@ function apply(v){
     if(label!=null){o.lab.querySelector('.no').textContent=num;o.lab.querySelector('.tx').textContent=label;}
     if(inside)vis.push(o);else o.lab.style.transform='translate(-9999px,-9999px)';}
   USREG.forEach(function(r){show(r,mode==='us',r.items.length,mobile&&r.sh?r.sh:r.name);});
-  MACROS.forEach(function(m){show(m,mode==='ca',m.items.length,m.name);});
+  var natFocus=mobile&&mode==='ca'&&focusReg&&focusReg!=='ca'; // phone, a US region opened: only that region's dots
+  var mobCA=mobile&&mode==='ca'&&s<caS*1.5&&!natFocus; // phone, whole state in view: the five broad regions only
+  if(mode!=='ca'||(tgt&&tgt.s<caS*1.5))mobFocus=null;
+  MACROS.forEach(function(m){show(m,mode==='ca'&&!mobCA&&!natFocus&&(!mobile||!mobFocus||mobFocus.has.indexOf(m.k)>=0),m.items.length,m.name);});
+  MOBMACROS.forEach(function(m){show(m,mobCA,m.items.length,m.name);});
+  var hideNat=mobile&&mode==='ca'&&!natFocus; // phone California view: no out-of-state dots (Nevada etc.)
   // close in: one dot per park, but when there are more labels than fit in the stage, the regions farthest from the
   // centre fold back into a single region dot (keeps every label clear of the panel and the cat)
   var fold={};if(mode==='park'){var on=SHEETS.filter(function(sh){if(sh.reg!=='ca')return false;var q=scr(sh.p);return q[0]>st.L-6&&q[0]<st.R+6&&q[1]>st.top-6&&q[1]<st.bot+6;});
@@ -633,7 +643,7 @@ function apply(v){
   GROUPS.forEach(function(g){show(g,mode==='region',g.items.length,mobile&&g.short?g.short:g.name);});
   SHEETS.forEach(function(sh){if(sh.reg==='ca')show(sh,mode==='park'&&!fold[sh.grp],null,null);});
   // parks outside California: one dot each, merged into a cluster when they would overlap on screen
-  var cl=[];if(mode!=='us')NAT.forEach(function(sh){var q=scr(sh.p),c=null;for(var i=0;i<cl.length;i++){var ci=cl[i];if(mode==='ca'&&sh.reg!==focusReg?ci.items[0].reg===sh.reg:(Math.hypot(ci.x-q[0],ci.y-q[1])<40&&(mode!=='ca'||ci.items[0].reg===sh.reg))){c=ci;break;}}
+  var cl=[];if(mode!=='us'&&!hideNat)NAT.forEach(function(sh){if(natFocus&&sh.reg!==focusReg){sh._c=null;return;}var q=scr(sh.p),c=null;for(var i=0;i<cl.length;i++){var ci=cl[i];if(mode==='ca'&&sh.reg!==focusReg?ci.items[0].reg===sh.reg:(Math.hypot(ci.x-q[0],ci.y-q[1])<40&&(mode!=='ca'||ci.items[0].reg===sh.reg))){c=ci;break;}}
     if(c){c.items.push(sh);}else cl.push({x:q[0],y:q[1],items:[sh]});});
   var used=0;NAT.forEach(function(sh){sh._c=null});
   cl.forEach(function(c){if(c.items.length===1){c.items[0]._c=1;return;}var po=POOL[used++];if(!po)return;po.items=c.items;po.p=mean(c.items);
@@ -641,7 +651,7 @@ function apply(v){
     var lab=mode==='ca'&&c.items[0].reg!==focusReg?USREG.filter(function(r){return r.k===c.items[0].reg})[0].name:c.items.length===2?c.items[0].name.split(/ [&·,] /)[0]+' + '+c.items[1].name.split(/ [&·,] /)[0]:(same?STN[sts[0]]:USREG.filter(function(r){return r.k===c.items[0].reg})[0].name);
     show(po,true,c.items.length,lab);});
   for(var u=used;u<POOL.length;u++)show(POOL[u],false,0,'');
-  NAT.forEach(function(sh){show(sh,mode!=='us'&&sh._c===1,null,null);});
+  NAT.forEach(function(sh){show(sh,mode!=='us'&&!hideNat&&sh._c===1&&!(natFocus&&sh.reg!==focusReg),null,null);});
   // legend: nearest region at park/region level
   var lv=LEVELS[mode]||'';if(mode==='region'||mode==='park'){var cxs=(st.L+st.R)/2,cys=(st.top+st.bot)/2,best=null,bd=1e9;GROUPS.concat(USREG.filter(function(r){return r.k!=='ca'})).forEach(function(g){var q=scr(g.p),d=Math.hypot(q[0]-cxs,q[1]-cys);if(d<bd){bd=d;best=g}});lv=best?(mode==='park'||best.m===undefined?best.name:'Los Angeles area'):'';}
   if(focusReg&&mode==='ca'){var fr=USREG.filter(function(r){return r.k===focusReg})[0];if(fr)lv=fr.name;}$('lv').textContent=lv;$('cnt').textContent=(mode==='park'?vis.length+' of '+SHEETS.length:SHEETS.length)+' places';
