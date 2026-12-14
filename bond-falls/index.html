@@ -329,9 +329,9 @@ function part(parent,geo,color,x,y,z,sx,sy,sz,hull=1.1,phong=true){const m=new T
 function rot(m,x,y,z){m.rotation.set(x,y,z);if(m.userData.hull)m.userData.hull.rotation.set(x,y,z);return m;}
 
 /* tile & organic boundary */
-const C={x0:-400,x1:1300,n0:-1050,n1:650,ve:2.2};
-const GTB_CLEAR=[[560, -110, 170]];function gtbClear(x,n){return GTB_CLEAR.some(c=>Math.hypot(x-c[0],n-c[1])<c[2]);}
-const LMFALLS=[{"x0":575,"n0":-150,"e0":1371,"x1":529,"n1":-35,"e1":1339,"w":70,"wx":3.2,"R":110,"cols":17,"arc":100,"taper":0.15,"out":0.35,"moss":"#5E8A46","rock":["#5B4A3E","#6A574A","#4E4036","#75604F"]},{"x0":600,"n0":-260,"e0":1389,"x1":585,"n1":-175,"e1":1371,"w":55,"wx":3.0,"R":80,"cols":13,"arc":95,"taper":0.2,"out":0.3,"moss":"#5E8A46","rock":["#5B4A3E","#6A574A","#4E4036","#75604F"]}];
+const C={x0:-400,x1:1300,n0:-1050,n1:650,ve:1.8};
+const GTB_CLEAR=[[560, -120, 200]];function gtbClear(x,n){return GTB_CLEAR.some(c=>Math.hypot(x-c[0],n-c[1])<c[2]);}
+const LMFALLS=[];
 const w=C.x1-C.x0,d=C.n1-C.n0,cx=(C.x0+C.x1)/2,cn=(C.n0+C.n1)/2,S=100/Math.max(w,d),VE=C.ve;
 function qOf(x,n){return Math.max(Math.abs((x-cx)/(w/2)),Math.abs((n-cn)/(d/2)));}
 const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
@@ -590,6 +590,17 @@ const anim={};
   LMFALLS.forEach(o=>{const r=cliffFall(Object.assign({mat:fallMat},o));for(let i=0;i<4;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(0.16,8,6),new THREE.MeshBasicMaterial({color:"#FFFFFF",transparent:true}));m.position.copy(r.pool);world.add(m);mist.push({m,ph:i/4,x:(i%3-1)*0.35});}});
   anim.water={fallTex,rings,mist};
   gate(-100,10,0.3);bench(404,45,1.4);
+  // Bond Falls: a wide stair of cascades over dark ledges (photos: many small white cascades across a broad rock belt)
+  {const A=[600,-235],B=[522,-20],L=Math.hypot(B[0]-A[0],B[1]-A[1]),ux=(B[0]-A[0])/L,un=(B[1]-A[1])/L,px=un,pn=-ux,th=Math.atan2(pn,px),NS=7,WFT=150;
+   const foam=new THREE.MeshBasicMaterial({map:fallTex,side:THREE.DoubleSide});let prev=null;
+   for(let i=0;i<=NS;i++){const t=i/NS,x=A[0]+ux*L*t,n=A[1]+un*L*t,q=G(x,n,0.15),wd=WFT*S*(0.8+0.35*Math.sin(t*3.1));
+     const led=part(world,box,i%2?"#4E4036":"#5B4A3E",q.x,q.y-0.05,q.z,wd*1.12,0.5,0.55,1.04);rot(led,0,th,0);
+     const sh=new THREE.Mesh(new THREE.BoxGeometry(wd,0.18,L*S/NS*0.9),foam);sh.position.set(q.x+ux*L*S/NS*0.45,q.y+0.12,q.z-un*L*S/NS*0.45);sh.rotation.y=th;world.add(sh);
+     if(prev){const h=Math.max(0.25,prev.y-q.y);const f=new THREE.Mesh(new THREE.PlaneGeometry(wd*0.97,h),foam);f.position.set(q.x-ux*0.15,q.y+h/2,q.z+un*0.15);f.rotation.y=th;world.add(f);}
+     for(let k=-3;k<=3;k++){if((k+i)%3)continue;const rx=q.x+Math.cos(th)*wd*k/7,rz=q.z-Math.sin(th)*wd*k/7;part(world,ico,"#5B524A",rx,q.y+0.25,rz,0.35,0.3,0.35);}
+     prev=q;}
+   const pb=G(B[0]+ux*60,B[1]+un*60,0.1);for(let i=0;i<4;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(0.22,8,6),new THREE.MeshBasicMaterial({color:"#FFFFFF",transparent:true}));m.position.copy(pb);world.add(m);mist.push({m,ph:i/4,x:(i%3-1)*0.6});}}
+
   anim.water=anim.water||{fallTex:{offset:{y:0}},rings:[],mist:[]};
 })();
 
