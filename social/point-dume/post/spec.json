@@ -1,0 +1,126 @@
+{
+ "park": "Point Dume",
+ "slug": "point-dume",
+ "trail": {
+  "letter": "A",
+  "color": "rgb(226, 85, 63)",
+  "name": "Summit & Boardwalk Loop",
+  "difficulty": "Easy",
+  "stats": [
+   [
+    "Distance",
+    "1 mi",
+    "loop"
+   ],
+   [
+    "Climb",
+    "110 ft",
+    "high point 208 ft"
+   ],
+   [
+    "Time",
+    "30–45 min",
+    "for the loop"
+   ],
+   [
+    "Route",
+    "Loop",
+    "bluff and boardwalk"
+   ]
+  ]
+ },
+ "hook": "What would you see from here?",
+ "cover": {
+  "img": "/tmp/gts/point-dume/photos/c06.jpg",
+  "pos": "72% 50%",
+  "credit": "Austin Neill, CC0",
+  "sub": "Summit & Boardwalk Loop at Point Dume, drawn as a 3D map."
+ },
+ "map": {
+  "img": "/tmp/gts/point-dume/cap/map_overview.png",
+  "pos": "50% 50%",
+  "headline": "Three trails on one headland.",
+  "body": "I drew the point from real elevation data, so you can see how the bluff drops to the beaches on both sides."
+ },
+ "trailshot": {
+  "img": "/tmp/gts/point-dume/cap/map_trail.png",
+  "pos": "50% 50%"
+ },
+ "ground": {
+  "headline": "Dirt path, then a long drop to the water.",
+  "body": "The loop follows the bluff, circles the fenced summit and ends at a boardwalk platform over the bay.",
+  "photos": [
+   {
+    "img": "/tmp/gts/point-dume/photos/c17.jpg",
+    "credit": "The bluff · Sergei Gussev, CC BY 2.0"
+   },
+   {
+    "img": "/tmp/gts/point-dume/photos/c03.jpg",
+    "credit": "The cove below · Emanuel Hahn, CC0"
+   }
+  ]
+ },
+ "top": {
+  "img": "/tmp/gts/point-dume/photos/c00.jpg",
+  "pos": "40% 50%",
+  "stop": "2",
+  "eyebrow": "Bluff edge · trail high point 208 ft",
+  "headline": "In spring the bluff turns yellow.",
+  "credit": "tmastro, CC BY-SA 3.0"
+ },
+ "animals": {
+  "headline": "Your neighbors on the trail",
+  "note": "Real visitors took these at the point and shared them on iNaturalist (CC BY and CC0).",
+  "list": [
+   {
+    "img": "/tmp/gts/point-dume/photos/c22.jpg",
+    "name": "California sea lion",
+    "credit": "Bobby McCabe · Aug 2022",
+    "pos": "45% 60%"
+   },
+   {
+    "img": "/tmp/gts/point-dume/photos/c24.jpg",
+    "name": "Heermann’s gull",
+    "credit": "Rhonda L Broussard · Jul 2024"
+   },
+   {
+    "img": "/tmp/gts/point-dume/photos/c26.jpg",
+    "name": "Brown pelican",
+    "credit": "Carrie Seltzer · Feb 2022"
+   },
+   {
+    "img": "/tmp/gts/point-dume/photos/c21.jpg",
+    "name": "Side-blotched lizard",
+    "credit": "Christina Hewitt · Jun 2022",
+    "pos": "50% 38%"
+   }
+  ]
+ },
+ "checklist": [
+  [
+   "Start",
+   "Cliffside Drive entrance. Only ten parking spaces, two hours each"
+  ],
+  [
+   "Distance",
+   "1 mi loop, about 110 ft of climbing"
+  ],
+  [
+   "Look for",
+   "Gray whales, November through April"
+  ],
+  [
+   "Watch for",
+   "Tall cliffs. Stay on the path and behind the fences"
+  ],
+  [
+   "Animals",
+   "Give sea lions and seals lots of room, and never feed them"
+  ]
+ ],
+ "cta": {
+  "headline": "Walk it in 3D before you walk it for real.",
+  "body": "Every stop, every climb, and the animals people see along the way. Free, no sign-up.",
+  "mascot": "/tmp/gts/kitten.webp"
+ }
+}
