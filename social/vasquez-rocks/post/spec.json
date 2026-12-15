@@ -31,9 +31,9 @@
  },
  "hook": "How did these rocks get tilted?",
  "cover": {
-  "img": "/tmp/gts/vasquez-rocks/photos/c02.jpg",
-  "pos": "center 100%",
-  "credit": "Philipp Litvin, CC0",
+  "img": "/tmp/gts/vasquez-rocks/photos/c09.jpg",
+  "pos": "90% 50%",
+  "credit": "Matthew Dillon, CC BY 2.0",
   "sub": "Geology and Nature Heritage Trails, drawn as a 3D map."
  },
  "map": {
@@ -106,7 +106,7 @@
   ],
   [
    "Hours",
-   "Interpretive Center: Tuesday to Sunday, 8 am to 4 pm"
+   "Visitor center: Tue to Sun, 8 am to 4 pm"
   ],
   [
    "Watch for",
