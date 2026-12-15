@@ -275,7 +275,7 @@ const WILD={
  vulture:{name:"Turkey vulture",color:"#2A2420",sum:"A large dark bird that soars over the gorge on tilted wings."}
 };
 
-const PHOTOS={"stop":{},"animal":{"deer":[{"f":"../photos/sp_deer_2.jpg","by":"LassenNPS","lic":"BY 2.0","src":"https://www.flickr.com/photos/61860846@N05/9401081133","t":"Pair of Mule Deer: Odocoileus hemionus californicus"}],"raccoon":[{"f":"../photos/sp_raccoon_0.jpg","by":"Harlequeen","lic":"BY 2.0","src":"https://www.flickr.com/photos/27887748@N00/491727233","t":"Raccoon Cute Pose"}],"snake":[{"f":"../photos/sp_snake_2.jpg","by":"Santa Monica Mountains National Recreation Area","lic":"PDM 1.0","src":"https://www.flickr.com/photos/38729417@N06/11970537744","t":"Southern Pacific Rattlesnake"}]},"flower":{}};
+const PHOTOS={"stop":{"B2":[{"f":"../photos/pl_cummins_falls_1.jpg","by":"Brenton Rogers from Cumberland Gap, TN","lic":"CC BY 2.0","src":"https://commons.wikimedia.org/wiki/File:Cummins_Falls_by_Brenton_Rogers_04.jpg","t":"Cummins Falls by Brenton Rogers 04.jpg"},{"f":"../photos/pl_cummins_falls_4.jpg","by":"Brenton Rogers from Cumberland Gap, TN","lic":"CC BY 2.0","src":"https://commons.wikimedia.org/wiki/File:Cummins_Falls_by_Brenton_Rogers_01.jpg","t":"Cummins Falls by Brenton Rogers 01.jpg"},{"f":"../photos/pl_cummins_falls_0.jpg","by":"Brenton Rogers from Tullahoma, TN","lic":"CC BY 2.0","src":"https://commons.wikimedia.org/wiki/File:Cummins_Falls_by_Brenton_Rogers_03.jpg","t":"Cummins Falls by Brenton Rogers 03.jpg"}],"2":[{"f":"../photos/pl_cummins_falls_2.jpg","by":"Brian Stansberry","lic":"CC BY 3.0","src":"https://commons.wikimedia.org/wiki/File:Cummins-falls-tn1.jpg","t":"Cummins-falls-tn1.jpg"}]},"animal":{"deer":[{"f":"../photos/sp_deer_2.jpg","by":"LassenNPS","lic":"BY 2.0","src":"https://www.flickr.com/photos/61860846@N05/9401081133","t":"Pair of Mule Deer: Odocoileus hemionus californicus"}],"raccoon":[{"f":"../photos/sp_raccoon_0.jpg","by":"Harlequeen","lic":"BY 2.0","src":"https://www.flickr.com/photos/27887748@N00/491727233","t":"Raccoon Cute Pose"}],"snake":[{"f":"../photos/sp_snake_2.jpg","by":"Santa Monica Mountains National Recreation Area","lic":"PDM 1.0","src":"https://www.flickr.com/photos/38729417@N06/11970537744","t":"Southern Pacific Rattlesnake"}]},"flower":{}};
 /* wildlife7:start */PHOTOS.animal["goldeneagle"]=[{"f": "../photos/sp_goldeneagle_0.jpg", "by": "Giles Laurent", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:015_Wild_Golden_Eagle_in_flight_at_Pfyn-Finges_(Switzerland)_Photo_by_Giles_Laurent.jpg", "t": "Golden eagle"}];/* wildlife7:end */
 /* ================= terrain ================= */
 const X0=-3000,X1=1700,N0=-3100,N1=2500,STEP=28;
@@ -618,8 +618,9 @@ const anim={};
    world.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:"#9FD6DF",side:THREE.DoubleSide})));
    const lg=new THREE.BufferGeometry();lg.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));world.add(new THREE.LineLoop(lg,new THREE.LineBasicMaterial({color:PAL.waterEdge||"#5AA6B4"})));}
 
-  // Cummins Falls (photos): a wide curtain breaking over stair-step ledges of gray-brown rock, widest at the bottom
-  stairFall([-1075, -1482],[-1285, -1452],{w:190,rocks:5,ns:7,e0:882,e1:776,ease:0.85,f:t=>0.75+0.6*t,rim:1.35,rock:["#6E6253","#5C5246","#7D7060"],sides:0.5,pool:75});
+  // Cummins Falls (photos): a plunge off a wide, layered rock wall, then a broad stair of ledges into the pool
+  {const a=Wv(-1090,-1480,880),b=Wv(-1180,-1467,778),th=Math.atan2(-90,0)*0+Math.PI/2+0.14;const H=a.y-b.y+0.2;for(let i=0;i<5;i++){const w=part(world,box,i%2?"#6E6253":"#84775F",b.x+0.35-i*0.03,b.y-0.4+H*(i+0.5)/5,b.z,420*S*(1-0.03*i),H/5,0.5,1.02);rot(w,0,th,0);}for(const u of [-0.36,-0.27,-0.18,0.2,0.3]){const f=new THREE.Mesh(new THREE.PlaneGeometry(0.1,H*0.9),FOAM);f.position.set(b.x+0.02,b.y-0.4+H*0.5,b.z+u*420*S);f.rotation.y=th;world.add(f);}}
+  stairFall([-1075, -1482],[-1285, -1452],{w:190,rocks:5,ns:7,e0:882,e1:776,ease:0.5,f:t=>t<0.2?0.5:0.95+0.5*t,rim:1.35,rock:["#6E6253","#5C5246","#7D7060"],sides:0.5,pool:75});
   anim.water=anim.water||{fallTex:{offset:{y:0}},rings:[],mist:[]};
 })();
 
