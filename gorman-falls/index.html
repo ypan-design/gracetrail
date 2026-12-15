@@ -342,7 +342,7 @@ function rot(m,x,y,z){m.rotation.set(x,y,z);if(m.userData.hull)m.userData.hull.r
 
 /* tile & organic boundary */
 const C={x0:-1650,x1:7350,n0:-2050,n1:2850,ve:2.0};
-const GTB_CLEAR=[[5545, 1310, 230]];function gtbClear(x,n){return GTB_CLEAR.some(c=>Math.hypot(x-c[0],n-c[1])<c[2]);}
+const GTB_CLEAR=[[5545, 1310, 280], [5700, 1500, 230], [5850, 1650, 200]];function gtbClear(x,n){return GTB_CLEAR.some(c=>Math.hypot(x-c[0],n-c[1])<c[2]);}
 const LMFALLS=[];
 const w=C.x1-C.x0,d=C.n1-C.n0,cx=(C.x0+C.x1)/2,cn=(C.n0+C.n1)/2,S=100/Math.max(w,d),VE=C.ve;
 function qOf(x,n){return Math.max(Math.abs((x-cx)/(w/2)),Math.abs((n-cn)/(d/2)));}
@@ -628,8 +628,8 @@ const anim={};
    for(let i=0;i<N;i++){const u=(i/(N-1)-.5)*W,bulge=0.5+0.45*Math.sin(i*1.9)+0.3*Math.cos(i*0.8),h=H*(0.82+0.18*Math.cos((i/(N-1)-.5)*3.0));
      const X=cx+dx*u,Z=cz+dz*u;const c=part(world,new THREE.CylinderGeometry(0.85,1.15,1,7),["#A08D6C","#8E7C5E","#B29D7A"][i%3],X-fx*0.6+fx*bulge*0.25,y0+h/2,Z-fz*0.6+fz*bulge*0.25,W/N*0.95,h,0.9,1.02);
      const m=part(world,ico,i%2?"#5F8F3E":"#4F7D36",X-fx*0.35,y0+h+0.05,Z-fz*0.35,W/N*0.95,0.35,0.8,0);
-     for(let k=0;k<5;k++){const yy=y0+0.4+r()*(h-0.7);part(world,ico,["#6FA045","#5F8F3E","#7FB052"][k%3],X+fx*(0.28+bulge*0.25)+dx*(r()-.5)*0.4,yy,Z+fz*(0.28+bulge*0.25)+dz*(r()-.5)*0.4,0.22+r()*0.2,0.14+r()*0.22,0.2,0);}
-     if(i>0&&i<N-1&&i%5!==4){const w=0.14+0.14*((i*7)%4);const f=new THREE.Mesh(new THREE.PlaneGeometry(w,h*0.97),FOAM);f.position.set(X+fx*(0.55+bulge*0.28),y0+h*0.49,Z+fz*(0.55+bulge*0.28));f.rotation.y=th;world.add(f);}}
+     for(let k=0;k<9;k++){const yy=y0+0.4+r()*(h-0.7);part(world,ico,["#6FA045","#5F8F3E","#7FB052"][k%3],X+fx*(0.28+bulge*0.25)+dx*(r()-.5)*0.4,yy,Z+fz*(0.28+bulge*0.25)+dz*(r()-.5)*0.4,0.22+r()*0.2,0.14+r()*0.22,0.2,0);}
+     if(i>0&&i<N-1&&i%5!==4){for(let j=0;j<3;j++){const w=0.05+r()*0.09,hh=h*(0.55+r()*0.42),uu=(j-1)*W/N*0.33+(r()-.5)*0.08;const f=new THREE.Mesh(new THREE.PlaneGeometry(w,hh),FOAM);f.position.set(X+fx*(0.6+bulge*0.3)+dx*uu,y0+hh/2,Z+fz*(0.6+bulge*0.3)+dz*uu);f.rotation.y=th;world.add(f);}}}
    const pd=new THREE.Vector3(cx+fx*1.5,y0+0.35,cz+fz*1.5);part(world,new THREE.CylinderGeometry(1,1,0.08,24),"#BFE7EC",pd.x,Math.max(pd.y,y0+0.35),pd.z,W*0.42,1,0.8,1.03,false).rotation.y=th;mistAt(pd,5,0.16);}
 
   anim.water=anim.water||{fallTex:{offset:{y:0}},rings:[],mist:[]};

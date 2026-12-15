@@ -332,7 +332,7 @@ function rot(m,x,y,z){m.rotation.set(x,y,z);if(m.userData.hull)m.userData.hull.r
 
 /* tile & organic boundary */
 const C={x0:-1850,x1:11950,n0:-3350,n1:6450,ve:1.0};
-const GTB_CLEAR=[[7479, 1036, 260], [10381, 1461, 170], [10261, 1495, 170], [10171, 1551, 170], [10044, 1571, 170], [9939, 1546, 170], [9775, 1555, 170], [9694, 1603, 170], [9578, 1740, 170], [9528, 1859, 170], [9435, 1979, 170], [9355, 2129, 170], [9202, 2215, 170], [9077, 2199, 170], [8956, 2258, 170], [8857, 2295, 170], [8744, 2371, 170]];function gtbClear(x,n){return GTB_CLEAR.some(c=>Math.hypot(x-c[0],n-c[1])<c[2]);}
+const GTB_CLEAR=[[7479, 1036, 420], [10381, 1461, 330], [10261, 1495, 330], [10171, 1551, 330], [10044, 1571, 330], [9939, 1546, 330], [9775, 1555, 330], [9694, 1603, 330], [9578, 1740, 330], [9528, 1859, 330], [9435, 1979, 330], [9355, 2129, 330], [9202, 2215, 330], [9077, 2199, 330], [8956, 2258, 330], [8857, 2295, 330], [8744, 2371, 330]];function gtbClear(x,n){return GTB_CLEAR.some(c=>Math.hypot(x-c[0],n-c[1])<c[2]);}
 const LMFALLS=[];
 const w=C.x1-C.x0,d=C.n1-C.n0,cx=(C.x0+C.x1)/2,cn=(C.n0+C.n1)/2,S=100/Math.max(w,d),VE=C.ve;
 function qOf(x,n){return Math.max(Math.abs((x-cx)/(w/2)),Math.abs((n-cn)/(d/2)));}
@@ -612,9 +612,9 @@ const anim={};
    const lg=new THREE.BufferGeometry();lg.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));world.add(new THREE.LineLoop(lg,new THREE.LineBasicMaterial({color:PAL.waterEdge||"#5AA6B4"})));}
 
   // Tokopah Falls (photos): a thin white chain of falls sliding down pale granite slabs for 1,200 feet
-  {const P=[[10381, 1461, 8361], [10261, 1495, 8326], [10171, 1551, 8283], [10044, 1571, 8198], [9939, 1546, 8135], [9775, 1555, 8037], [9694, 1603, 7981], [9578, 1740, 7883], [9528, 1859, 7824], [9435, 1979, 7722], [9355, 2129, 7659], [9202, 2215, 7571], [9077, 2199, 7521], [8956, 2258, 7460], [8857, 2295, 7420], [8744, 2371, 7337]];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1];if(a[2]-b[2]<25)continue;stairFall([a[0],a[1]],[b[0],b[1]],{w:52,ns:3,e0:a[2]+14,e1:b[2],rim:1.9,rock:["#C9C5BB","#BDB8AD","#D4D0C7"],f:t=>0.8+0.35*Math.sin(i*2.1+t*3)});}}
+  {const P=[[10381, 1461, 8361], [10261, 1495, 8326], [10171, 1551, 8283], [10044, 1571, 8198], [9939, 1546, 8135], [9775, 1555, 8037], [9694, 1603, 7981], [9578, 1740, 7883], [9528, 1859, 7824], [9435, 1979, 7722], [9355, 2129, 7659], [9202, 2215, 7571], [9077, 2199, 7521], [8956, 2258, 7460], [8857, 2295, 7420], [8744, 2371, 7337]];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1];if(a[2]-b[2]<25)continue;stairFall([a[0],a[1]],[b[0],b[1]],{w:210,ns:3,e0:a[2]+14,e1:b[2],rim:1.5,rock:["#C9C5BB","#BDB8AD","#D4D0C7"],f:t=>0.8+0.35*Math.sin(i*2.1+t*3)});}}
   // The Watchtower (photos): a sheer gray granite tower standing out from the south wall
-  {const q=G(7479,1036);let h=3.6;[[0,0,1.0,1],[-0.75,0.25,0.75,0.72],[0.7,0.2,0.7,0.62],[0.1,0.75,0.8,0.5]].forEach(([dx,dz,r,k],i)=>{const t=part(world,new THREE.CylinderGeometry(0.42,1,1,5),["#BEBAB0","#A9A59B","#CBC7BD","#B4B0A6"][i],q.x+dx,q.y-0.6+h*k/2,q.z-dz,r,h*k+0.8,r*0.85,1.02);rot(t,0,i*0.7,0);});}
+  {const q=G(7479,1036);let h=6.2;[[0,0,1.0,1],[-0.75,0.25,0.75,0.72],[0.7,0.2,0.7,0.62],[0.1,0.75,0.8,0.5]].forEach(([dx,dz,r,k],i)=>{const t=part(world,new THREE.CylinderGeometry(0.42,1,1,5),["#BEBAB0","#A9A59B","#CBC7BD","#B4B0A6"][i],q.x+dx,q.y-0.6+h*k/2,q.z-dz,r,h*k+0.8,r*0.85,1.02);rot(t,0,i*0.7,0);});}
 
   anim.water=anim.water||{fallTex:{offset:{y:0}},rings:[],mist:[]};
 })();

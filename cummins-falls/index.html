@@ -338,7 +338,7 @@ function rot(m,x,y,z){m.rotation.set(x,y,z);if(m.userData.hull)m.userData.hull.r
 
 /* tile & organic boundary */
 const C={x0:-2950,x1:1650,n0:-3050,n1:2450,ve:1.6};
-const GTB_CLEAR=[[-1185, -1480, 190]];function gtbClear(x,n){return GTB_CLEAR.some(c=>Math.hypot(x-c[0],n-c[1])<c[2]);}
+const GTB_CLEAR=[[-1200, -1465, 270], [-1420, -1410, 150]];function gtbClear(x,n){return GTB_CLEAR.some(c=>Math.hypot(x-c[0],n-c[1])<c[2]);}
 const LMFALLS=[];
 const w=C.x1-C.x0,d=C.n1-C.n0,cx=(C.x0+C.x1)/2,cn=(C.n0+C.n1)/2,S=100/Math.max(w,d),VE=C.ve;
 function qOf(x,n){return Math.max(Math.abs((x-cx)/(w/2)),Math.abs((n-cn)/(d/2)));}
@@ -616,7 +616,7 @@ const anim={};
    const lg=new THREE.BufferGeometry();lg.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));world.add(new THREE.LineLoop(lg,new THREE.LineBasicMaterial({color:PAL.waterEdge||"#5AA6B4"})));}
 
   // Cummins Falls (photos): a wide curtain breaking over stair-step ledges of gray-brown rock, widest at the bottom
-  stairFall([-1150, -1590],[-1195, -1440],{w:150,ns:8,e0:875,e1:795,ease:1.25,f:t=>0.75+0.6*t,rim:1.35,rock:["#6E6253","#5C5246","#7D7060"],sides:0.5,pool:75});
+  stairFall([-1075, -1482],[-1285, -1452],{w:190,ns:8,e0:844,e1:776,ease:1.25,f:t=>0.75+0.6*t,rim:1.35,rock:["#6E6253","#5C5246","#7D7060"],sides:0.5,pool:75});
   anim.water=anim.water||{fallTex:{offset:{y:0}},rings:[],mist:[]};
 })();
 
@@ -954,7 +954,7 @@ const STOP={};STOPS.forEach(s=>{s.v=G(s.x,s.n,0.6);STOP[s.id]=s;});
 function viewPoints(v){
   if(v==="all"){const p=[];boundary.forEach((b,i)=>{const X=(b.x-cx)*S,Z=-(b.n-cn)*S;p.push(new THREE.Vector3(X,-BAND-BASEH,Z),new THREE.Vector3(X,0,Z));});p.push(new THREE.Vector3(0,MAXY*0.8,0));return p;}
   const T=TR[v],p=[];T.world.forEach((q,i)=>{if(i%3===0)p.push(q.clone(),q.clone().add(new THREE.Vector3(0,3,0)));});ORDER[v].forEach(id=>p.push(STOP[id].v.clone()));return p;}
-const VIEWAZ={"all":3.0,"A":3.0,"B":3.0};
+const VIEWAZ={"all":-1.95,"A":-1.95,"B":-1.95};
 function fitFor(v,az,el){
   const W=stage.clientWidth,Hh=stage.clientHeight,m=margins();
   const fwd=dirOf(az,el).negate(),right=new THREE.Vector3().crossVectors(fwd,new THREE.Vector3(0,1,0)).normalize(),up=new THREE.Vector3().crossVectors(right,fwd).normalize();
