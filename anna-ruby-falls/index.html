@@ -265,7 +265,7 @@ const WILD={
  woodpecker:{name:"Pileated woodpecker",color:"#C8322C",sum:"A crow-sized woodpecker with a red crest that knocks big holes in old trees."}
 };
 
-const PHOTOS={"stop":{},"animal":{"bear":[{"f":"../photos/sp_bear_0.jpg","by":"Gregory 'Slobirdr' Smith","lic":"BY-SA 2.0","src":"https://www.flickr.com/photos/22170893@N06/51514425465","t":"American Black Bear - Ursus americanus"}],"snake":[{"f":"../photos/sp_snake_2.jpg","by":"Santa Monica Mountains National Recreation Area","lic":"PDM 1.0","src":"https://www.flickr.com/photos/38729417@N06/11970537744","t":"Southern Pacific Rattlesnake"}],"jay":[{"f":"../photos/sp_jay_1.jpg","by":"Becky Matsubara","lic":"BY 2.0","src":"https://www.flickr.com/photos/130819719@N05/30644196597","t":"California Scrub-Jay"}],"woodpecker":[{"f":"../photos/sp_woodpecker_1.jpg","by":"Mike's Birds","lic":"BY-SA 2.0","src":"https://www.flickr.com/photos/42646706@N02/16001926100","t":"Acorn Woodpecker with an Acorn"}]},"flower":{}};
+const PHOTOS={"stop":{"A4":[{"f":"../photos/pl_annaruby_falls_6.jpg","by":"Chanilim714","lic":"CC BY-SA 3.0","src":"https://commons.wikimedia.org/wiki/File:Anna_Ruby_Falls_Helen_Georgia_-_panoramio.jpg","t":"Anna Ruby Falls Helen Georgia - panoramio.jpg"},{"f":"../photos/pl_annaruby_falls_3.jpg","by":"Jsfouche","lic":"CC BY-SA 3.0","src":"https://commons.wikimedia.org/wiki/File:Anna_Ruby_Falls_2.JPG","t":"Anna Ruby Falls 2.JPG"},{"f":"../photos/pl_annaruby_falls_4.jpg","by":"ChattOconeeNF","lic":"CC BY 2.0","src":"https://commons.wikimedia.org/wiki/File:Anna_Ruby_Falls_(17900279605).jpg","t":"Anna Ruby Falls (17900279605).jpg"},{"f":"../photos/pl_annaruby_falls_9.jpg","by":"anonymouse1","lic":"CC BY-SA 3.0","src":"https://commons.wikimedia.org/wiki/File:Autumn_in_Anna_Ruby_Falls_-_panoramio.jpg","t":"Autumn in Anna Ruby Falls - panoramio.jpg"}]},"animal":{"bear":[{"f":"../photos/sp_bear_0.jpg","by":"Gregory 'Slobirdr' Smith","lic":"BY-SA 2.0","src":"https://www.flickr.com/photos/22170893@N06/51514425465","t":"American Black Bear - Ursus americanus"}],"snake":[{"f":"../photos/sp_snake_2.jpg","by":"Santa Monica Mountains National Recreation Area","lic":"PDM 1.0","src":"https://www.flickr.com/photos/38729417@N06/11970537744","t":"Southern Pacific Rattlesnake"}],"jay":[{"f":"../photos/sp_jay_1.jpg","by":"Becky Matsubara","lic":"BY 2.0","src":"https://www.flickr.com/photos/130819719@N05/30644196597","t":"California Scrub-Jay"}],"woodpecker":[{"f":"../photos/sp_woodpecker_1.jpg","by":"Mike's Birds","lic":"BY-SA 2.0","src":"https://www.flickr.com/photos/42646706@N02/16001926100","t":"Acorn Woodpecker with an Acorn"}]},"flower":{}};
 /* wildlife7:start */PHOTOS.animal["goldeneagle"]=[{"f": "../photos/sp_goldeneagle_0.jpg", "by": "Giles Laurent", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:015_Wild_Golden_Eagle_in_flight_at_Pfyn-Finges_(Switzerland)_Photo_by_Giles_Laurent.jpg", "t": "Golden eagle"}];/* wildlife7:end */
 /* ================= terrain ================= */
 const X0=-1700,X1=1100,N0=-950,N1=3700,STEP=25;
@@ -328,8 +328,8 @@ function rot(m,x,y,z){m.rotation.set(x,y,z);if(m.userData.hull)m.userData.hull.r
 
 /* tile & organic boundary */
 const C={x0:-1650,x1:1050,n0:-900,n1:3650,ve:1.1};
-const GTB_CLEAR=[[-640, 2400, 260]];function gtbClear(x,n){return GTB_CLEAR.some(c=>Math.hypot(x-c[0],n-c[1])<c[2]);}
-const LMFALLS=[{"x0":-752,"n0":2520,"e0":2450,"x1":-718,"n1":2395,"e1":2245,"w":24,"wx":3.0,"R":105,"cols":17,"arc":100,"taper":0.3,"out":0.22,"moss":"#5E8A46","rock":["#5A544B","#6B645A","#4B463F","#777064"]},{"x0":-545,"n0":2395,"e0":2345,"x1":-600,"n1":2290,"e1":2237,"w":22,"wx":3.0,"R":75,"cols":13,"arc":95,"taper":0.25,"out":0.25,"moss":"#5E8A46","rock":["#5A544B","#6B645A","#4B463F","#777064"]}];
+const GTB_CLEAR=[[-640, 2400, 300], [-520, 2180, 200]];function gtbClear(x,n){return GTB_CLEAR.some(c=>Math.hypot(x-c[0],n-c[1])<c[2]);}
+const LMFALLS=[{"x0":-752,"n0":2520,"e0":2450,"x1":-718,"n1":2395,"e1":2245,"w":24,"wx":3.0,"R":105,"cols":17,"arc":100,"taper":0.3,"out":0.22,"moss":"#5E8A46","rock":["#5A544B","#6B645A","#4B463F","#777064"]},{"x0":-545,"n0":2395,"e0":2380,"x1":-600,"n1":2290,"e1":2237,"w":22,"wx":3.0,"R":75,"cols":13,"arc":95,"taper":0.25,"out":0.25,"moss":"#5E8A46","rock":["#5A544B","#6B645A","#4B463F","#777064"]}];
 const w=C.x1-C.x0,d=C.n1-C.n0,cx=(C.x0+C.x1)/2,cn=(C.n0+C.n1)/2,S=100/Math.max(w,d),VE=C.ve;
 function qOf(x,n){return Math.max(Math.abs((x-cx)/(w/2)),Math.abs((n-cn)/(d/2)));}
 const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
@@ -587,14 +587,17 @@ const anim={};
   anim.water={fallTex,rings,mist};
 
   const FOAM=new THREE.MeshBasicMaterial({map:fallTex,side:THREE.DoubleSide});
+  const TREAD=new THREE.MeshBasicMaterial({color:"#CFEAEF"}),LIPM=new THREE.MeshBasicMaterial({color:"#A6D0DA"});
   function mistAt(v,n,sz){for(let i=0;i<n;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(sz||0.2,8,6),new THREE.MeshBasicMaterial({color:"#FFFFFF",transparent:true}));m.position.copy(v);world.add(m);mist.push({m,ph:i/n,x:(i%3-1)*0.5});}}
   /* stairFall: white water stepping down dark ledges from A (lip) to B (pool); o.w width ft, o.ns steps, o.lift extra drop in ft per whole fall, o.f(t) width factor */
   function stairFall(A,B,o){const L=Math.hypot(B[0]-A[0],B[1]-A[1]),ux=(B[0]-A[0])/L,un=(B[1]-A[1])/L,px=un,pn=-ux,th=Math.atan2(pn,px),NS=o.ns||7,rk=o.rock||["#4E4036","#5B4A3E"],pts=[];
    const yA=Wv(A[0],A[1],o.e0).y,yB=Wv(B[0],B[1],o.e1).y;
    for(let i=0;i<=NS;i++){const t=i/NS;const x=A[0]+ux*L*t,n=A[1]+un*L*t,q=Wv(x,n,o.e1);const g=G(x,n,0.1).y;q.y=Math.max(g,yA+(yB-yA)*(o.ease?Math.pow(t,o.ease):t));pts.push({x,n,q,w:o.w*S*(o.f?o.f(t):1)});}
    pts.forEach((p,i)=>{const g=G(p.x,p.n).y,h=Math.max(0.5,p.q.y-g+0.5);const led=part(world,box,rk[i%rk.length],p.q.x,p.q.y-h/2,p.q.z,p.w*(o.rim||1.3),h,Math.max(0.35,L*S/NS*1.05),1.03);rot(led,0,th,0);
-     if(i<NS){const d=L*S/NS,nx=pts[i+1],sh=new THREE.Mesh(new THREE.BoxGeometry(p.w,0.1,d*1.02),FOAM);sh.position.set(p.q.x,p.q.y+0.06,p.q.z);sh.rotation.y=th;world.add(sh);
-       const dy=Math.max(0.12,p.q.y-nx.q.y);const f=new THREE.Mesh(new THREE.PlaneGeometry((p.w+nx.w)/2,dy+0.08),FOAM);f.position.set(p.q.x+ux*S*L/NS*0.53,p.q.y-dy/2+0.05,p.q.z-un*S*L/NS*0.53);f.rotation.y=th;world.add(f);}
+     if(i<NS){const d=L*S/NS,nx=pts[i+1],sh=new THREE.Mesh(new THREE.BoxGeometry(p.w,0.1,d*1.02),TREAD);sh.position.set(p.q.x,p.q.y+0.06,p.q.z);sh.rotation.y=th;world.add(sh);
+       const dy=Math.max(0.12,p.q.y-nx.q.y);const f=new THREE.Mesh(new THREE.PlaneGeometry((p.w+nx.w)/2,dy+0.08),FOAM);f.position.set(p.q.x+ux*S*L/NS*0.53,p.q.y-dy/2+0.05,p.q.z-un*S*L/NS*0.53);f.rotation.y=th;world.add(f);
+       const lp=new THREE.Mesh(new THREE.BoxGeometry(p.w,0.05,0.07),LIPM);lp.position.set(p.q.x+ux*S*L/NS*0.54,p.q.y+0.1,p.q.z-un*S*L/NS*0.54);lp.rotation.y=th;world.add(lp);
+       if(o.rocks){const r=rng(17+i);for(let k=0;k<o.rocks;k++){const u=(r()-.5)*p.w*0.9,rk2=part(world,box,rk[(k+i)%rk.length],p.q.x+Math.cos(th)*u+ux*S*L/NS*0.56,p.q.y-dy*(0.3+r()*0.5),p.q.z-Math.sin(th)*u-un*S*L/NS*0.56,0.18+r()*0.4,dy*(0.35+r()*0.4),0.12,0);rot(rk2,0,th,0);}}}
      if(o.sides)[-1,1].forEach(s=>{const k=p.w*(o.rim||1.3)/2*s;part(world,ico,rk[(i+1)%rk.length],p.q.x+Math.cos(th)*k,p.q.y-0.1,p.q.z-Math.sin(th)*k,o.sides,o.sides*1.2,o.sides);});});
    const e=pts[NS].q.clone();e.y+=0.15;e.x+=ux*0.4;e.z-=un*0.4;
    if(o.pool){const pd=Wv(B[0]+ux*o.pool*0.7,B[1]+un*o.pool*0.7,o.e1);part(world,new THREE.CylinderGeometry(1,1,0.08,28),"#BFE7EC",pd.x,Math.max(pd.y,G(B[0]+ux*o.pool*0.7,B[1]+un*o.pool*0.7).y)+0.07,pd.z,o.pool*S*1.15,1,o.pool*S*0.85,1.03,false);}

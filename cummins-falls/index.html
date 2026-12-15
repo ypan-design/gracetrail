@@ -597,7 +597,7 @@ const anim={};
   anim.water={fallTex,rings,mist};
 
   const FOAM=new THREE.MeshBasicMaterial({map:fallTex,side:THREE.DoubleSide});
-  const TREAD=new THREE.MeshBasicMaterial({color:"#CFEAEF"}),LIPM=new THREE.MeshBasicMaterial({color:"#7FB4C0"});
+  const TREAD=new THREE.MeshBasicMaterial({color:"#CFEAEF"}),LIPM=new THREE.MeshBasicMaterial({color:"#A6D0DA"});
   function mistAt(v,n,sz){for(let i=0;i<n;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(sz||0.2,8,6),new THREE.MeshBasicMaterial({color:"#FFFFFF",transparent:true}));m.position.copy(v);world.add(m);mist.push({m,ph:i/n,x:(i%3-1)*0.5});}}
   /* stairFall: white water stepping down dark ledges from A (lip) to B (pool); o.w width ft, o.ns steps, o.lift extra drop in ft per whole fall, o.f(t) width factor */
   function stairFall(A,B,o){const L=Math.hypot(B[0]-A[0],B[1]-A[1]),ux=(B[0]-A[0])/L,un=(B[1]-A[1])/L,px=un,pn=-ux,th=Math.atan2(pn,px),NS=o.ns||7,rk=o.rock||["#4E4036","#5B4A3E"],pts=[];

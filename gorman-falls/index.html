@@ -279,7 +279,7 @@ const WILD={
  hawk:{name:"Red-tailed hawk",color:"#A8572F",sum:"The rusty-tailed hawk that circles over the canyon on rising warm air."}
 };
 
-const PHOTOS={"stop":{},"animal":{"deer":[{"f":"../photos/sp_deer_2.jpg","by":"LassenNPS","lic":"BY 2.0","src":"https://www.flickr.com/photos/61860846@N05/9401081133","t":"Pair of Mule Deer: Odocoileus hemionus californicus"}],"snake":[{"f":"../photos/sp_snake_2.jpg","by":"Santa Monica Mountains National Recreation Area","lic":"PDM 1.0","src":"https://www.flickr.com/photos/38729417@N06/11970537744","t":"Southern Pacific Rattlesnake"}],"hawk":[{"f":"../photos/sp_hawk_2.jpg","by":"mark6mauno","lic":"BY-SA 2.0","src":"https://www.flickr.com/photos/98147195@N00/6604970029","t":"Buteo jamaicensis (Red-tailed Hawk)"}]},"flower":{}};
+const PHOTOS={"stop":{"1":[{"f":"../photos/pl_gorman_falls_2.jpg","by":"Larry D. Moore","lic":"CC BY 4.0","src":"https://commons.wikimedia.org/wiki/File:Gorman_Falls_in_Texas_%C2%B7_Trailhead_Colorado_Bend_(sign)_2024-01-06.jpg","t":"Gorman Falls in Texas · Trailhead Colorado Bend (sign) 2024-01-06.jpg"},{"f":"../photos/pl_gorman_falls_4.jpg","by":"Larry D. Moore","lic":"CC BY 4.0","src":"https://commons.wikimedia.org/wiki/File:Gorman_Falls_Trail2_Colorado_Bend_SP_2024.jpg","t":"Gorman Falls Trail2 Colorado Bend SP 2024.jpg"}],"3":[{"f":"../photos/pl_gorman_falls_3.jpg","by":"Larry D. Moore","lic":"CC BY 4.0","src":"https://commons.wikimedia.org/wiki/File:Gorman_Falls_Trail_Colorado_Bend_SP_2024.jpg","t":"Gorman Falls Trail Colorado Bend SP 2024.jpg"}],"4":[{"f":"../photos/pl_gorman_falls_1.jpg","by":"Larry D. Moore","lic":"CC BY 4.0","src":"https://commons.wikimedia.org/wiki/File:Gorman_Falls_Base_Colorado_Bend_SP_2024.jpg","t":"Gorman Falls Base Colorado Bend SP 2024.jpg"},{"f":"../photos/pl_gorman_falls_0.jpg","by":"Larry D. Moore","lic":"CC BY 4.0","src":"https://commons.wikimedia.org/wiki/File:Gorman_Falls_Colorado_Bend_SP_2024.jpg","t":"Gorman Falls Colorado Bend SP 2024.jpg"},{"f":"../photos/pl_gorman_falls_5.jpg","by":"Aleksomber","lic":"CC BY-SA 4.0","src":"https://commons.wikimedia.org/wiki/File:Gorman_falls.jpg","t":"Gorman falls.jpg"},{"f":"../photos/pl_gorman_falls_6.jpg","by":"Larry D. Moore","lic":"CC BY 4.0","src":"https://commons.wikimedia.org/wiki/File:Moss_Colorado_Bend_SP_2024.jpg","t":"Moss Colorado Bend SP 2024.jpg"}]},"animal":{"deer":[{"f":"../photos/sp_deer_2.jpg","by":"LassenNPS","lic":"BY 2.0","src":"https://www.flickr.com/photos/61860846@N05/9401081133","t":"Pair of Mule Deer: Odocoileus hemionus californicus"}],"snake":[{"f":"../photos/sp_snake_2.jpg","by":"Santa Monica Mountains National Recreation Area","lic":"PDM 1.0","src":"https://www.flickr.com/photos/38729417@N06/11970537744","t":"Southern Pacific Rattlesnake"}],"hawk":[{"f":"../photos/sp_hawk_2.jpg","by":"mark6mauno","lic":"BY-SA 2.0","src":"https://www.flickr.com/photos/98147195@N00/6604970029","t":"Buteo jamaicensis (Red-tailed Hawk)"}]},"flower":{}};
 /* wildlife7:start */PHOTOS.animal["goldeneagle"]=[{"f": "../photos/sp_goldeneagle_0.jpg", "by": "Giles Laurent", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:015_Wild_Golden_Eagle_in_flight_at_Pfyn-Finges_(Switzerland)_Photo_by_Giles_Laurent.jpg", "t": "Golden eagle"}];/* wildlife7:end */
 /* ================= terrain ================= */
 const X0=-1700,X1=7400,N0=-2100,N1=2900,STEP=38;
@@ -342,7 +342,7 @@ function rot(m,x,y,z){m.rotation.set(x,y,z);if(m.userData.hull)m.userData.hull.r
 
 /* tile & organic boundary */
 const C={x0:-1650,x1:7350,n0:-2050,n1:2850,ve:2.0};
-const GTB_CLEAR=[[5545, 1310, 280], [5700, 1500, 300], [5850, 1650, 300], [6000, 1800, 280]];function gtbClear(x,n){return GTB_CLEAR.some(c=>Math.hypot(x-c[0],n-c[1])<c[2]);}
+const GTB_CLEAR=[[5545, 1310, 280], [5700, 1500, 300], [5850, 1650, 300], [6000, 1800, 280], [6150, 2050, 300], [5450, 1750, 260], [5650, 1950, 300], [5900, 2250, 300]];function gtbClear(x,n){return GTB_CLEAR.some(c=>Math.hypot(x-c[0],n-c[1])<c[2]);}
 const LMFALLS=[];
 const w=C.x1-C.x0,d=C.n1-C.n0,cx=(C.x0+C.x1)/2,cn=(C.n0+C.n1)/2,S=100/Math.max(w,d),VE=C.ve;
 function qOf(x,n){return Math.max(Math.abs((x-cx)/(w/2)),Math.abs((n-cn)/(d/2)));}
@@ -603,7 +603,7 @@ const anim={};
   anim.water={fallTex,rings,mist};
 
   const FOAM=new THREE.MeshBasicMaterial({map:fallTex,side:THREE.DoubleSide});
-  const TREAD=new THREE.MeshBasicMaterial({color:"#CFEAEF"}),LIPM=new THREE.MeshBasicMaterial({color:"#7FB4C0"});
+  const TREAD=new THREE.MeshBasicMaterial({color:"#CFEAEF"}),LIPM=new THREE.MeshBasicMaterial({color:"#A6D0DA"});
   function mistAt(v,n,sz){for(let i=0;i<n;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(sz||0.2,8,6),new THREE.MeshBasicMaterial({color:"#FFFFFF",transparent:true}));m.position.copy(v);world.add(m);mist.push({m,ph:i/n,x:(i%3-1)*0.5});}}
   /* stairFall: white water stepping down dark ledges from A (lip) to B (pool); o.w width ft, o.ns steps, o.lift extra drop in ft per whole fall, o.f(t) width factor */
   function stairFall(A,B,o){const L=Math.hypot(B[0]-A[0],B[1]-A[1]),ux=(B[0]-A[0])/L,un=(B[1]-A[1])/L,px=un,pn=-ux,th=Math.atan2(pn,px),NS=o.ns||7,rk=o.rock||["#4E4036","#5B4A3E"],pts=[];
