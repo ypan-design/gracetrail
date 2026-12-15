@@ -624,7 +624,7 @@ const anim={};
   /* colWall: tall basalt columns on an arc; o.h0 -> o.h1 top elevation from the fall side to the outer end, side +1/-1 */
   function colWall(c,R,az,a0,a1,nc,h0,h1,eb,rk,moss){const hex=new THREE.CylinderGeometry(1,1,1,6),r=rng(9);for(let ring=0;ring<3;ring++)for(let i=0;i<nc;i++){const f=(i+0.5*(ring%2))/(nc-1),a=az+a0+(a1-a0)*f,RR=R*(1+ring*0.17),x=c[0]+RR*Math.sin(a),n=c[1]+RR*Math.cos(a),e=h0+(h1-h0)*f+(r()-.5)*14+ring*10,v=Wv(x,n,e),b=Wv(x,n,eb).y-0.5,rad=R*S*Math.abs(a1-a0)/(nc-1)*0.6;part(world,hex,rk[(i*3+ring)%rk.length],v.x,(v.y+b)/2,v.z,rad,v.y-b,rad,1.04);if(ring===2&&moss)part(world,hex,moss,v.x,v.y+0.05,v.z,rad*1.04,0.14,rad*1.04,0);}}
 
-stairFall([-16, 78],[-74, 212],{w:130,ns:6,e0:832,e1:728,rocks:4,rim:1.22,f:t=>0.72+0.5*t,sides:0.3,rock:["#8B8474", "#7A7465", "#9A927F"],pool:45});
+  veilFall([-16,74],[-76,206],{e0:826,e1:722,w0:88,w1:165,nr:9,lift:0.5,pool:45,seed:4,rock:["#8B8474", "#7A7465", "#9A927F", "#6C6658"],st:[[-0.55,-0.72,0.16,0.2],[-0.1,-0.22,0.2,0.24],[0.3,0.32,0.18,0.24],[0.68,0.8,0.1,0.14]]});
 
   // footbridge at the foot of the falls: a plain wooden span across the creek
   {const a=G(-166,404),b=G(199,361),L=Math.hypot(b.x-a.x,b.z-a.z);const c=Wv(-150,375,722);const q=part(world,box,"#A9825A",c.x,c.y+0.35,c.z,120*S,0.1,14*S,1.04);rot(q,0,0.12,0);[-1,1].forEach(k=>{const r=part(world,box,"#8C6A47",c.x,c.y+0.62,c.z+k*6*S,120*S,0.06,0.05,0);rot(r,0,0.12,0);});}

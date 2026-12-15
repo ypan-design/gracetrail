@@ -649,7 +649,7 @@ const anim={};
   /* colWall: tall basalt columns on an arc; o.h0 -> o.h1 top elevation from the fall side to the outer end, side +1/-1 */
   function colWall(c,R,az,a0,a1,nc,h0,h1,eb,rk,moss){const hex=new THREE.CylinderGeometry(1,1,1,6),r=rng(9);for(let ring=0;ring<3;ring++)for(let i=0;i<nc;i++){const f=(i+0.5*(ring%2))/(nc-1),a=az+a0+(a1-a0)*f,RR=R*(1+ring*0.17),x=c[0]+RR*Math.sin(a),n=c[1]+RR*Math.cos(a),e=h0+(h1-h0)*f+(r()-.5)*14+ring*10,v=Wv(x,n,e),b=Wv(x,n,eb).y-0.5,rad=R*S*Math.abs(a1-a0)/(nc-1)*0.6;part(world,hex,rk[(i*3+ring)%rk.length],v.x,(v.y+b)/2,v.z,rad,v.y-b,rad,1.04);if(ring===2&&moss)part(world,hex,moss,v.x,v.y+0.05,v.z,rad*1.04,0.14,rad*1.04,0);}}
 
-stairFall([-105, -400],[-92, -560],{w:300,ns:3,e0:1222,e1:1174,rocks:5,rim:1.15,sides:0.35,rock:["#8A7A66", "#76685A", "#9A8A74"]});
+stairFall([-105, -400],[-92, -560],{w:300,ns:3,e0:1222,e1:1174,rocks:2,rim:1.15,sides:0.35,rock:["#8A7A66", "#76685A", "#9A8A74"]});
 
   anim.water=anim.water||{fallTex:{offset:{y:0}},rings:[],mist:[]};
 })();
