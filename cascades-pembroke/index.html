@@ -318,6 +318,7 @@ function rot(m,x,y,z){m.rotation.set(x,y,z);if(m.userData.hull)m.userData.hull.r
 
 /* tile & organic boundary */
 const C={x0:-6875,x1:3954,n0:-5365,n1:3866,ve:1.8};
+const GTB_CLEAR=[[2280, 2130, 330], [2235, 1990, 200]];
 const w=C.x1-C.x0,d=C.n1-C.n0,cx=(C.x0+C.x1)/2,cn=(C.n0+C.n1)/2,S=100/Math.max(w,d),VE=C.ve;
 function qOf(x,n){return Math.max(Math.abs((x-cx)/(w/2)),Math.abs((n-cn)/(d/2)));}
 const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
@@ -461,7 +462,7 @@ const nearTrail=v=>{const i=Math.floor(v.x/1.6),j=Math.floor(v.z/1.6);for(let a=
   const inst={};Object.keys(types).forEach(k=>inst[k]=[]);
   const tr=rng(907);
   for(let t=0;t<9000;t++){
-    const x=C.x0+tr()*w,n=C.n0+tr()*d,q=qOf(x,n);if(q>0.93)continue;
+    const x=C.x0+tr()*w,n=C.n0+tr()*d,q=qOf(x,n);if(q>0.93||GTB_CLEAR.some(c=>Math.hypot(x-c[0],n-c[1])<c[2]))continue;
     const mk=mask(x,n),e=surf(x,n),gx=(surf(x+dx*.5,n)-surf(x-dx*.5,n))/dx,gn=(surf(x,n+dn*.5)-surf(x,n-dn*.5))/dn,g=Math.hypot(gx,gn),south=g>1e-4?gn/g:0;
     const cd=creekDist(x,n);if(cd*S<0.8)continue;
     const cl=fbm(x/900+5,n/900-2);let type=null,p=0;
@@ -542,7 +543,32 @@ const anim={};
   function dome(x,n,s,c){const p=G(x,n);part(world,box,c||"#F1EDE4",p.x,p.y+0.7*s,p.z,3.2*s,1.4*s,1.6*s,1.05);part(world,new THREE.SphereGeometry(1,12,8,0,Math.PI*2,0,Math.PI/2),"#B8C2C4",p.x,p.y+1.4*s,p.z,0.8*s,0.8*s,0.8*s,1.05);
     [-1.1,1.1].forEach(dx=>part(world,new THREE.SphereGeometry(1,10,6,0,Math.PI*2,0,Math.PI/2),"#B8C2C4",p.x+dx*s,p.y+1.4*s,p.z,0.45*s,0.45*s,0.45*s,1.05));}
   function rock(x,n,s,c){const p=G(x,n);part(world,ico,c||PAL.stone,p.x,p.y+0.4*s,p.z,1.3*s,0.9*s,1.1*s);}
-  [[2012,1941,2.2]].forEach(([x,n,h])=>{const q=G(x,n);for(let i=0;i<4;i++)part(world,box,i%2?"#FFFFFF":"#DCEFF6",q.x+i*0.2,q.y+h/2,q.z,0.18,h,0.18,0);part(world,new THREE.CylinderGeometry(1,1,0.05,14),"#9CCFE0",q.x+0.3,q.y+0.05,q.z+0.6,0.9,1,0.9,0);});
+  /* lm3 (2026-12-15): waterfalls rebuilt from photos */
+  const fallTex=stripeTex("#E4F6F6","#FFFFFF",64,128,22,9,14);fallTex.repeat.set(1,2.5);const rings=[],mist=[];
+  const FOAM=new THREE.MeshBasicMaterial({map:fallTex,side:THREE.DoubleSide}),RIV=new THREE.MeshBasicMaterial({color:"#9FD6DF"});
+  function mistAt(v,n,sz){for(let i=0;i<n;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(sz||0.2,8,6),new THREE.MeshBasicMaterial({color:"#FFFFFF",transparent:true}));m.position.copy(v);world.add(m);mist.push({m,ph:i/n,x:(i%3-1)*0.5});}}
+  function poolAt(x,n,e,a,b,ry){const v=Wv(x,n,e);v.y=Math.max(v.y,G(x,n).y)+0.05;const m=part(world,new THREE.CylinderGeometry(1,1,0.08,28),"#8FD0DA",v.x,v.y,v.z,a*S,1,b*S,1.03,false);rot(m,0,ry||0,0);}
+  function veilFall(A,B,o){const L=Math.hypot(B[0]-A[0],B[1]-A[1]),ux=(B[0]-A[0])/L,un=(B[1]-A[1])/L,px=un,pn=-ux,NR=o.nr||13,r=rng(o.seed||5),rk=o.rock,yA=Wv(A[0],A[1],o.e0).y,yB=Wv(B[0],B[1],o.e1).y,up=o.lift||0.5,bs=o.bs||0.7;
+   const at=(t,u)=>{const w=(o.w0+(o.w1-o.w0)*Math.pow(t,0.8))/2,x=A[0]+ux*L*t+px*u*w,n=A[1]+un*L*t+pn*u*w,v=Wv(x,n,o.e1);v.y=Math.max(G(x,n).y+0.1,yA+(yB-yA)*t);return v;};
+   for(let i=0;i<=NR;i++){const t=i/NR,w=(o.w0+(o.w1-o.w0)*Math.pow(t,0.8))/2,n=Math.max(3,Math.round(w*2*S/(bs*0.8)));for(let k=0;k<=n;k++){const u=(k/n*2-1)*1.25,v=at(t,u),e=Math.abs(u)>1?bs*0.75:bs;part(world,ico,rk[Math.floor(r()*rk.length)],v.x+(r()-.5)*0.2,v.y-e*0.62,v.z+(r()-.5)*0.2,e*(0.8+r()*0.5),e*(0.8+r()*0.4),e*(0.8+r()*0.5),k===0||k===n?1.05:0);}}
+   o.st.forEach((q,j)=>{const N=26,pos=[],uv=[],idx=[];for(let i=0;i<=N;i++){const t=i/N,uc=q[0]+(q[1]-q[0])*Math.pow(t,0.7)+Math.sin(t*9+j*2)*0.03,hw=(q[2]+(q[3]-q[2])*t)*(0.85+0.15*Math.sin(t*23+j));
+      [-1,0,1].forEach(sd=>{const v=at(t,uc+sd*hw);pos.push(v.x+ux*S*6,v.y+up-(sd?0.12:0),v.z-un*S*6);uv.push((sd+1)/2,(1-t)*3);});
+      if(i<N){const a=i*3;idx.push(a,a+1,a+3,a+1,a+4,a+3,a+1,a+2,a+4,a+2,a+5,a+4);}}
+     const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);const m=new THREE.Mesh(g,FOAM);m.renderOrder=2;world.add(m);});
+   const f=at(1,0);f.y+=0.2;mistAt(f,5,0.2);if(o.pool)poolAt(B[0]+ux*o.pool*0.6,B[1]+un*o.pool*0.6,o.e1,o.pool*1.3,o.pool*0.8);}
+  /* curtainFall: a straight-drop river curtain. A lip centre, B foot centre; o.w width ft; o.st [[u0,u1,start,wTop,wBot],...]; o.river draws the flat water above the lip */
+  function curtainFall(A,B,o){const L=Math.hypot(B[0]-A[0],B[1]-A[1]),ux=(B[0]-A[0])/L,un=(B[1]-A[1])/L,px=un,pn=-ux,yA=Wv(A[0],A[1],o.e0).y,yB=Wv(B[0],B[1],o.e1).y,r=rng(3),th=Math.atan2(pn,px),N=o.n||15,hw=o.w/2*(o.rim||1.12);
+   for(let row=0;row<2;row++)for(let i=0;i<N;i++){const u=i/(N-1)*2-1,bk=(o.bow||0)*u*u+row*14,x=A[0]+px*u*hw-ux*bk,n=A[1]+pn*u*hw-un*bk,v=Wv(x,n,o.e0),top=yA+(r()-.5)*0.08+(Math.abs(u)>1/(o.rim||1.12)?0.25:0)-row*0.02,bot=Math.min(yB,G(x,n).y)-0.4;
+     const m=part(world,box,o.rock[(i*3+row)%o.rock.length],v.x,(top+bot)/2,v.z,2*hw/(N-1)*S*1.08,top-bot,18*S+0.3,1.02);rot(m,0,th,0);if(o.cap){const c=part(world,ico,o.cap,v.x,top+0.02,v.z,hw*2.2/N*S,0.16,0.4,1.03);rot(c,0,th,0);}}
+   const face=(u,k)=>{const bk=(o.bow||0)*u*u-(o.off||0.5/S)-k;return [A[0]+px*u*o.w/2-ux*bk,A[1]+pn*u*o.w/2-un*bk];};
+   o.st.forEach((q,j)=>{const M=14,pos=[],uv=[],idx=[],y0=yA-(yA-yB)*q[2]+0.12;for(let i=0;i<=M;i++){const t=i/M,uc=q[0]+(q[1]-q[0])*t,w2=(q[3]+(q[4]-q[3])*t)*(0.9+0.1*Math.sin(t*17+j)),y=y0+(yB+0.1-y0)*t;[-1,1].forEach(sd=>{const f=face(uc+sd*w2,10*Math.sqrt(t)),v=Wv(f[0],f[1],o.e1);pos.push(v.x,y,v.z);uv.push((uc+sd*w2)*3,(1-t)*1.5);});if(i<M){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}}
+     const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);const m=new THREE.Mesh(g,FOAM);m.renderOrder=2;world.add(m);});
+   if(o.river){const c=Wv(A[0]-ux*o.river/2,A[1]-un*o.river/2,o.e0),gy=Math.min(yB,G(A[0]-ux*o.river,A[1]-un*o.river).y);const bx=part(world,box,o.rock[0],c.x,(yA+gy)/2-0.25,c.z,o.w*S*1.06,yA-gy+0.3,o.river*S,1.01);rot(bx,0,th,0);const w=new THREE.Mesh(new THREE.BoxGeometry(o.w*S*0.98,0.06,(o.river+14)*S),RIV);w.position.set(c.x,yA+0.0,c.z);w.rotation.y=th;world.add(w);}
+   [-0.6,-0.2,0.2,0.6].forEach(u=>{const f=face(u,16),v=Wv(f[0],f[1],o.e1);v.y=yB+0.2;mistAt(v,3,0.24);});if(o.pool)poolAt(B[0]+ux*o.pool*0.7,B[1]+un*o.pool*0.7,o.e1,o.w/2*1.15,o.pool,th);
+   if(o.blocks)for(let i=0;i<o.blocks;i++){const sd=i%2?1:-1,u=sd*(1.1+r()*0.5),f=face(u,20+r()*70),v=G(f[0],f[1]);const s=0.35+r()*0.5;const m=part(world,box,o.rock[i%o.rock.length],v.x,v.y+s*0.3,v.z,s*1.5,s*0.8,s,1.05);rot(m,r()*0.3,r()*3,r()*0.3);}}
+  // Cascades Falls (photos): 66 feet, one broad sheet fanning over a dark stepped cliff into a round pool
+  veilFall([2312,2212],[2262,2070],{e0:2960,e1:2852,w0:95,w1:230,nr:9,lift:0.85,bs:0.5,pool:120,rock:["#5A5248", "#6B6154", "#4B443B", "#756A5B"],st:[[-0.3,-0.45,0.3,0.36],[0.28,0.4,0.28,0.4],[0.0,0.0,0.12,0.16]]});
+  anim.water={fallTex,rings,mist};
   anim.water=anim.water||{fallTex:{offset:{y:0}},rings:[],mist:[]};
 })();
 

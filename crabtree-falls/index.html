@@ -243,7 +243,7 @@ const PAL={ground:"#BFE3D3",groundN:"#A3D0BE",riparian:"#D2EDE2",rock:"#DDB28A",
 const CANYONS=[];
 const TRAILS=[{"id":"A","name":"Crabtree Falls Trail","short":"Crabtree Falls","official":1.7,"unit":"one way","route":"Out and back","time":"2–3 hr","level":"Moderate to strenuous","color":"--tA","desc":"Up beside a series of five big cascades and several smaller ones, about 1,000 to 1,200 feet of falling water in all, with overlooks along the way, to the bridge above the upper falls. About 1,100 feet of climbing.","anchors":[[971,1200,1629,0.0],[1071,1199,1629,0.02],[1118,1101,1629,0.04],[1207,1003,1630,0.065],[1291,933,1640,0.086],[1165,945,1652,0.112],[1090,1026,1659,0.133],[1049,1010,1669,0.155],[1139,851,1695,0.191],[1267,790,1712,0.222],[1333,690,1723,0.245],[1372,579,1756,0.269],[1325,498,1794,0.288],[1295,552,1794,0.311],[1235,609,1801,0.33],[1109,585,1816,0.355],[998,588,1865,0.378],[910,530,1890,0.398],[951,522,1894,0.418],[1058,521,1891,0.441],[1156,498,1895,0.461],[1128,456,1910,0.48],[1205,406,1904,0.5],[1299,351,1910,0.52],[1191,356,1928,0.541],[1283,288,1947,0.563],[1366,231,1960,0.583],[1299,196,1988,0.603],[1388,163,2015,0.623],[1380,46,2047,0.646],[1374,-57,2072,0.665],[1345,-177,2103,0.689],[1412,-264,2125,0.711],[1519,-313,2133,0.734],[1408,-319,2154,0.759],[1289,-257,2172,0.788],[1112,-19,2186,0.844],[1128,-138,2224,0.875],[1184,-332,2237,0.913],[1239,-428,2260,0.935],[1332,-485,2267,0.956],[1422,-537,2270,0.976],[1514,-577,2272,0.995],[1568,-693,2278,1.02],[1604,-811,2311,1.044],[1601,-856,2339,1.07],[1464,-705,2346,1.108],[1391,-646,2354,1.128],[1314,-662,2367,1.148],[1407,-740,2383,1.174],[1489,-915,2411,1.212],[1560,-1025,2427,1.236],[1627,-1107,2433,1.256],[1748,-1150,2449,1.281],[1840,-1205,2476,1.302],[1711,-1234,2514,1.327],[1604,-1249,2526,1.348],[1444,-1152,2537,1.384],[1465,-1231,2557,1.415],[1514,-1325,2598,1.435],[1613,-1411,2637,1.461],[1765,-1443,2653,1.491],[1887,-1430,2643,1.515],[2025,-1381,2617,1.543],[2130,-1372,2644,1.565],[2226,-1472,2666,1.592],[2271,-1610,2690,1.619],[2219,-1761,2713,1.649],[2162,-1848,2737,1.669],[2120,-1986,2760,1.696],[2054,-2049,2763,1.714]]}];
 const STOPS=[{"id":"A1","trails":["A"],"x":971,"n":1200,"name":"Crabtree Falls trailhead","desc":"The day-use area on Route 56 (Crabtree Falls Highway) near Montebello. A small day-use fee applies."},
- {"id":"A2","trails":["A"],"x":971,"n":1200,"name":"Lower Falls overlook","desc":"About 500 feet from the trailhead on a short paved path, wheelchair-accessible."},
+ {"id":"A2","trails":["A"],"x":1291,"n":933,"name":"Lower Falls overlook","desc":"About 500 feet from the trailhead on a short paved path, wheelchair-accessible."},
  {"id":"A3","trails":["A"],"x":1299,"n":196,"name":"Middle overlooks","desc":"A string of observation decks and wooden stairs along the cascades. Stay on the trail and behind the railings: the Forest Service has recorded around 30 deaths here since 1982, mostly people who slipped after leaving the trail."},
  {"id":"A4","trails":["A"],"x":2054,"n":-2049,"name":"Upper Falls","desc":"At about 1.7 miles a bridge crosses Crabtree Creek above the falls, with a wooden overlook and a stone viewing area looking over the Tye River valley."}];
 const ORDER={"A":["A1","A2","A3","A4"]};
@@ -257,7 +257,7 @@ const WILD={
  chipmunk:{name:"Chipmunk",color:"#B77A45",sum:"Eastern chipmunks dart over the rocks."}
 };
 
-const PHOTOS={"stop":{},"animal":{"deer":[{"f": "../photos/sp_odocoileusvirginianus_254353590.jpg", "by": "Dominic", "lic": "CC BY 4.0", "src": "https://www.inaturalist.org/observations/254353590", "t": "White-tailed Deer"}]},"flower":{}};
+const PHOTOS={"stop":{"A1":[{"f":"../photos/pl_crabtreeva_falls_3.jpg","by":"Famartin","lic":"CC BY-SA 4.0","src":"https://commons.wikimedia.org/wiki/File:2016-05-27_13_21_28_Trailhead_for_the_Crabtree_Falls_Trail_in_the_section_of_the_George_Washington_and_Jefferson_National_Forests_within_Nelson_County,_Virginia.jpg","t":"Crabtree Falls trailhead"}]},"animal":{"deer":[{"f": "../photos/sp_odocoileusvirginianus_254353590.jpg", "by": "Dominic", "lic": "CC BY 4.0", "src": "https://www.inaturalist.org/observations/254353590", "t": "White-tailed Deer"}]},"flower":{}};
 /* wildlife7:start */if(WILD["lion"])WILD["lion"].sum="Rare here: a specially protected mammal in California; Monrovia's preserve plan records numerous sightings by visitors and staff, and the hills serve as a wildlife corridor.";PHOTOS.animal["goldeneagle"]=[{"f": "../photos/sp_goldeneagle_0.jpg", "by": "Giles Laurent", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:015_Wild_Golden_Eagle_in_flight_at_Pfyn-Finges_(Switzerland)_Photo_by_Giles_Laurent.jpg", "t": "Golden eagle"}];/* wildlife7:end */
 /* ================= terrain ================= */
 const X0=232,X1=2919,N0=-2696,N1=1860,STEP=50;
@@ -320,6 +320,7 @@ function rot(m,x,y,z){m.rotation.set(x,y,z);if(m.userData.hull)m.userData.hull.r
 
 /* tile & organic boundary */
 const C={x0:332,x1:2819,n0:-2596,n1:1760,ve:1.6};
+const GTB_CLEAR=[[1370, -60, 130], [1318, 160, 150], [1307, 420, 160], [1350, 670, 120], [2160, -2110, 90]];
 const w=C.x1-C.x0,d=C.n1-C.n0,cx=(C.x0+C.x1)/2,cn=(C.n0+C.n1)/2,S=100/Math.max(w,d),VE=C.ve;
 function qOf(x,n){return Math.max(Math.abs((x-cx)/(w/2)),Math.abs((n-cn)/(d/2)));}
 const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
@@ -463,7 +464,7 @@ const nearTrail=v=>{const i=Math.floor(v.x/1.6),j=Math.floor(v.z/1.6);for(let a=
   const inst={};Object.keys(types).forEach(k=>inst[k]=[]);
   const tr=rng(907);
   for(let t=0;t<9000;t++){
-    const x=C.x0+tr()*w,n=C.n0+tr()*d,q=qOf(x,n);if(q>0.93)continue;
+    const x=C.x0+tr()*w,n=C.n0+tr()*d,q=qOf(x,n);if(q>0.93||GTB_CLEAR.some(c=>Math.hypot(x-c[0],n-c[1])<c[2]))continue;
     const mk=mask(x,n),e=surf(x,n),gx=(surf(x+dx*.5,n)-surf(x-dx*.5,n))/dx,gn=(surf(x,n+dn*.5)-surf(x,n-dn*.5))/dn,g=Math.hypot(gx,gn),south=g>1e-4?gn/g:0;
     const cd=creekDist(x,n);if(cd*S<0.8)continue;
     const cl=fbm(x/900+5,n/900-2);let type=null,p=0;
@@ -544,7 +545,35 @@ const anim={};
   function dome(x,n,s,c){const p=G(x,n);part(world,box,c||"#F1EDE4",p.x,p.y+0.7*s,p.z,3.2*s,1.4*s,1.6*s,1.05);part(world,new THREE.SphereGeometry(1,12,8,0,Math.PI*2,0,Math.PI/2),"#B8C2C4",p.x,p.y+1.4*s,p.z,0.8*s,0.8*s,0.8*s,1.05);
     [-1.1,1.1].forEach(dx=>part(world,new THREE.SphereGeometry(1,10,6,0,Math.PI*2,0,Math.PI/2),"#B8C2C4",p.x+dx*s,p.y+1.4*s,p.z,0.45*s,0.45*s,0.45*s,1.05));}
   function rock(x,n,s,c){const p=G(x,n);part(world,ico,c||PAL.stone,p.x,p.y+0.4*s,p.z,1.3*s,0.9*s,1.1*s);}
-  [[971,1200,1.6],[1299,196,2.4],[2054,-2049,1.8]].forEach(([x,n,h])=>{const q=G(x,n);for(let i=0;i<4;i++)part(world,box,i%2?"#FFFFFF":"#DCEFF6",q.x+i*0.2,q.y+h/2,q.z,0.18,h,0.18,0);part(world,new THREE.CylinderGeometry(1,1,0.05,14),"#9CCFE0",q.x+0.3,q.y+0.05,q.z+0.6,0.9,1,0.9,0);});
+  /* lm3 (2026-12-15): waterfalls rebuilt from photos */
+  const fallTex=stripeTex("#E4F6F6","#FFFFFF",64,128,22,9,14);fallTex.repeat.set(1,2.5);const rings=[],mist=[];
+  const FOAM=new THREE.MeshBasicMaterial({map:fallTex,side:THREE.DoubleSide}),RIV=new THREE.MeshBasicMaterial({color:"#9FD6DF"});
+  function mistAt(v,n,sz){for(let i=0;i<n;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(sz||0.2,8,6),new THREE.MeshBasicMaterial({color:"#FFFFFF",transparent:true}));m.position.copy(v);world.add(m);mist.push({m,ph:i/n,x:(i%3-1)*0.5});}}
+  function poolAt(x,n,e,a,b,ry){const v=Wv(x,n,e);v.y=Math.max(v.y,G(x,n).y)+0.05;const m=part(world,new THREE.CylinderGeometry(1,1,0.08,28),"#8FD0DA",v.x,v.y,v.z,a*S,1,b*S,1.03,false);rot(m,0,ry||0,0);}
+  function veilFall(A,B,o){const L=Math.hypot(B[0]-A[0],B[1]-A[1]),ux=(B[0]-A[0])/L,un=(B[1]-A[1])/L,px=un,pn=-ux,NR=o.nr||13,r=rng(o.seed||5),rk=o.rock,yA=Wv(A[0],A[1],o.e0).y,yB=Wv(B[0],B[1],o.e1).y,up=o.lift||0.5,bs=o.bs||0.7;
+   const at=(t,u)=>{const w=(o.w0+(o.w1-o.w0)*Math.pow(t,0.8))/2,x=A[0]+ux*L*t+px*u*w,n=A[1]+un*L*t+pn*u*w,v=Wv(x,n,o.e1);v.y=Math.max(G(x,n).y+0.1,yA+(yB-yA)*t);return v;};
+   for(let i=0;i<=NR;i++){const t=i/NR,w=(o.w0+(o.w1-o.w0)*Math.pow(t,0.8))/2,n=Math.max(3,Math.round(w*2*S/(bs*0.8)));for(let k=0;k<=n;k++){const u=(k/n*2-1)*1.25,v=at(t,u),e=Math.abs(u)>1?bs*0.75:bs;part(world,ico,rk[Math.floor(r()*rk.length)],v.x+(r()-.5)*0.2,v.y-e*0.62,v.z+(r()-.5)*0.2,e*(0.8+r()*0.5),e*(0.8+r()*0.4),e*(0.8+r()*0.5),k===0||k===n?1.05:0);}}
+   o.st.forEach((q,j)=>{const N=26,pos=[],uv=[],idx=[];for(let i=0;i<=N;i++){const t=i/N,uc=q[0]+(q[1]-q[0])*Math.pow(t,0.7)+Math.sin(t*9+j*2)*0.03,hw=(q[2]+(q[3]-q[2])*t)*(0.85+0.15*Math.sin(t*23+j));
+      [-1,0,1].forEach(sd=>{const v=at(t,uc+sd*hw);pos.push(v.x+ux*S*6,v.y+up-(sd?0.12:0),v.z-un*S*6);uv.push((sd+1)/2,(1-t)*3);});
+      if(i<N){const a=i*3;idx.push(a,a+1,a+3,a+1,a+4,a+3,a+1,a+2,a+4,a+2,a+5,a+4);}}
+     const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);const m=new THREE.Mesh(g,FOAM);m.renderOrder=2;world.add(m);});
+   const f=at(1,0);f.y+=0.2;mistAt(f,5,0.2);if(o.pool)poolAt(B[0]+ux*o.pool*0.6,B[1]+un*o.pool*0.6,o.e1,o.pool*1.3,o.pool*0.8);}
+  /* curtainFall: a straight-drop river curtain. A lip centre, B foot centre; o.w width ft; o.st [[u0,u1,start,wTop,wBot],...]; o.river draws the flat water above the lip */
+  function curtainFall(A,B,o){const L=Math.hypot(B[0]-A[0],B[1]-A[1]),ux=(B[0]-A[0])/L,un=(B[1]-A[1])/L,px=un,pn=-ux,yA=Wv(A[0],A[1],o.e0).y,yB=Wv(B[0],B[1],o.e1).y,r=rng(3),th=Math.atan2(pn,px),N=o.n||15,hw=o.w/2*(o.rim||1.12);
+   for(let row=0;row<2;row++)for(let i=0;i<N;i++){const u=i/(N-1)*2-1,bk=(o.bow||0)*u*u+row*14,x=A[0]+px*u*hw-ux*bk,n=A[1]+pn*u*hw-un*bk,v=Wv(x,n,o.e0),top=yA+(r()-.5)*0.08+(Math.abs(u)>1/(o.rim||1.12)?0.25:0)-row*0.02,bot=Math.min(yB,G(x,n).y)-0.4;
+     const m=part(world,box,o.rock[(i*3+row)%o.rock.length],v.x,(top+bot)/2,v.z,2*hw/(N-1)*S*1.08,top-bot,18*S+0.3,1.02);rot(m,0,th,0);if(o.cap){const c=part(world,ico,o.cap,v.x,top+0.02,v.z,hw*2.2/N*S,0.16,0.4,1.03);rot(c,0,th,0);}}
+   const face=(u,k)=>{const bk=(o.bow||0)*u*u-(o.off||0.5/S)-k;return [A[0]+px*u*o.w/2-ux*bk,A[1]+pn*u*o.w/2-un*bk];};
+   o.st.forEach((q,j)=>{const M=14,pos=[],uv=[],idx=[],y0=yA-(yA-yB)*q[2]+0.12;for(let i=0;i<=M;i++){const t=i/M,uc=q[0]+(q[1]-q[0])*t,w2=(q[3]+(q[4]-q[3])*t)*(0.9+0.1*Math.sin(t*17+j)),y=y0+(yB+0.1-y0)*t;[-1,1].forEach(sd=>{const f=face(uc+sd*w2,10*Math.sqrt(t)),v=Wv(f[0],f[1],o.e1);pos.push(v.x,y,v.z);uv.push((uc+sd*w2)*3,(1-t)*1.5);});if(i<M){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}}
+     const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);const m=new THREE.Mesh(g,FOAM);m.renderOrder=2;world.add(m);});
+   if(o.river){const c=Wv(A[0]-ux*o.river/2,A[1]-un*o.river/2,o.e0),gy=Math.min(yB,G(A[0]-ux*o.river,A[1]-un*o.river).y);const bx=part(world,box,o.rock[0],c.x,(yA+gy)/2-0.25,c.z,o.w*S*1.06,yA-gy+0.3,o.river*S,1.01);rot(bx,0,th,0);const w=new THREE.Mesh(new THREE.BoxGeometry(o.w*S*0.98,0.06,(o.river+14)*S),RIV);w.position.set(c.x,yA+0.0,c.z);w.rotation.y=th;world.add(w);}
+   [-0.6,-0.2,0.2,0.6].forEach(u=>{const f=face(u,16),v=Wv(f[0],f[1],o.e1);v.y=yB+0.2;mistAt(v,3,0.24);});if(o.pool)poolAt(B[0]+ux*o.pool*0.7,B[1]+un*o.pool*0.7,o.e1,o.w/2*1.15,o.pool,th);
+   if(o.blocks)for(let i=0;i<o.blocks;i++){const sd=i%2?1:-1,u=sd*(1.1+r()*0.5),f=face(u,20+r()*70),v=G(f[0],f[1]);const s=0.35+r()*0.5;const m=part(world,box,o.rock[i%o.rock.length],v.x,v.y+s*0.3,v.z,s*1.5,s*0.8,s,1.05);rot(m,r()*0.3,r()*3,r()*0.3);}}
+  // Crabtree Falls (photos): a long white cascade that keeps sliding down mossy rock, one drop after another
+  veilFall([1392, -150],[1345, 30],{e0:2125,e1:2058,w0:50,w1:75,nr:9,lift:0.75,bs:0.45,seed:4,rock:["#5E7A3C", "#6E8F47", "#5A5248", "#4B443B"],st:[[-0.1, 0.1, 0.34, 0.4]]});
+  veilFall([1335, 60],[1302, 270],{e0:2075,e1:1950,w0:60,w1:110,nr:9,lift:0.75,bs:0.45,seed:5,rock:["#5E7A3C", "#6E8F47", "#5A5248", "#4B443B"],st:[[-0.35, -0.5, 0.26, 0.3], [0.35, 0.4, 0.24, 0.34]]});
+  veilFall([1302, 300],[1312, 545],{e0:1955,e1:1795,w0:70,w1:120,nr:9,lift:0.75,bs:0.45,seed:6,rock:["#5E7A3C", "#6E8F47", "#5A5248", "#4B443B"],st:[[0.1, -0.25, 0.36, 0.34], [0.45, 0.62, 0.12, 0.2]]});
+  veilFall([1330, 580],[1370, 760],{e0:1790,e1:1735,w0:50,w1:70,nr:9,lift:0.75,bs:0.45,seed:7,rock:["#5E7A3C", "#6E8F47", "#5A5248", "#4B443B"],st:[[0, 0.1, 0.36, 0.4]]});
+  anim.water={fallTex,rings,mist};
   anim.water=anim.water||{fallTex:{offset:{y:0}},rings:[],mist:[]};
 })();
 
