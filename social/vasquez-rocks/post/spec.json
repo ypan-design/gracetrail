@@ -1,0 +1,125 @@
+{
+ "park": "Vasquez Rocks",
+ "slug": "vasquez-rocks",
+ "trail": {
+  "letter": "A",
+  "color": "rgb(226, 85, 63)",
+  "name": "Geology and Nature Heritage Trails",
+  "difficulty": "Easy",
+  "stats": [
+   [
+    "Distance",
+    "1.1 mi",
+    "loop"
+   ],
+   [
+    "Climb",
+    "60 ft",
+    "high point 2,552 ft"
+   ],
+   [
+    "Time",
+    "45 min",
+    "for the loop"
+   ],
+   [
+    "Route",
+    "Loop",
+    "mostly flat"
+   ]
+  ]
+ },
+ "hook": "How did these rocks get tilted?",
+ "cover": {
+  "img": "/tmp/gts/vasquez-rocks/photos/c02.jpg",
+  "pos": "center 100%",
+  "credit": "Philipp Litvin, CC0",
+  "sub": "Geology and Nature Heritage Trails, drawn as a 3D map."
+ },
+ "map": {
+  "img": "/tmp/gts/vasquez-rocks/cap/map_overview.png",
+  "pos": "50% 52%",
+  "headline": "Three trails, one map.",
+  "body": "I drew the whole park from real elevation data, so you can see how the trails wind between the rocks."
+ },
+ "trailshot": {
+  "img": "/tmp/gts/vasquez-rocks/cap/map_trail.png",
+  "pos": "45% 45%"
+ },
+ "ground": {
+  "headline": "Sandy path, big leaning slabs.",
+  "body": "Signs on the Geology Trail explain how the sandstone formed and why the rock changes color.",
+  "photos": [
+   {
+    "img": "/tmp/gts/vasquez-rocks/photos/c11.jpg",
+    "credit": "Path in the park · Matthew Dillon, CC BY 2.0"
+   },
+   {
+    "img": "/tmp/gts/vasquez-rocks/photos/c10.jpg",
+    "credit": "Sandstone · Matthew Dillon, CC BY 2.0"
+   }
+  ]
+ },
+ "top": {
+  "img": "/tmp/gts/vasquez-rocks/photos/c05.jpg",
+  "pos": "55% 50%",
+  "stop": "4",
+  "eyebrow": "Famous Rocks · trail high point 2,552 ft",
+  "headline": "The slabs lean at about 50 degrees.",
+  "credit": "Jeff Turner, CC BY 2.0"
+ },
+ "animals": {
+  "headline": "Your neighbors on the trail",
+  "note": "Real hikers took these in the park and shared them on iNaturalist (CC BY).",
+  "list": [
+   {
+    "img": "/tmp/gts/vasquez-rocks/wren.jpg",
+    "name": "Rock wren",
+    "credit": "Eric Johnson · Jan 2021"
+   },
+   {
+    "img": "/tmp/gts/vasquez-rocks/phaino.jpg",
+    "name": "Phainopepla",
+    "credit": "Riley · May 2025"
+   },
+   {
+    "img": "/tmp/gts/vasquez-rocks/finch.jpg",
+    "name": "Lesser goldfinch",
+    "credit": "Cricket Raspet · Dec 2023",
+    "pos": "50% 35%"
+   },
+   {
+    "img": "/tmp/gts/vasquez-rocks/lizard.jpg",
+    "name": "Side-blotched lizard",
+    "credit": "Eric Johnson · Jan 2021"
+   }
+  ]
+ },
+ "checklist": [
+  [
+   "Start",
+   "Interpretive Center, by the first parking lot"
+  ],
+  [
+   "Distance",
+   "1.1 mi loop, about 60 ft of climbing"
+  ],
+  [
+   "Hours",
+   "Interpretive Center: Tuesday to Sunday, 8 am to 4 pm"
+  ],
+  [
+   "Watch for",
+   "Rattlesnakes in the rocks and brush. Look before you put a hand down"
+  ],
+  [
+   "Animals",
+   "Give them room, and never feed them"
+  ]
+ ],
+ "cta": {
+  "headline": "Walk it in 3D before you walk it for real.",
+  "body": "Every stop, every climb, and the animals people see along the way. Free, no sign-up.",
+  "mascot": "/tmp/gts/kitten.webp"
+ }
+}
