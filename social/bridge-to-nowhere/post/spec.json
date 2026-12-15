@@ -1,0 +1,128 @@
+{
+ "park": "Bridge to Nowhere",
+ "slug": "bridge-to-nowhere",
+ "trail": {
+  "letter": "B",
+  "color": "rgb(227, 154, 33)",
+  "name": "Bridge to Nowhere",
+  "difficulty": "Moderate",
+  "stats": [
+   [
+    "Distance",
+    "10 mi",
+    "out and back"
+   ],
+   [
+    "Climb",
+    "1,070 ft",
+    "up to 2,824 ft"
+   ],
+   [
+    "Time",
+    "5–6 hr",
+    "round trip"
+   ],
+   [
+    "Water",
+    "6+ crossings",
+    "expect wet feet"
+   ]
+  ]
+ },
+ "hook": "Why build a bridge out here?",
+ "cover": {
+  "img": "/tmp/gts/btn/s0.jpg",
+  "pos": "center 40%",
+  "credit": "Mitch Barrie, CC BY-SA 2.0",
+  "sub": "The East Fork hike to a 1936 bridge, drawn as a 3D map."
+ },
+ "map": {
+  "img": "/tmp/gts/cap/map_overview.png",
+  "pos": "50% 52%",
+  "headline": "Three hikes, one canyon.",
+  "body": "I drew the East Fork from real elevation data, so you can see the whole canyon before you go."
+ },
+ "trailshot": {
+  "img": "/tmp/gts/cap/map_trail.png",
+  "pos": "50% 45%"
+ },
+ "ground": {
+  "headline": "At least six river crossings.",
+  "body": "Old roadbed, river rocks and cold water. After rain or snowmelt the crossings can be thigh to waist deep.",
+  "photos": [
+   {
+    "img": "/tmp/gts/btn/s1.jpg",
+    "credit": "Crossing · Njwooding, CC0",
+    "pos": "center 40%"
+   },
+   {
+    "img": "/tmp/gts/btn/s2.jpg",
+    "credit": "Almost there · Victor Rocha, CC BY 3.0",
+    "pos": "40% center"
+   }
+  ]
+ },
+ "top": {
+  "img": "/tmp/gts/btn/s3.jpg",
+  "pos": "50% 50%",
+  "stop": "B6",
+  "eyebrow": "Bridge to Nowhere · 4.64 mi in",
+  "headline": "A bridge whose road washed away in 1938.",
+  "credit": "Eric Chan, CC BY 2.0"
+ },
+ "animals": {
+  "headline": "Your neighbors on the trail",
+  "note": "Hikers took these along the East Fork and shared them on iNaturalist (CC BY, CC0).",
+  "list": [
+   {
+    "img": "/tmp/gts/btn/big_293641185_0.jpg",
+    "name": "Bighorn sheep",
+    "credit": "Cristhian Mace · Jun 2021",
+    "pos": "50% 60%"
+   },
+   {
+    "img": "/tmp/gts/btn/fence_0.jpg",
+    "name": "Fence lizard",
+    "credit": "Matt Benjamin · Jun 2026"
+   },
+   {
+    "img": "/tmp/gts/btn/whip_0.jpg",
+    "name": "Western whiptail",
+    "credit": "Matt Benjamin · Jun 2026"
+   },
+   {
+    "img": "/tmp/gts/btn/sparrow_0.jpg",
+    "name": "Rufous-crowned sparrow",
+    "credit": "Joshua Smith · Apr 2013",
+    "pos": "60% 40%"
+   }
+  ]
+ },
+ "checklist": [
+  [
+   "Start",
+   "East Fork trailhead, end of Camp Bonita Road. Free wilderness permit at the kiosk"
+  ],
+  [
+   "Distance",
+   "10 mi round trip, 1,070 ft up"
+  ],
+  [
+   "Water",
+   "No water at the trailhead. Plan on wet feet"
+  ],
+  [
+   "Watch for",
+   "High water after storms or snowmelt, poison oak, rattlesnakes"
+  ],
+  [
+   "Animals",
+   "Give the bighorn sheep room. Never feed wildlife"
+  ]
+ ],
+ "cta": {
+  "headline": "Walk it in 3D before you walk it for real.",
+  "body": "Every stop, every crossing, and the animals people see along the way. Free, no sign-up.",
+  "mascot": "/tmp/gts/btn/kitten.webp"
+ }
+}
