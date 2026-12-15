@@ -37,18 +37,18 @@
   "sub": "Summit & Boardwalk Loop at Point Dume, drawn as a 3D map."
  },
  "map": {
-  "img": "/tmp/gts/point-dume/cap/map_overview.png",
+  "img": "/tmp/gts/point-dume/cap/o2.png",
   "pos": "50% 50%",
   "headline": "Three trails on one headland.",
   "body": "I drew the point from real elevation data, so you can see how the bluff drops to the beaches on both sides."
  },
  "trailshot": {
-  "img": "/tmp/gts/point-dume/cap/map_trail.png",
+  "img": "/tmp/gts/point-dume/cap/t2.png",
   "pos": "50% 50%"
  },
  "ground": {
   "headline": "Dirt path, then a long drop to the water.",
-  "body": "The loop follows the bluff, circles the fenced summit and ends at a boardwalk platform over the bay.",
+  "body": "The loop follows the bluff, circles the fenced summit and reaches a boardwalk platform over the bay.",
   "photos": [
    {
     "img": "/tmp/gts/point-dume/photos/c17.jpg",
@@ -73,23 +73,24 @@
   "note": "Real visitors took these at the point and shared them on iNaturalist (CC BY and CC0).",
   "list": [
    {
-    "img": "/tmp/gts/point-dume/photos/c22.jpg",
+    "img": "/tmp/gts/point-dume/sl.jpg",
     "name": "California sea lion",
     "credit": "Bobby McCabe · Aug 2022",
     "pos": "45% 60%"
    },
    {
-    "img": "/tmp/gts/point-dume/photos/c24.jpg",
-    "name": "Heermann’s gull",
-    "credit": "Rhonda L Broussard · Jul 2024"
+    "img": "/tmp/gts/point-dume/oy.jpg",
+    "name": "Black oystercatcher",
+    "credit": "Dan Horowitz · May 2018",
+    "pos": "50% 40%"
    },
    {
-    "img": "/tmp/gts/point-dume/photos/c26.jpg",
+    "img": "/tmp/gts/point-dume/pl.jpg",
     "name": "Brown pelican",
     "credit": "Carrie Seltzer · Feb 2022"
    },
    {
-    "img": "/tmp/gts/point-dume/photos/c21.jpg",
+    "img": "/tmp/gts/point-dume/lz.jpg",
     "name": "Side-blotched lizard",
     "credit": "Christina Hewitt · Jun 2022",
     "pos": "50% 38%"
