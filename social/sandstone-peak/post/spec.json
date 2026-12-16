@@ -1,0 +1,128 @@
+{
+ "park": "Sandstone Peak",
+ "slug": "sandstone-peak",
+ "trail": {
+  "letter": "C",
+  "color": "rgb(110, 74, 168)",
+  "name": "Mishe Mokwa and Backbone Loop",
+  "difficulty": "Strenuous",
+  "stats": [
+   [
+    "Distance",
+    "6 mi",
+    "full loop"
+   ],
+   [
+    "Climb",
+    "1,430 ft",
+    "start at 2,102 ft"
+   ],
+   [
+    "Time",
+    "3\u20134 hr",
+    "counterclockwise"
+   ],
+   [
+    "Shade",
+    "Very little",
+    "oaks at Split Rock"
+   ]
+  ]
+ },
+ "hook": "How is that rock still up?",
+ "cover": {
+  "img": "/tmp/gts/sandstone-peak/p2/c01.jpg",
+  "pos": "38% 50%",
+  "credit": "Churnice, CC BY-SA 3.0",
+  "sub": "Balanced Rock, on the loop to Sandstone Peak. I drew the hike as a 3D map."
+ },
+ "map": {
+  "img": "/tmp/gts/sandstone-peak/cap/map_overview.png",
+  "pos": "50% 50%",
+  "headline": "Three hikes, one trailhead.",
+  "body": "All three start up the Backbone Trail from the same dirt lot, so I drew them together."
+ },
+ "trailshot": {
+  "img": "/tmp/gts/sandstone-peak/capC/map_trail.png",
+  "pos": "50% 45%"
+ },
+ "ground": {
+  "headline": "Red cliffs, then the peak.",
+  "body": "The loop goes out on the Mishe Mokwa Trail and comes back on the Backbone Trail, past Inspiration Point.",
+  "photos": [
+   {
+    "img": "/tmp/gts/sandstone-peak/p2/c00.jpg",
+    "pos": "35% 50%",
+    "credit": "Backbone Trail \u00b7 Seanydelight, CC BY-SA 3.0"
+   },
+   {
+    "img": "/tmp/gts/sandstone-peak/p2/c03.jpg",
+    "pos": "62% 50%",
+    "credit": "From Inspiration Pt \u00b7 IvyMike, CC BY 2.0"
+   }
+  ]
+ },
+ "top": {
+  "img": "/tmp/gts/sandstone-peak/p2/c02.jpg",
+  "pos": "45% 50%",
+  "stop": "6",
+  "eyebrow": "Sandstone Peak \u00b7 3,111 ft",
+  "headline": "The highest point in these mountains.",
+  "credit": "Churnice, CC BY-SA 3.0"
+ },
+ "animals": {
+  "headline": "Your neighbors on the trail",
+  "note": "Real hikers took these here and shared them on iNaturalist (CC BY and CC0).",
+  "list": [
+   {
+    "img": "/tmp/gts/sandstone-peak/p2/c17.jpg",
+    "name": "Black-headed grosbeak",
+    "credit": "Pat Farris \u00b7 Apr 2023"
+   },
+   {
+    "img": "/tmp/gts/sandstone-peak/p2/c44.jpg",
+    "name": "Gopher snake",
+    "credit": "kendalloei \u00b7 Jul 2025",
+    "pos": "30% 50%"
+   },
+   {
+    "img": "/tmp/gts/sandstone-peak/p2/c20.jpg",
+    "name": "Acorn woodpecker",
+    "credit": "kendalloei \u00b7 Aug 2025"
+   },
+   {
+    "img": "/tmp/gts/sandstone-peak/p2/c25.jpg",
+    "name": "Western fence lizard",
+    "credit": "Dan Horowitz \u00b7 Apr 2026 \u00b7 CC0",
+    "pos": "50% 55%"
+   }
+  ]
+ },
+ "checklist": [
+  [
+   "Start",
+   "Free dirt lot on Yerba Buena Road. It fills early on weekends"
+  ],
+  [
+   "Distance",
+   "6 mi loop, 1,430 ft up"
+  ],
+  [
+   "Sun",
+   "Little shade. Start early, bring extra water"
+  ],
+  [
+   "Watch for",
+   "Poison oak, rattlesnakes, and rock steps near the top"
+  ],
+  [
+   "Animals",
+   "Give them room, even the small ones"
+  ]
+ ],
+ "cta": {
+  "headline": "Walk it in 3D before you walk it for real.",
+  "body": "Every stop, every climb, and the animals people see along the way. Free, no sign-up.",
+  "mascot": "/tmp/gts/kitten.webp"
+ }
+}
