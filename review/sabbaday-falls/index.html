@@ -330,8 +330,8 @@ function rot(m,x,y,z){m.rotation.set(x,y,z);if(m.userData.hull)m.userData.hull.r
 
 /* tile & organic boundary */
 const C={x0:-1880,x1:980,n0:-2330,n1:730,ve:1.0};
-const GTB_CLEAR=[[-770, -1260, 95], [-730, -1190, 70]];function gtbClear(x,n){return GTB_CLEAR.some(c=>Math.hypot(x-c[0],n-c[1])<c[2]);}
-const LMFALLS=[{"x0":-776,"n0":-1291,"e0":1450,"x1":-764,"n1":-1240,"e1":1411,"w":13,"wx":2.2,"R":52,"cols":11,"arc":70,"taper":0.12,"out":0.2,"moss":"#7FA04E","rock":["#B99C78","#A78A69","#C8AE8B","#95795B"]}];
+const GTB_CLEAR=[[-712, -1250, 165], [-690, -1110, 120], [-640, -980, 110], [-800, -1279, 60]];function gtbClear(x,n){return GTB_CLEAR.some(c=>Math.hypot(x-c[0],n-c[1])<c[2]);}
+const LMFALLS=[];
 const w=C.x1-C.x0,d=C.n1-C.n0,cx=(C.x0+C.x1)/2,cn=(C.n0+C.n1)/2,S=100/Math.max(w,d),VE=C.ve;
 function qOf(x,n){return Math.max(Math.abs((x-cx)/(w/2)),Math.abs((n-cn)/(d/2)));}
 const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
@@ -624,8 +624,14 @@ const anim={};
   function colWall(c,R,az,a0,a1,nc,h0,h1,eb,rk,moss){const hex=new THREE.CylinderGeometry(1,1,1,6),r=rng(9);for(let ring=0;ring<3;ring++)for(let i=0;i<nc;i++){const f=(i+0.5*(ring%2))/(nc-1),a=az+a0+(a1-a0)*f,RR=R*(1+ring*0.17),x=c[0]+RR*Math.sin(a),n=c[1]+RR*Math.cos(a),e=h0+(h1-h0)*f+(r()-.5)*14+ring*10,v=Wv(x,n,e),b=Wv(x,n,eb).y-0.5,rad=R*S*Math.abs(a1-a0)/(nc-1)*0.6;part(world,hex,rk[(i*3+ring)%rk.length],v.x,(v.y+b)/2,v.z,rad,v.y-b,rad,1.04);if(ring===2&&moss)part(world,hex,moss,v.x,v.y+0.05,v.z,rad*1.04,0.14,rad*1.04,0);}}
 
   // Sabbaday Falls (photo): a white spout drops straight from a notch into a round stone bowl, then turns and slides into a second pool, between smooth tan ledges with mossy tops
-  veilFall([-748,-1212],[-712,-1172],{e0:1413,e1:1396,w0:26,w1:40,nr:4,lift:0.35,pool:24,seed:3,rock:["#B99C78", "#A78A69", "#C8AE8B", "#95795B"],st:[[-0.1,0.0,0.5,0.6]]});
-  {const r=rng(21);for(let i=0;i<26;i++){const s=i%2?1:-1,t=i/26,x=-775+t*70+s*(52+r()*16),n=-1290+t*130-s*(22+r()*10),g=G(x,n),h=0.45+r()*0.5;const m=part(world,box,["#B99C78", "#A78A69", "#C8AE8B", "#95795B"][i%4],g.x,g.y+h*0.35,g.z,0.9+r()*0.5,h,0.6+r()*0.3,1.04);rot(m,0,0.5+r()*0.4,0);const c=part(world,ico,"#7FA04E",g.x,g.y+h*0.85,g.z,0.5,0.12,0.35,0);rot(c,0,0.6,0);}}
+  {const RK=["#B99C78", "#A78A69", "#C8AE8B", "#95795B"],ux=0.30,un=0.954,px=un,pn=-ux,th=Math.atan2(pn,px),c=[-712,-1262],at=(u,d,e)=>Wv(c[0]+px*u+ux*d,c[1]+pn*u+un*d,e),r=rng(21);
+   const led=(u,d,w,dp,e0,e1,k,moss)=>{const a=at(u,d,e0),b=at(u,d,e1),h=b.y-a.y;const m=part(world,box,RK[k%4],a.x,a.y+h/2,a.z,w*S,h,dp*S,1.03);rot(m,0,th,0);if(moss){const q=part(world,box,"#7FA04E",a.x,b.y+0.06,a.z,w*S*0.96,0.14,dp*S*0.9,1.02);rot(q,0,th,0);}};
+   const B=1412;[-1,1].forEach(s=>{led(s*40,-30,52,60,B,1486,s+1,1);led(s*50,14,44,40,B,1462+s*4,s+2,1);led(s*58,50,40,36,B,1442-s*3,s+3,1);led(s*54,84,36,30,B,1428,s+1,0);led(s*92,-24,56,70,B,1456,s+2,1);led(s*96,36,40,50,B,1438,s+1,1);});
+   led(0,-46,34,40,B,1474,2,0);led(0,-12,30,14,B,1440,0,0);
+   const spout=(u0,u1,d0,d1,e0,e1,w0,w1)=>{const N=12,pos=[],uv=[],idx=[];for(let i=0;i<=N;i++){const t=i/N,d=d0+(d1-d0)*Math.sqrt(t),u=u0+(u1-u0)*t,w=(w0+(w1-w0)*t)/2;[-1,1].forEach(k=>{const v=at(u+k*w,d,e0+(e1-e0)*t);pos.push(v.x,v.y+0.1,v.z);uv.push((k+1)/2,(1-t)*2);});if(i<N){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}}const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);const m=new THREE.Mesh(g,FOAM);m.renderOrder=3;world.add(m);};
+   led(0,16,54,44,B,1431,3,0);led(0,62,46,44,B,1419,1,0);
+   spout(0,0,-66,-24,1475,1474.5,22,20);spout(0,0,-25,2,1474,1433,18,24);spout(4,14,34,46,1432,1421,20,30);spout(14,20,80,92,1420,1413,26,36);
+   [[0,16,24,17,1432],[10,62,20,17,1420],[16,110,34,24,1413]].forEach(([u,d,a,b,e])=>{const v=at(u,d,e),m=part(world,new THREE.CylinderGeometry(1,1,0.1,24),"#8FD0DA",v.x,v.y+0.08,v.z,a*S,1,b*S,1.03,false);rot(m,0,th,0);});mistAt(at(0,6,1434),5,0.2);}
   // wooden railing and steps beside the gorge
   [[-774,-1149],[-749,-1187],[-775,-1232],[-800,-1279]].forEach((a,i,A)=>{const q=G(a[0]-9,a[1]);part(world,box,"#8C6A47",q.x,q.y+0.35,q.z,0.07,0.7,0.07,0);if(i){const b=G(A[i-1][0]-9,A[i-1][1]),L=Math.hypot(q.x-b.x,q.z-b.z),m=part(world,box,"#A9825A",(q.x+b.x)/2,(q.y+b.y)/2+0.62,(q.z+b.z)/2,L,0.06,0.06,0);rot(m,0,-Math.atan2(q.z-b.z,q.x-b.x),0);}});
 
@@ -975,7 +981,7 @@ const STOP={};STOPS.forEach(s=>{s.v=G(s.x,s.n,0.6);STOP[s.id]=s;});
 function viewPoints(v){
   if(v==="all"){const p=[];boundary.forEach((b,i)=>{const X=(b.x-cx)*S,Z=-(b.n-cn)*S;p.push(new THREE.Vector3(X,-BAND-BASEH,Z),new THREE.Vector3(X,0,Z));});p.push(new THREE.Vector3(0,MAXY*0.8,0));return p;}
   const T=TR[v],p=[];T.world.forEach((q,i)=>{if(i%3===0)p.push(q.clone(),q.clone().add(new THREE.Vector3(0,3,0)));});ORDER[v].forEach(id=>p.push(STOP[id].v.clone()));return p;}
-const VIEWAZ={"all":0.6,"A":0.6};
+const VIEWAZ={"all":2.75,"A":2.75};
 function fitFor(v,az,el){
   const W=stage.clientWidth,Hh=stage.clientHeight,m=margins();
   const fwd=dirOf(az,el).negate(),right=new THREE.Vector3().crossVectors(fwd,new THREE.Vector3(0,1,0)).normalize(),up=new THREE.Vector3().crossVectors(right,fwd).normalize();
