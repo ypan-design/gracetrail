@@ -545,7 +545,7 @@ const anim={};
   anim.water=anim.water||{fallTex:{offset:{y:0}},rings:[],mist:[]};
 })();
 
-TRAILS.forEach(T=>{const g={A:56,B:80}[T.id];if(g)T.gain=g;});
+TRAILS.forEach(T=>{const g={A:80}[T.id];if(g)T.gain=g;});
 // out-and-back: report the outbound mile for a stop
 mileOf=function(T,x,n){let b=null;T.pts.forEach(p=>{const d=Math.hypot(p.x-x,p.n-n);if(!b||d<b.d)b={d,m:p.m,e:p.e};});if(!b||b.d>=260)return null;const f=T.pts.find(p=>Math.hypot(p.x-x,p.n-n)<b.d+60);return {d:b.d,m:f.m,e:f.e};};
 /* ================= animals ================= */
