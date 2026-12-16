@@ -1128,7 +1128,7 @@ function applyVisibility(){
   topoGroup.visible=topoOn;treeGroup.visible=treesOn;baseGroup.visible=baseOn;trail3D.visible=!topoOn;TRAILS.forEach(T=>{T.g3.visible=view==="all"||view===T.id;});
   if(cardItem&&((cardItem.kind==="animal"&&!animalsOn)||(cardItem.kind==="flower"&&!flowersOn)))closeCard();}
 function select(v){view=v;document.querySelectorAll("#switch button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)));
-  TRAILS.forEach(T=>{const on=v==="all"||v===T.id;trailMesh[T.id].bright.visible=on;trailMesh[T.id].dim.visible=!on;});
+  TRAILS.forEach(T=>{const on=v==="all"||v===T.id;trailMesh[T.id].bright.visible=on;trailMesh[T.id].dim.visible=false;/* only the chosen trail shows */});
   goal.az=VIEWAZ[v];goal.el=v==="all"?0.58:0.66;LABELS.forEach(o=>o.ly=null);closeCard();fitGoal();applyVisibility();renderPanel();setHover(null);
   try{history.replaceState(null,"",v==="all"?location.pathname+location.search:"#trail-"+v);}catch(e){}}
 
@@ -1201,17 +1201,38 @@ function animate(tt,dt){
   const wetFns=["inLake","lakeAt","inPool","inRiver"].map(nm=>{try{return eval("typeof "+nm+"===\"function\"?"+nm+":null");}catch(e){return null;}}).filter(Boolean);
   function wet(x,n){if(H(x,n)<=0.8)return true;for(const f of wetFns){try{if(f(x,n))return true;}catch(e){}}return false;}
   function slope(x,n){const e=Math.max(8,tile/400);return Math.hypot(surf(x+e,n)-surf(x-e,n),surf(x,n+e)-surf(x,n-e))/(2*e);}
-  function ok(x,n,a,clear){if(qOf(x,n)>0.72)return false;if(wet(x,n))return false;if(!CLIMB.test(a.k)&&slope(x,n)>0.85)return false;return treeGap(x,n)>clear;}
-  function segOK(p,q2,a,clear){const L=Math.hypot(q2[0]-p[0],q2[1]-p[1]),N=Math.max(2,Math.ceil(L/(tile/80)));for(let i=1;i<N;i++){const t=i/N,x=p[0]+(q2[0]-p[0])*t,n=p[1]+(q2[1]-p[1])*t;if(!ok(x,n,a,clear*0.5))return false;}return true;}
+  /* buildings, boulders and other landmark pieces count as obstacles too */
+  (function(){const skip=new Set([topoGroup,treeGroup,trail3D,baseGroup,animalGroup]);Object.values(trailMesh).forEach(m=>{skip.add(m.bright);skip.add(m.dim);});try{Object.values(flowerGroups).forEach(g=>skip.add(g));}catch(e){}
+    world.updateMatrixWorld(true);const wp=new THREE.Vector3(),ws=new THREE.Vector3();
+    (function walk(o){if(skip.has(o))return;if(o.isMesh&&!o.isInstancedMesh&&o.geometry&&o.geometry.attributes.position){if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();const bs=o.geometry.boundingSphere;wp.copy(bs.center).applyMatrix4(o.matrixWorld);o.getWorldScale(ws);const r=bs.radius*Math.max(ws.x,ws.z);
+      if(r>0.35&&r<6){const x=wp.x*T2F+cx,n=-wp.z*T2F+cn,k=key(Math.floor(x/CELL),Math.floor(n/CELL));if(!TB.has(k))TB.set(k,[]);TB.get(k).push([x,n,Math.min(r,3)*T2F]);}}
+      o.children.forEach(walk);})(world);})();
+  /* gt-ground v1 (2026-12-16): animals follow the slope, never sink in, and keep to ground seen from the map's own views */
+  const YS=S*VE,gy=(x,n)=>(surf(x,n)-base)*YS;let maxSl=9,needSee=0;
+  /* is the ground point (x,n) behind a hill, looking from az/el, for a point pulled t0 units toward the camera */
+  function behind(x,n,D,t0,h){const y0=gy(x,n)+h;for(let t=t0;t<160;t+=0.7){const y=y0+D.y*t;if(y>MAXY)return false;const px=x+D.x*t*T2F,pn=n-D.z*t*T2F;if(px<C.x0||px>C.x1||pn<C.n0||pn>C.n1)return false;if(gy(px,pn)>y)return true;}return false;}
+  const DALL=dirOf(VIEWAZ.all,0.58),DTR={};TRAILS.forEach(t=>DTR[t.id]=dirOf(VIEWAZ[t.id]==null?VIEWAZ.all:VIEWAZ[t.id],0.66));
+  function seen(x,n,a){if(behind(x,n,DALL,0.7,0.25))return false;const b=1.1*a.s*T2F;for(const [i,j] of [[b,0],[-b,0],[0,b],[0,-b]])if(behind(x+i,n+j,DALL,1.4,0.2)||(needSee<2&&(a.trails||[]).some(t=>DTR[t]&&behind(x+i,n+j,DTR[t],1.4,0.2))))return false;if(needSee<2)for(const t of a.trails||[])if(DTR[t]&&behind(x,n,DTR[t],0.7,0.25))return false;return true;}
+  const onLm=(x,n)=>{try{return typeof lmClear==="function"&&lmClear(x,n);}catch(e){return false;}};
+  function ok(x,n,a,clear){if(qOf(x,n)>0.72)return false;if(wet(x,n))return false;const sl=slope(x,n);if(sl*VE>maxSl*(CLIMB.test(a.k)?1.5:1)||(!CLIMB.test(a.k)&&sl>0.85))return false;if(treeGap(x,n)<=clear)return false;return !needSee||(!onLm(x,n)&&seen(x,n,a));}
+  function segOK(p,q2,a,clear){const L=Math.hypot(q2[0]-p[0],q2[1]-p[1]),N=Math.max(2,Math.ceil(L/(tile/170)));for(let i=1;i<N;i++){const t=i/N,x=p[0]+(q2[0]-p[0])*t,n=p[1]+(q2[1]-p[1])*t;if(!ok(x,n,a,clear*0.5))return false;}return true;}
+  /* nearest spot an animal can be seen from the map's views, on gentle ground; water birds stay by the creek */
+  function rehome(a){const wk=WET.test(a.k),cd=(x,n)=>{try{return typeof creekDist==="function"?creekDist(x,n):1e9;}catch(e){return 1e9;}},c0=wk?cd(a.x,a.n):0;
+    for(const [ms,ns] of [[0.8,1],[1.1,2],[1.5,2]])for(let t=0;t<260;t++){const ang=t*2.399+a.x,rr=tile*0.016*Math.sqrt(t+1),x=a.x+Math.cos(ang)*rr,n=a.n+Math.sin(ang)*rr;maxSl=ms;needSee=ns;
+      if((wk&&cd(x,n)>Math.max(c0,120))||!ok(x,n,a,0))continue;
+      const dX=(x-a.x)*S,dZ=-(n-a.n)*S,dY=gy(x,n)-gy(a.x,a.n);a.holder.children.forEach(o=>{o.position.x+=dX;o.position.z+=dZ;o.position.y+=dY;});
+      if(a.path){const [p0,p1,p2,p3]=a.path;a.path=[x,n,x+(p2-p0)*0.3,n+(p3-p1)*0.3];}if(a.at)a.at=[x,n];a.x=x;a.n=n;return true;}
+    return false;}
   const CUT=[];let seed=1;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
   animals.forEach((a,idx)=>{
     if(!a.items||!a.items.length||a.rock||a.label||WET.test(a.k))return;
     seed=1000+idx*7919;
     const small=SMALL.test(a.k);
-    const hx=a.x,hn=a.n;const plen=a.path?Math.hypot(a.path[2]-a.path[0],a.path[3]-a.path[1]):0;
+    let hx=a.x,hn=a.n;const plen=a.path?Math.hypot(a.path[2]-a.path[0],a.path[3]-a.path[1]):0;
     const R=Math.max(plen*1.5,Math.min(small?900:1600,Math.max(small?220:380,tile*(small?0.045:0.08))));
     const clear0=(0.9*a.s+0.4)*T2F;let W=null,clear=clear0,tier=0;
-    for(const [cf,rf] of [[1,1],[0.5,1],[0.5,0.6],[0,0.6],[0,0.35]]){clear=clear0*cf;const Rr=R*rf;seed=1000+idx*7919;
+    {maxSl=0.8;needSee=1;if(!ok(a.x,a.n,a,0))rehome(a);hx=a.x;hn=a.n;}
+    for(const [cf,rf,ms,ns] of [[1,1,0.6,1],[0.5,1,0.6,1],[0.5,0.6,0.8,1],[0,0.6,0.8,1],[0,0.35,1.1,1],[0,0.35,1.1,2],[0,0.2,1.4,2]]){clear=clear0*cf;maxSl=ms;needSee=ns;const Rr=R*rf;seed=1000+idx*7919;
       let h0=[hx,hn];if(!ok(hx,hn,a,clear)){let got=null;for(let t=0;t<60&&!got;t++){const ang=t*2.399,rr=Rr*0.15*(1+t/6);const x=hx+Math.cos(ang)*rr,n=hn+Math.sin(ang)*rr;if(ok(x,n,a,clear))got=[x,n];}if(!got){const ccx=hx+(cx-hx)*0.25,ccn=hn+(cn-hn)*0.25;if(ok(ccx,ccn,a,clear))got=[ccx,ccn];}if(!got)continue;h0=got;}
       const NW=small?5:6,Wt=[h0];
       for(let k=1;k<NW;k++){let got=null;for(let t=0;t<16&&!got;t++){const ang=(k/NW)*Math.PI*2+(rnd()-.5)*0.9+idx,rr=Rr*(0.45+0.55*rnd());const x=h0[0]+Math.cos(ang)*rr,n=h0[1]+Math.sin(ang)*rr;
@@ -1235,7 +1256,30 @@ function animate(tt,dt){
       const spd=6,sw=walking?Math.sin(tt*spd+a.ph*20)*0.45:0;(o.userData.legs||[]).forEach((Lg,i)=>Lg.rotation.z=(i%2?sw:-sw)*(i<2?1:-1));
       if(walking&&!a.hop)o.position.y+=Math.abs(Math.sin(tt*spd))*0.05*a.s;
       if(o.userData.neck)o.userData.neck.rotation.z=walking?0:-((Math.sin(tt*0.6+a.ph*5)+1)/2)*1.1;});});}
-  const _gtAnimate=animate;animate=function(tt,dt){_gtAnimate(tt,dt);roamTick(tt);};
+  /* stand each animal on the ground under its whole body */
+  const bx=new THREE.Box3(),clampA=(v,m)=>Math.max(-m,Math.min(m,v));
+  animals.forEach(a=>{if(a.marine||a.label||!a.items||!a.items.length)return;
+    if(!a.roam&&!wet(a.x,a.n)){maxSl=1.1;needSee=1;if(!ok(a.x,a.n,a,0))rehome(a);a.show=behind(a.x,a.n,DALL,2,0.2);}
+    if(a.flock)a.items.forEach((it,i)=>{maxSl=1.1;needSee=1;const fit=()=>a.roam?a.roam.legs.every(g=>[0,0.33,0.67].every(u=>ok(g.p[0]+(g.q[0]-g.p[0])*u+it.dx,g.p[1]+(g.q[1]-g.p[1])*u+it.dn,a,0))):ok(a.x+it.dx,a.n+it.dn,a,0);if(i&&!fit()){for(const fs of [3.2,2.2,1.5]){const f=fs*a.s*T2F;let hit=false;for(let t=0;t<12&&!hit;t++){const g=t*0.52+i;it.dx=Math.cos(g)*f;it.dn=Math.sin(g)*f;hit=fit();}if(hit)break;}}});
+    a.items.forEach(it=>{const o=it.o,p=o.position.clone(),ry=o.rotation.y;o.position.set(0,0,0);o.rotation.set(0,0,0,"YZX");o.updateMatrixWorld(true);bx.setFromObject(o);o.position.copy(p);o.rotation.y=ry;
+      it.x0=bx.min.x*0.85;it.x1=bx.max.x*0.85;it.hw=Math.max(-bx.min.z,bx.max.z)*0.8;it.sc=o.scale.x;if(o.userData.segs){it.x0=-0.2*o.userData.segs.length*it.sc;it.x1=0.25*it.sc;it.hw=0.3*it.sc;}it.vis=1;it.ht=bx.max.y;it.pull=Math.min(6,Math.max(1.5,0.9*Math.hypot(bx.max.x-bx.min.x,bx.max.y)));if(o.userData.segs)it.pull=3.5;});});
+  function groundTick(tt,dt){const D=dirOf(cur.az,cur.el);animals.forEach(a=>{if(a.marine||a.label||!a.items||!a.items.length||a.items[0].sc==null)return;if(!a.holder.visible)return;
+    let pull=0,up=0;a.items.forEach(it=>{const o=it.o,x=o.position.x*T2F+cx,n=-o.position.z*T2F+cn;
+      const g0=gy(x,n),inW=wet(x,n),ca=Math.cos(o.rotation.y),sa=Math.sin(o.rotation.y);if(!inW)pull=Math.max(pull,it.pull);
+      const at=(lx,lz)=>gy(x+(lx*ca+lz*sa)*T2F,n+(lx*sa-lz*ca)*T2F);
+      if(!inW){let p=0,r=0;
+        if(!a.rock){const L=Math.max(0.3,it.x1-it.x0);p=clampA(Math.atan((at(it.x1,0)-at(it.x0,0))/L),CLIMB.test(a.k)?0.85:0.75);r=-clampA(Math.atan((at(0,it.hw)-at(0,-it.hw))/Math.max(0.2,2*it.hw))*0.7,0.4);}
+        const sp=Math.sin(p),cp=Math.cos(p),sr=Math.sin(r),cr=Math.cos(r);let lift=0;
+        for(let i=0;i<5;i++)for(let j=-1;j<=1;j++){const lx=it.x0+(it.x1-it.x0)*i/4,lz=it.hw*j;lift=Math.max(lift,at(lx*cp+lz*sr*sp,lz*cr)-g0-(lx*sp-lz*sr*cp));}
+        if(a.rock)up=Math.max(up,lift-0.6);
+        else{o.rotation.z=p;o.rotation.x=r;const hop=Math.min(1,Math.max(0,o.position.y-g0));o.position.y=g0+hop+lift;}}
+      /* fully behind a hill after the visitor turns the map: tuck away, never half a body */
+      const hid=!inW&&!a.show&&[it.x0,0,it.x1].some(lx=>behind(x+lx*ca*T2F,n+lx*sa*T2F,D,reduced?0.7:it.pull,0.2));
+      it.vis+=((hid?0:1)-it.vis)*(reduced||!dt?1:Math.min(1,dt*9));if(Math.abs(it.vis-(hid?0:1))<0.02)it.vis=hid?0:1;
+      o.visible=it.vis>0;o.scale.setScalar(it.sc*Math.max(0.001,it.vis));});
+    /* the camera is orthographic: moving toward it keeps the same spot on screen but clears bumps, grass and lines in front */
+    if(a.show)pull=60;if(reduced)pull=0;a.holder.position.set(D.x*pull,D.y*pull+up,D.z*pull);});}
+  const _gtAnimate=animate;animate=function(tt,dt){_gtAnimate(tt,dt);roamTick(tt);groundTick(tt,dt);};
 }catch(err){console.warn("gt-roam",err);}})();
 let last=performance.now(),T0=last,lastRender=0;
 function frame(t){requestAnimationFrame(frame);if(document.hidden)return;
