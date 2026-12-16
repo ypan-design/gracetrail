@@ -29,12 +29,12 @@
    ]
   ]
  },
- "hook": "How is that rock still up?",
+ "hook": "What are they all looking at?",
  "cover": {
-  "img": "/tmp/gts/sandstone-peak/p2/c01.jpg",
-  "pos": "38% 50%",
+  "img": "/tmp/gts/sandstone-peak/p2/c02.jpg",
+  "pos": "52% 50%",
   "credit": "Churnice, CC BY-SA 3.0",
-  "sub": "Balanced Rock, on the loop to Sandstone Peak. I drew the hike as a 3D map."
+  "sub": "The top of Sandstone Peak, by way of the Mishe Mokwa Trail. Drawn as a 3D map."
  },
  "map": {
   "img": "/tmp/gts/sandstone-peak/cap/map_overview.png",
@@ -47,32 +47,32 @@
   "pos": "50% 45%"
  },
  "ground": {
-  "headline": "Red cliffs, then the peak.",
+  "headline": "Balanced Rock, then the long way up.",
   "body": "The loop goes out on the Mishe Mokwa Trail and comes back on the Backbone Trail, past Inspiration Point.",
   "photos": [
    {
-    "img": "/tmp/gts/sandstone-peak/p2/c00.jpg",
-    "pos": "35% 50%",
-    "credit": "Backbone Trail \u00b7 Seanydelight, CC BY-SA 3.0"
+    "img": "/tmp/gts/sandstone-peak/p2/c01.jpg",
+    "pos": "36% 50%",
+    "credit": "Churnice, CC BY-SA 3.0"
    },
    {
     "img": "/tmp/gts/sandstone-peak/p2/c03.jpg",
     "pos": "62% 50%",
-    "credit": "From Inspiration Pt \u00b7 IvyMike, CC BY 2.0"
+    "credit": "IvyMike, CC BY 2.0"
    }
   ]
  },
  "top": {
-  "img": "/tmp/gts/sandstone-peak/p2/c02.jpg",
-  "pos": "45% 50%",
+  "img": "/tmp/gts/sandstone-peak/p2/c05.jpg",
+  "pos": "60% 50%",
   "stop": "6",
   "eyebrow": "Sandstone Peak \u00b7 3,111 ft",
-  "headline": "The highest point in these mountains.",
-  "credit": "Churnice, CC BY-SA 3.0"
+  "headline": "From the top, you can see Lake Sherwood.",
+  "credit": "Seanydelight, CC BY-SA 3.0"
  },
  "animals": {
   "headline": "Your neighbors on the trail",
-  "note": "Real hikers took these here and shared them on iNaturalist (CC BY and CC0).",
+  "note": "Real hikers took these nearby and shared them on iNaturalist (CC BY and CC0).",
   "list": [
    {
     "img": "/tmp/gts/sandstone-peak/p2/c17.jpg",
