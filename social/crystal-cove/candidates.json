@@ -1,0 +1,880 @@
+{
+ "slug": "crystal-cove",
+ "name": "Crystal Cove",
+ "ll": [
+  33.57,
+  -117.82
+ ],
+ "items": [
+  {
+   "kind": "scene",
+   "title": "Crystal Cove State Park - 54547655944.jpg",
+   "lic": "CC BY 2.0",
+   "by": "Roller Coaster Philosophy",
+   "date": "2025-05-25",
+   "desc": "El Moro Canyon Trail",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Crystal_Cove_State_Park_-_54547655944.jpg/1280px-Crystal_Cove_State_Park_-_54547655944.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Crystal_Cove_State_Park_-_54547655944.jpg",
+   "w": 4080,
+   "h": 3072,
+   "file": "/tmp/gts/crystal-cove/photos/c00.jpg",
+   "size": [
+    1280,
+    964
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Crystal Cove State Park - 54547468781.jpg",
+   "lic": "CC BY 2.0",
+   "by": "Roller Coaster Philosophy",
+   "date": "2025-05-25",
+   "desc": "El Moro Canyon Trail",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Crystal_Cove_State_Park_-_54547468781.jpg/1280px-Crystal_Cove_State_Park_-_54547468781.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Crystal_Cove_State_Park_-_54547468781.jpg",
+   "w": 4080,
+   "h": 3072,
+   "file": "/tmp/gts/crystal-cove/photos/c01.jpg",
+   "size": [
+    1280,
+    964
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Crystal Cove State Park - 54547705028.jpg",
+   "lic": "CC BY 2.0",
+   "by": "Roller Coaster Philosophy",
+   "date": "2025-05-25",
+   "desc": "El Moro Canyon Trail",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Crystal_Cove_State_Park_-_54547705028.jpg/1280px-Crystal_Cove_State_Park_-_54547705028.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Crystal_Cove_State_Park_-_54547705028.jpg",
+   "w": 4080,
+   "h": 3072,
+   "file": "/tmp/gts/crystal-cove/photos/c02.jpg",
+   "size": [
+    1280,
+    964
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Crystal Cove State Park - 54547654314.jpg",
+   "lic": "CC BY 2.0",
+   "by": "Roller Coaster Philosophy",
+   "date": "2025-05-25",
+   "desc": "El Moro Canyon Trail",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Crystal_Cove_State_Park_-_54547654314.jpg/1280px-Crystal_Cove_State_Park_-_54547654314.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Crystal_Cove_State_Park_-_54547654314.jpg",
+   "w": 4080,
+   "h": 3072,
+   "file": "/tmp/gts/crystal-cove/photos/c03.jpg",
+   "size": [
+    1280,
+    964
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Crystal Cove State Park - 54547703233.jpg",
+   "lic": "CC BY 2.0",
+   "by": "Roller Coaster Philosophy",
+   "date": "2025-05-25",
+   "desc": "El Moro Canyon Trail",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Crystal_Cove_State_Park_-_54547703233.jpg/1280px-Crystal_Cove_State_Park_-_54547703233.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Crystal_Cove_State_Park_-_54547703233.jpg",
+   "w": 4080,
+   "h": 3072,
+   "file": "/tmp/gts/crystal-cove/photos/c04.jpg",
+   "size": [
+    1280,
+    964
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Crystal Cove State Park - 54547807585.jpg",
+   "lic": "CC BY 2.0",
+   "by": "Roller Coaster Philosophy",
+   "date": "2025-05-25",
+   "desc": "El Moro Canyon Trail",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Crystal_Cove_State_Park_-_54547807585.jpg/1280px-Crystal_Cove_State_Park_-_54547807585.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Crystal_Cove_State_Park_-_54547807585.jpg",
+   "w": 3072,
+   "h": 4080,
+   "file": "/tmp/gts/crystal-cove/photos/c05.jpg",
+   "size": [
+    1280,
+    1700
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Crystal Cove State Park - 54547654114.jpg",
+   "lic": "CC BY 2.0",
+   "by": "Roller Coaster Philosophy",
+   "date": "2025-05-25",
+   "desc": "El Moro Canyon Trail",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Crystal_Cove_State_Park_-_54547654114.jpg/1280px-Crystal_Cove_State_Park_-_54547654114.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Crystal_Cove_State_Park_-_54547654114.jpg",
+   "w": 3072,
+   "h": 4080,
+   "file": "/tmp/gts/crystal-cove/photos/c06.jpg",
+   "size": [
+    1280,
+    1700
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Crystal Cove State Park - 54547805990.jpg",
+   "lic": "CC BY 2.0",
+   "by": "Roller Coaster Philosophy",
+   "date": "2025-05-25",
+   "desc": "El Moro Canyon Trail",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Crystal_Cove_State_Park_-_54547805990.jpg/1280px-Crystal_Cove_State_Park_-_54547805990.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Crystal_Cove_State_Park_-_54547805990.jpg",
+   "w": 4080,
+   "h": 3072,
+   "file": "/tmp/gts/crystal-cove/photos/c07.jpg",
+   "size": [
+    1280,
+    964
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Crystal Cove State Park - 54547704553.jpg",
+   "lic": "CC BY 2.0",
+   "by": "Roller Coaster Philosophy",
+   "date": "2025-05-25",
+   "desc": "El Moro Canyon Trail",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Crystal_Cove_State_Park_-_54547704553.jpg/1280px-Crystal_Cove_State_Park_-_54547704553.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Crystal_Cove_State_Park_-_54547704553.jpg",
+   "w": 4080,
+   "h": 3072,
+   "file": "/tmp/gts/crystal-cove/photos/c08.jpg",
+   "size": [
+    1280,
+    964
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Crystal Cove State Park - 54547470231.jpg",
+   "lic": "CC BY 2.0",
+   "by": "Roller Coaster Philosophy",
+   "date": "2025-05-25",
+   "desc": "El Moro Canyon Trail",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Crystal_Cove_State_Park_-_54547470231.jpg/1280px-Crystal_Cove_State_Park_-_54547470231.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Crystal_Cove_State_Park_-_54547470231.jpg",
+   "w": 3072,
+   "h": 4080,
+   "file": "/tmp/gts/crystal-cove/photos/c09.jpg",
+   "size": [
+    1280,
+    1700
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Crystal Cove State Park - 54546588212.jpg",
+   "lic": "CC BY 2.0",
+   "by": "Roller Coaster Philosophy",
+   "date": "2025-05-25",
+   "desc": "El Moro Canyon Trail",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Crystal_Cove_State_Park_-_54546588212.jpg/1280px-Crystal_Cove_State_Park_-_54546588212.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Crystal_Cove_State_Park_-_54546588212.jpg",
+   "w": 3072,
+   "h": 4080,
+   "file": "/tmp/gts/crystal-cove/photos/c10.jpg",
+   "size": [
+    1280,
+    1700
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Crystal Cove State Park - 54547706123.jpg",
+   "lic": "CC BY 2.0",
+   "by": "Roller Coaster Philosophy",
+   "date": "2025-05-25",
+   "desc": "El Moro Canyon Trail",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Crystal_Cove_State_Park_-_54547706123.jpg/1280px-Crystal_Cove_State_Park_-_54547706123.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Crystal_Cove_State_Park_-_54547706123.jpg",
+   "w": 4080,
+   "h": 3072,
+   "file": "/tmp/gts/crystal-cove/photos/c11.jpg",
+   "size": [
+    1280,
+    964
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Crystal Cove State Park - 54547702593.jpg",
+   "lic": "CC BY 2.0",
+   "by": "Roller Coaster Philosophy",
+   "date": "2025-05-25",
+   "desc": "El Moro Canyon Trail",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Crystal_Cove_State_Park_-_54547702593.jpg/1280px-Crystal_Cove_State_Park_-_54547702593.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Crystal_Cove_State_Park_-_54547702593.jpg",
+   "w": 4080,
+   "h": 3072,
+   "file": "/tmp/gts/crystal-cove/photos/c12.jpg",
+   "size": [
+    1280,
+    964
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Crystal Cove State Park - 54547703248.jpg",
+   "lic": "CC BY 2.0",
+   "by": "Roller Coaster Philosophy",
+   "date": "2025-05-25",
+   "desc": "El Moro Canyon Trail",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Crystal_Cove_State_Park_-_54547703248.jpg/1280px-Crystal_Cove_State_Park_-_54547703248.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Crystal_Cove_State_Park_-_54547703248.jpg",
+   "w": 3072,
+   "h": 4080,
+   "file": "/tmp/gts/crystal-cove/photos/c13.jpg",
+   "size": [
+    1280,
+    1700
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Crystal Cove State Park - 54547804475.jpg",
+   "lic": "CC BY 2.0",
+   "by": "Roller Coaster Philosophy",
+   "date": "2025-05-25",
+   "desc": "El Moro Canyon Trail",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Crystal_Cove_State_Park_-_54547804475.jpg/1280px-Crystal_Cove_State_Park_-_54547804475.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Crystal_Cove_State_Park_-_54547804475.jpg",
+   "w": 4080,
+   "h": 3072,
+   "file": "/tmp/gts/crystal-cove/photos/c14.jpg",
+   "size": [
+    1280,
+    964
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Crystal Cove State Park - 54547470166.jpg",
+   "lic": "CC BY 2.0",
+   "by": "Roller Coaster Philosophy",
+   "date": "2025-05-25",
+   "desc": "El Moro Canyon Trail",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Crystal_Cove_State_Park_-_54547470166.jpg/1280px-Crystal_Cove_State_Park_-_54547470166.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Crystal_Cove_State_Park_-_54547470166.jpg",
+   "w": 4080,
+   "h": 3072,
+   "file": "/tmp/gts/crystal-cove/photos/c15.jpg",
+   "size": [
+    1280,
+    964
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Crystal Cove State Park - 54547655714.jpg",
+   "lic": "CC BY 2.0",
+   "by": "Roller Coaster Philosophy",
+   "date": "2025-05-25",
+   "desc": "El Moro Canyon Trail",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Crystal_Cove_State_Park_-_54547655714.jpg/1280px-Crystal_Cove_State_Park_-_54547655714.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Crystal_Cove_State_Park_-_54547655714.jpg",
+   "w": 4080,
+   "h": 3072,
+   "file": "/tmp/gts/crystal-cove/photos/c16.jpg",
+   "size": [
+    1280,
+    964
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Crystal Cove State Park - 54547469576.jpg",
+   "lic": "CC BY 2.0",
+   "by": "Roller Coaster Philosophy",
+   "date": "2025-05-25",
+   "desc": "El Moro Canyon Trail",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Crystal_Cove_State_Park_-_54547469576.jpg/1280px-Crystal_Cove_State_Park_-_54547469576.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Crystal_Cove_State_Park_-_54547469576.jpg",
+   "w": 4080,
+   "h": 3072,
+   "file": "/tmp/gts/crystal-cove/photos/c17.jpg",
+   "size": [
+    1280,
+    964
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Crystal Cove State Park - 54547805940.jpg",
+   "lic": "CC BY 2.0",
+   "by": "Roller Coaster Philosophy",
+   "date": "2025-05-25",
+   "desc": "El Moro Canyon Trail",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Crystal_Cove_State_Park_-_54547805940.jpg/1280px-Crystal_Cove_State_Park_-_54547805940.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Crystal_Cove_State_Park_-_54547805940.jpg",
+   "w": 3072,
+   "h": 4080,
+   "file": "/tmp/gts/crystal-cove/photos/c18.jpg",
+   "size": [
+    1280,
+    1700
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Crystal Cove State Park - 54547804210.jpg",
+   "lic": "CC BY 2.0",
+   "by": "Roller Coaster Philosophy",
+   "date": "2025-05-25",
+   "desc": "El Moro Canyon Trail",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Crystal_Cove_State_Park_-_54547804210.jpg/1280px-Crystal_Cove_State_Park_-_54547804210.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Crystal_Cove_State_Park_-_54547804210.jpg",
+   "w": 4080,
+   "h": 3072,
+   "file": "/tmp/gts/crystal-cove/photos/c19.jpg",
+   "size": [
+    1280,
+    964
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Orange County (26214761491).jpg",
+   "lic": "CC BY 2.0",
+   "by": "Sergei Gussev",
+   "date": "2016-04-02",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Orange_County_%2826214761491%29.jpg/1280px-Orange_County_%2826214761491%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Orange_County_(26214761491).jpg",
+   "w": 2448,
+   "h": 3264,
+   "file": "/tmp/gts/crystal-cove/photos/c20.jpg",
+   "size": [
+    1280,
+    1707
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Orange County - -i---i- (27606173871).jpg",
+   "lic": "CC BY 2.0",
+   "by": "Sergei Gussev",
+   "date": "2016-05-22",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Orange_County_-_-i---i-_%2827606173871%29.jpg/1280px-Orange_County_-_-i---i-_%2827606173871%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Orange_County_-_-i---i-_(27606173871).jpg",
+   "w": 2448,
+   "h": 3264,
+   "file": "/tmp/gts/crystal-cove/photos/c21.jpg",
+   "size": [
+    1280,
+    1707
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Orange County - -i---i- (27070187913).jpg",
+   "lic": "CC BY 2.0",
+   "by": "Sergei Gussev",
+   "date": "2016-05-22",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Orange_County_-_-i---i-_%2827070187913%29.jpg/1280px-Orange_County_-_-i---i-_%2827070187913%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Orange_County_-_-i---i-_(27070187913).jpg",
+   "w": 3264,
+   "h": 2448,
+   "file": "/tmp/gts/crystal-cove/photos/c22.jpg",
+   "size": [
+    1280,
+    960
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Orange County - -i---i- (27070180493).jpg",
+   "lic": "CC BY 2.0",
+   "by": "Sergei Gussev",
+   "date": "2016-05-22",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Orange_County_-_-i---i-_%2827070180493%29.jpg/1280px-Orange_County_-_-i---i-_%2827070180493%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Orange_County_-_-i---i-_(27070180493).jpg",
+   "w": 3264,
+   "h": 2448,
+   "file": "/tmp/gts/crystal-cove/photos/c23.jpg",
+   "size": [
+    1280,
+    960
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Orange County - -i---i- (27070180743).jpg",
+   "lic": "CC BY 2.0",
+   "by": "Sergei Gussev",
+   "date": "2016-05-22",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Orange_County_-_-i---i-_%2827070180743%29.jpg/1280px-Orange_County_-_-i---i-_%2827070180743%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Orange_County_-_-i---i-_(27070180743).jpg",
+   "w": 3264,
+   "h": 2448,
+   "file": "/tmp/gts/crystal-cove/photos/c24.jpg",
+   "size": [
+    1280,
+    960
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Orange County - -i---i- (27402111720).jpg",
+   "lic": "CC BY 2.0",
+   "by": "Sergei Gussev",
+   "date": "2016-05-22",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Orange_County_-_-i---i-_%2827402111720%29.jpg/1280px-Orange_County_-_-i---i-_%2827402111720%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Orange_County_-_-i---i-_(27402111720).jpg",
+   "w": 3264,
+   "h": 2448,
+   "file": "/tmp/gts/crystal-cove/photos/c25.jpg",
+   "size": [
+    1280,
+    960
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Orange County - -i---i- (27070091913).jpg",
+   "lic": "CC BY 2.0",
+   "by": "Sergei Gussev",
+   "date": "2016-05-22",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Orange_County_-_-i---i-_%2827070091913%29.jpg/1280px-Orange_County_-_-i---i-_%2827070091913%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Orange_County_-_-i---i-_(27070091913).jpg",
+   "w": 2448,
+   "h": 3264,
+   "file": "/tmp/gts/crystal-cove/photos/c26.jpg",
+   "size": [
+    1280,
+    1707
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Orange County - -i---i- (27579750352).jpg",
+   "lic": "CC BY 2.0",
+   "by": "Sergei Gussev",
+   "date": "2016-05-22",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Orange_County_-_-i---i-_%2827579750352%29.jpg/1280px-Orange_County_-_-i---i-_%2827579750352%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Orange_County_-_-i---i-_(27579750352).jpg",
+   "w": 3264,
+   "h": 2448,
+   "file": "/tmp/gts/crystal-cove/photos/c27.jpg",
+   "size": [
+    1280,
+    960
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Orange County - -i---i- (27402105710).jpg",
+   "lic": "CC BY 2.0",
+   "by": "Sergei Gussev",
+   "date": "2016-05-22",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Orange_County_-_-i---i-_%2827402105710%29.jpg/1280px-Orange_County_-_-i---i-_%2827402105710%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Orange_County_-_-i---i-_(27402105710).jpg",
+   "w": 2448,
+   "h": 3264,
+   "file": "/tmp/gts/crystal-cove/photos/c28.jpg",
+   "size": [
+    1280,
+    1707
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Orange County - -i---i- (27068042394).jpg",
+   "lic": "CC BY 2.0",
+   "by": "Sergei Gussev",
+   "date": "2016-05-22",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Orange_County_-_-i---i-_%2827068042394%29.jpg/1280px-Orange_County_-_-i---i-_%2827068042394%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Orange_County_-_-i---i-_(27068042394).jpg",
+   "w": 1785,
+   "h": 1785,
+   "file": "/tmp/gts/crystal-cove/photos/c29.jpg",
+   "size": [
+    1280,
+    1280
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Orange County - -i---i- (27605940201).jpg",
+   "lic": "CC BY 2.0",
+   "by": "Sergei Gussev",
+   "date": "2016-05-22",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Orange_County_-_-i---i-_%2827605940201%29.jpg/1280px-Orange_County_-_-i---i-_%2827605940201%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Orange_County_-_-i---i-_(27605940201).jpg",
+   "w": 3264,
+   "h": 2448,
+   "file": "/tmp/gts/crystal-cove/photos/c30.jpg",
+   "size": [
+    1280,
+    960
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Orange County - -i---i- (27579612632).jpg",
+   "lic": "CC BY 2.0",
+   "by": "Sergei Gussev",
+   "date": "2016-05-22",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Orange_County_-_-i---i-_%2827579612632%29.jpg/1280px-Orange_County_-_-i---i-_%2827579612632%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Orange_County_-_-i---i-_(27579612632).jpg",
+   "w": 2448,
+   "h": 3264,
+   "file": "/tmp/gts/crystal-cove/photos/c31.jpg",
+   "size": [
+    1280,
+    1707
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Orange County - -i---i- (27605938661).jpg",
+   "lic": "CC BY 2.0",
+   "by": "Sergei Gussev",
+   "date": "2016-05-22",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Orange_County_-_-i---i-_%2827605938661%29.jpg/1280px-Orange_County_-_-i---i-_%2827605938661%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Orange_County_-_-i---i-_(27605938661).jpg",
+   "w": 3264,
+   "h": 2448,
+   "file": "/tmp/gts/crystal-cove/photos/c32.jpg",
+   "size": [
+    1280,
+    960
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Orange County - -i---i- (27579605652).jpg",
+   "lic": "CC BY 2.0",
+   "by": "Sergei Gussev",
+   "date": "2016-05-22",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Orange_County_-_-i---i-_%2827579605652%29.jpg/1280px-Orange_County_-_-i---i-_%2827579605652%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Orange_County_-_-i---i-_(27579605652).jpg",
+   "w": 3264,
+   "h": 2448,
+   "file": "/tmp/gts/crystal-cove/photos/c33.jpg",
+   "size": [
+    1280,
+    960
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Western gull",
+   "sci": "Larus occidentalis",
+   "count": 381,
+   "by": "Michele Jones",
+   "lic": "CC BY",
+   "date": "2019-06-26",
+   "place": "Laguna Beach, CA 92651, USA",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/43195332/large.jpeg",
+   "src": "https://www.inaturalist.org/observations/27741387",
+   "file": "/tmp/gts/crystal-cove/photos/c34.jpg",
+   "size": [
+    768,
+    1024
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Western gull",
+   "sci": "Larus occidentalis",
+   "count": 381,
+   "by": "Gordon C. Snelling",
+   "lic": "CC BY",
+   "date": "2013-08-25",
+   "place": "Crystal Cove State Marine Reserve Orange county California",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/23715822/large.jpg",
+   "src": "https://www.inaturalist.org/observations/15862605",
+   "file": "/tmp/gts/crystal-cove/photos/c35.jpg",
+   "size": [
+    1024,
+    768
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Hudsonian whimbrel",
+   "sci": "Numenius hudsonicus",
+   "count": 306,
+   "by": "James M. Maley",
+   "lic": "CC BY",
+   "date": "2021-09-22",
+   "place": "Orange County, CA, USA",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/159217355/large.jpg",
+   "src": "https://www.inaturalist.org/observations/95876038",
+   "file": "/tmp/gts/crystal-cove/photos/c36.jpg",
+   "size": [
+    1024,
+    768
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Hudsonian whimbrel",
+   "sci": "Numenius hudsonicus",
+   "count": 306,
+   "by": "James M. Maley",
+   "lic": "CC BY",
+   "date": "2021-11-07",
+   "place": "Newport Beach, CA, USA",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/168448062/large.jpg",
+   "src": "https://www.inaturalist.org/observations/100897192",
+   "file": "/tmp/gts/crystal-cove/photos/c37.jpg",
+   "size": [
+    1024,
+    768
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Willet",
+   "sci": "Tringa semipalmata",
+   "count": 263,
+   "by": "Michele Jones",
+   "lic": "CC BY",
+   "date": "2021-03-24",
+   "place": "Newport Beach, CA 92657, USA",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/117553844/large.jpeg",
+   "src": "https://www.inaturalist.org/observations/72132238",
+   "file": "/tmp/gts/crystal-cove/photos/c38.jpg",
+   "size": [
+    768,
+    1024
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Willet",
+   "sci": "Tringa semipalmata",
+   "count": 263,
+   "by": "agoldber",
+   "lic": "CC0",
+   "date": "2024-11-11",
+   "place": "Newport Beach, CA, USA",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/449771789/large.jpg",
+   "src": "https://www.inaturalist.org/observations/251374731",
+   "file": "/tmp/gts/crystal-cove/photos/c39.jpg",
+   "size": [
+    1024,
+    682
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Western fence lizard",
+   "sci": "Sceloporus occidentalis",
+   "count": 260,
+   "by": "James M. Maley",
+   "lic": "CC BY",
+   "date": "2020-08-16",
+   "place": "Newport Beach, CA, USA",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/90391298/large.jpg",
+   "src": "https://www.inaturalist.org/observations/56710336",
+   "file": "/tmp/gts/crystal-cove/photos/c40.jpg",
+   "size": [
+    1024,
+    768
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Western fence lizard",
+   "sci": "Sceloporus occidentalis",
+   "count": 260,
+   "by": "Jesse Rorabaugh",
+   "lic": "CC BY",
+   "date": "2015-02-14",
+   "place": "El Moro Canyon Rd, Newport Coast, CA, US",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1554769/large.jpg",
+   "src": "http://www.inaturalist.org/observations/1235308",
+   "file": "/tmp/gts/crystal-cove/photos/c41.jpg",
+   "size": [
+    555,
+    931
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "California ground squirrel",
+   "sci": "Otospermophilus beecheyi",
+   "count": 193,
+   "by": "Thomas Vincent",
+   "lic": "CC0",
+   "date": "2026-11-28",
+   "place": "E Coast Hwy, Newport Beach, CA, US",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/769111282/large.jpg",
+   "src": "https://www.inaturalist.org/observations/417522628",
+   "file": "/tmp/gts/crystal-cove/photos/c42.jpg",
+   "size": [
+    768,
+    1024
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "California ground squirrel",
+   "sci": "Otospermophilus beecheyi",
+   "count": 193,
+   "by": "Michele Jones",
+   "lic": "CC BY",
+   "date": "2019-06-26",
+   "place": "Coast-Reef Point, Newport Beach, CA 92657, USA",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/43195615/large.jpeg",
+   "src": "https://www.inaturalist.org/observations/27741481",
+   "file": "/tmp/gts/crystal-cove/photos/c43.jpg",
+   "size": [
+    768,
+    1024
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Sanderling",
+   "sci": "Calidris alba",
+   "count": 189,
+   "by": "velodrome",
+   "lic": "CC BY",
+   "date": "2022-12-04",
+   "place": "Crystal Cove State Park, Orange, California, United States",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/249557807/large.jpg",
+   "src": "https://www.inaturalist.org/observations/145294784",
+   "file": "/tmp/gts/crystal-cove/photos/c44.jpg",
+   "size": [
+    1024,
+    651
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Sanderling",
+   "sci": "Calidris alba",
+   "count": 189,
+   "by": "Patrick Lam",
+   "lic": "CC BY",
+   "date": "2011-02-21",
+   "place": "Crystal Cove, Newport Beach, CA 92657, USA",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/627675400/large.jpg",
+   "src": "https://www.inaturalist.org/observations/344484816",
+   "file": "/tmp/gts/crystal-cove/photos/c45.jpg",
+   "size": [
+    1024,
+    682
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Black-bellied plover",
+   "sci": "Pluvialis squatarola",
+   "count": 178,
+   "by": "agoldber",
+   "lic": "CC0",
+   "date": "2024-11-11",
+   "place": "Newport Beach, CA, USA",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/449771530/large.jpg",
+   "src": "https://www.inaturalist.org/observations/251374730",
+   "file": "/tmp/gts/crystal-cove/photos/c46.jpg",
+   "size": [
+    1024,
+    682
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Black-bellied plover",
+   "sci": "Pluvialis squatarola",
+   "count": 178,
+   "by": "velodrome",
+   "lic": "CC BY",
+   "date": "2022-12-04",
+   "place": "Crystal Cove State Park, Orange, California, United States",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/249557892/large.jpg",
+   "src": "https://www.inaturalist.org/observations/145294786",
+   "file": "/tmp/gts/crystal-cove/photos/c47.jpg",
+   "size": [
+    1024,
+    652
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Heermann's gull",
+   "sci": "Larus heermanni",
+   "count": 172,
+   "by": "Jon Sullivan",
+   "lic": "CC BY",
+   "date": "2018-12-23",
+   "place": "Crystal Cove State Park, Orange, California, United States",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/29486764/large.jpg",
+   "src": "https://www.inaturalist.org/observations/19197410",
+   "file": "/tmp/gts/crystal-cove/photos/c48.jpg",
+   "size": [
+    1024,
+    684
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Heermann's gull",
+   "sci": "Larus heermanni",
+   "count": 172,
+   "by": "Thomas Vincent",
+   "lic": "CC0",
+   "date": "2022-11-23",
+   "place": "North Pacific Ocean, Newport Beach, CA, US",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/244699707/large.jpg",
+   "src": "https://www.inaturalist.org/observations/142701802",
+   "file": "/tmp/gts/crystal-cove/photos/c49.jpg",
+   "size": [
+    768,
+    1024
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Brown pelican",
+   "sci": "Pelecanus occidentalis",
+   "count": 150,
+   "by": "River Ahlquist",
+   "lic": "CC BY",
+   "date": "2022-03-05",
+   "place": "Crystal Cove State Beach, Newport Beach, CA, US",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/181749862/large.jpg",
+   "src": "https://www.inaturalist.org/observations/108000422",
+   "file": "/tmp/gts/crystal-cove/photos/c50.jpg",
+   "size": [
+    768,
+    1024
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Brown pelican",
+   "sci": "Pelecanus occidentalis",
+   "count": 150,
+   "by": "Michele Jones",
+   "lic": "CC BY",
+   "date": "2019-06-26",
+   "place": "Newport Coast, CA 92657, USA",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/43195700/large.jpeg",
+   "src": "https://www.inaturalist.org/observations/27741530",
+   "file": "/tmp/gts/crystal-cove/photos/c51.jpg",
+   "size": [
+    768,
+    1024
+   ]
+  }
+ ]
+}

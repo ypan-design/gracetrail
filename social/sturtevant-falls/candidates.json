@@ -1,0 +1,472 @@
+{
+ "slug": "sturtevant-falls",
+ "name": "Sturtevant Falls",
+ "ll": [
+  34.211,
+  -118.019
+ ],
+ "items": [
+  {
+   "kind": "scene",
+   "title": "First water (327235848).jpg",
+   "lic": "CC BY-SA 2.0",
+   "by": "Mel from Socal, USA",
+   "date": "2006-12-17",
+   "desc": "San Gabriel River headwaters creek in the Mount Wilson area, San Gabriel Mountains, Southern California, Western United States.",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/First_water_%28327235848%29.jpg/1280px-First_water_%28327235848%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:First_water_(327235848).jpg",
+   "w": 1600,
+   "h": 1233,
+   "file": "/tmp/gts/sturtevant-falls/photos/c00.jpg",
+   "size": [
+    1280,
+    986
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "GabrielinoTrail (15294300527).jpg",
+   "lic": "CC BY 2.0",
+   "by": "U.S. Department of Agriculture",
+   "date": "2014-10-08",
+   "desc": "GabrielinoTrail above Sturtevant Falls, Angeles National Forest in the San Gabriel Mountains of Los Angeles County, CA. USDA USFS  photo.",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/GabrielinoTrail_%2815294300527%29.jpg/1280px-GabrielinoTrail_%2815294300527%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:GabrielinoTrail_(15294300527).jpg",
+   "w": 3264,
+   "h": 2448,
+   "file": "/tmp/gts/sturtevant-falls/photos/c01.jpg",
+   "size": [
+    1280,
+    960
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Sturtevant Falls (15294301478).jpg",
+   "lic": "CC BY 2.0",
+   "by": "U.S. Department of Agriculture",
+   "date": "2014-10-08",
+   "desc": "Sturtevant Falls in  Angeles National Forest in the San Gabriel Mountains of Los Angeles County, CA. USDA USFS  photo.",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Sturtevant_Falls_%2815294301478%29.jpg/1280px-Sturtevant_Falls_%2815294301478%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Sturtevant_Falls_(15294301478).jpg",
+   "w": 3264,
+   "h": 2448,
+   "file": "/tmp/gts/sturtevant-falls/photos/c02.jpg",
+   "size": [
+    1280,
+    960
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Gabrielino Trailhead East.jpg",
+   "lic": "Public domain",
+   "by": "Packergreg at English Wikipedia",
+   "date": "23 April 2",
+   "desc": "East end of the Gabrielino Trail, California",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Gabrielino_Trailhead_East.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "src": "https://commons.wikimedia.org/wiki/File:Gabrielino_Trailhead_East.jpg",
+   "w": 1024,
+   "h": 768,
+   "file": "/tmp/gts/sturtevant-falls/photos/c03.jpg",
+   "size": [
+    1024,
+    768
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "California Poppies Chantry Flat - Flickr - JingKe888.jpg",
+   "lic": "CC BY 2.0",
+   "by": "Person-with-No Name from USA",
+   "date": "Taken on\u00a04",
+   "desc": "20250604-IMG_6219-G. Explored 6 Jun 2025.",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/California_Poppies_Chantry_Flat_-_Flickr_-_JingKe888.jpg/1280px-California_Poppies_Chantry_Flat_-_Flickr_-_JingKe888.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:California_Poppies_Chantry_Flat_-_Flickr_-_JingKe888.jpg",
+   "w": 3024,
+   "h": 4032,
+   "file": "/tmp/gts/sturtevant-falls/photos/c04.jpg",
+   "size": [
+    1280,
+    1707
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Chantry Flat Road.jpg",
+   "lic": "CC BY 2.0",
+   "by": "Person-with-No Name",
+   "date": "Taken on\u00a09",
+   "desc": "Beautiful clouds, no rain.",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Chantry_Flat_Road.jpg/1280px-Chantry_Flat_Road.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Chantry_Flat_Road.jpg",
+   "w": 6971,
+   "h": 3485,
+   "file": "/tmp/gts/sturtevant-falls/photos/c05.jpg",
+   "size": [
+    1280,
+    640
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Chantry Flat, Arcadia, United States (Unsplash).jpg",
+   "lic": "CC0",
+   "by": "Justin Greene grandave",
+   "date": "2016-09-15",
+   "desc": "Chantry Flat, Arcadia, United States",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Chantry_Flat%2C_Arcadia%2C_United_States_%28Unsplash%29.jpg/1280px-Chantry_Flat%2C_Arcadia%2C_United_States_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Chantry_Flat,_Arcadia,_United_States_(Unsplash).jpg",
+   "w": 5184,
+   "h": 3456,
+   "file": "/tmp/gts/sturtevant-falls/photos/c06.jpg",
+   "size": [
+    1280,
+    853
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Pseudotsuga macrocarpa Big Santa Anita Canyon.jpg",
+   "lic": "CC BY-SA 2.0",
+   "by": "OctopusHat on Flickr",
+   "date": "2009-08-23",
+   "desc": "Pseudotsuga macrocarpa, Big Santa Anita Canyon, San Gabriel Mountains, approx 30km NE of Los Angeles, California.",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Pseudotsuga_macrocarpa_Big_Santa_Anita_Canyon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "src": "https://commons.wikimedia.org/wiki/File:Pseudotsuga_macrocarpa_Big_Santa_Anita_Canyon.jpg",
+   "w": 1244,
+   "h": 1719,
+   "file": "/tmp/gts/sturtevant-falls/photos/c07.jpg",
+   "size": [
+    1244,
+    1719
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Pseudotsuga macrocarpa Big Santa Anita Canyon.jpg",
+   "lic": "CC BY-SA 2.0",
+   "by": "OctopusHat on Flickr",
+   "date": "2009-08-23",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Pseudotsuga_macrocarpa_Big_Santa_Anita_Canyon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "src": "https://commons.wikimedia.org/wiki/File:Pseudotsuga_macrocarpa_Big_Santa_Anita_Canyon.jpg",
+   "w": 1244,
+   "h": 1719,
+   "file": "/tmp/gts/sturtevant-falls/photos/c08.jpg",
+   "size": [
+    1244,
+    1719
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Pseudotsuga macrocarpa Mount Wilson CA.jpg",
+   "lic": "CC BY-SA 2.0",
+   "by": "John Verive from Hollywood, USA",
+   "date": "2010-05-09",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Pseudotsuga_macrocarpa_Mount_Wilson_CA.jpg/1280px-Pseudotsuga_macrocarpa_Mount_Wilson_CA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Pseudotsuga_macrocarpa_Mount_Wilson_CA.jpg",
+   "w": 2499,
+   "h": 2000,
+   "file": "/tmp/gts/sturtevant-falls/photos/c09.jpg",
+   "size": [
+    1280,
+    1024
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Mt. Wilson from United 653 (8397473056).jpg",
+   "lic": "CC BY-SA 2.0",
+   "by": "InSapphoWeTrust from Los Angeles, California, USA",
+   "date": "2013-01-19",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Mt._Wilson_from_United_653_%288397473056%29.jpg/1280px-Mt._Wilson_from_United_653_%288397473056%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Mt._Wilson_from_United_653_(8397473056).jpg",
+   "w": 1600,
+   "h": 1248,
+   "file": "/tmp/gts/sturtevant-falls/photos/c10.jpg",
+   "size": [
+    1280,
+    998
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "A Dreary, Brisk, and Beautiful Day.jpg",
+   "lic": "CC BY-SA 4.0",
+   "by": "Serenahuang",
+   "date": "Taken on\u00a06",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/A_Dreary%2C_Brisk%2C_and_Beautiful_Day.jpg/1280px-A_Dreary%2C_Brisk%2C_and_Beautiful_Day.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:A_Dreary,_Brisk,_and_Beautiful_Day.jpg",
+   "w": 2448,
+   "h": 3264,
+   "file": "/tmp/gts/sturtevant-falls/photos/c11.jpg",
+   "size": [
+    1280,
+    1707
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Caught My Eye.jpg",
+   "lic": "CC BY-SA 4.0",
+   "by": "Serenahuang",
+   "date": "Taken on\u00a01",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Caught_My_Eye.jpg/1280px-Caught_My_Eye.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Caught_My_Eye.jpg",
+   "w": 2448,
+   "h": 3264,
+   "file": "/tmp/gts/sturtevant-falls/photos/c12.jpg",
+   "size": [
+    1280,
+    1707
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "When All was Simple.jpg",
+   "lic": "CC BY-SA 4.0",
+   "by": "Serenahuang",
+   "date": "Taken on\u00a01",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/When_All_was_Simple.jpg/1280px-When_All_was_Simple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:When_All_was_Simple.jpg",
+   "w": 2448,
+   "h": 3264,
+   "file": "/tmp/gts/sturtevant-falls/photos/c13.jpg",
+   "size": [
+    1280,
+    1707
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Mundane Things.jpg",
+   "lic": "CC BY-SA 4.0",
+   "by": "Serenahuang",
+   "date": "Taken on\u00a01",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Mundane_Things.jpg/1280px-Mundane_Things.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Mundane_Things.jpg",
+   "w": 2448,
+   "h": 3264,
+   "file": "/tmp/gts/sturtevant-falls/photos/c14.jpg",
+   "size": [
+    1280,
+    1707
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Chantry Flat, Arcadia, United States (Unsplash).jpg",
+   "lic": "CC0",
+   "by": "Justin Greene grandave",
+   "date": "2016-09-15",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Chantry_Flat%2C_Arcadia%2C_United_States_%28Unsplash%29.jpg/1280px-Chantry_Flat%2C_Arcadia%2C_United_States_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Chantry_Flat,_Arcadia,_United_States_(Unsplash).jpg",
+   "w": 5184,
+   "h": 3456,
+   "file": "/tmp/gts/sturtevant-falls/photos/c15.jpg",
+   "size": [
+    1280,
+    853
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Looking Up (36546138).jpeg",
+   "lic": "CC BY 3.0",
+   "by": "Chris Bolton",
+   "date": "1 June 201",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Looking_Up_%2836546138%29.jpeg/1280px-Looking_Up_%2836546138%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Looking_Up_(36546138).jpeg",
+   "w": 2048,
+   "h": 1365,
+   "file": "/tmp/gts/sturtevant-falls/photos/c16.jpg",
+   "size": [
+    1280,
+    853
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Butterfly (36544488).jpeg",
+   "lic": "CC BY 3.0",
+   "by": "Chris Bolton",
+   "date": "1 June 201",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Butterfly_%2836544488%29.jpeg/1280px-Butterfly_%2836544488%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Butterfly_(36544488).jpeg",
+   "w": 2048,
+   "h": 1365,
+   "file": "/tmp/gts/sturtevant-falls/photos/c17.jpg",
+   "size": [
+    1280,
+    853
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Sarah Under The Trees (36544446).jpeg",
+   "lic": "CC BY 3.0",
+   "by": "Chris Bolton",
+   "date": "1 June 201",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Sarah_Under_The_Trees_%2836544446%29.jpeg/1280px-Sarah_Under_The_Trees_%2836544446%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Sarah_Under_The_Trees_(36544446).jpeg",
+   "w": 2048,
+   "h": 1365,
+   "file": "/tmp/gts/sturtevant-falls/photos/c18.jpg",
+   "size": [
+    1280,
+    853
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "ISS051-E-39305 - View of Earth.jpg",
+   "lic": "Public domain",
+   "by": "Earth Science and Remote Sensing Unit, Lyndon B. Johnson Spa",
+   "date": "2017-05-05",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/ISS051-E-39305_-_View_of_Earth.jpg/1280px-ISS051-E-39305_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:ISS051-E-39305_-_View_of_Earth.jpg",
+   "w": 4928,
+   "h": 3280,
+   "file": "/tmp/gts/sturtevant-falls/photos/c19.jpg",
+   "size": [
+    1280,
+    852
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "ISS051-E-39306 - View of Earth.jpg",
+   "lic": "Public domain",
+   "by": "Earth Science and Remote Sensing Unit, Lyndon B. Johnson Spa",
+   "date": "2017-05-05",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/ISS051-E-39306_-_View_of_Earth.jpg/1280px-ISS051-E-39306_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:ISS051-E-39306_-_View_of_Earth.jpg",
+   "w": 4928,
+   "h": 3280,
+   "file": "/tmp/gts/sturtevant-falls/photos/c20.jpg",
+   "size": [
+    1280,
+    852
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "ISS053-E-219362 - View of Earth.jpg",
+   "lic": "Public domain",
+   "by": "Earth Science and Remote Sensing Unit, Lyndon B. Johnson Spa",
+   "date": "2017-11-15",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/ISS053-E-219362_-_View_of_Earth.jpg/1280px-ISS053-E-219362_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:ISS053-E-219362_-_View_of_Earth.jpg",
+   "w": 4928,
+   "h": 3280,
+   "file": "/tmp/gts/sturtevant-falls/photos/c21.jpg",
+   "size": [
+    1280,
+    852
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "California newt",
+   "sci": "Taricha torosa",
+   "count": 181,
+   "by": "LJ Moore-McClelland",
+   "lic": "CC BY",
+   "date": "2020-03-20",
+   "place": "Angeles National Forest, Sierra Madre, CA, US",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/64057329/large.jpg",
+   "src": "https://www.inaturalist.org/observations/40331153",
+   "file": "/tmp/gts/sturtevant-falls/photos/c22.jpg",
+   "size": [
+    1024,
+    768
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Western rattlesnake",
+   "sci": "Crotalus oreganus",
+   "count": 34,
+   "by": "Jodhan Fine",
+   "lic": "CC0",
+   "date": "2025-07-28",
+   "place": "Gabrielino National Recreation Trail, Sierra Madre, CA, US",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/544090909/large.jpg",
+   "src": "https://www.inaturalist.org/observations/301921299",
+   "file": "/tmp/gts/sturtevant-falls/photos/c23.jpg",
+   "size": [
+    768,
+    1024
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Black-bellied slender salamander",
+   "sci": "Batrachoseps nigriventris",
+   "count": 13,
+   "by": "LJ Moore-McClelland",
+   "lic": "CC BY",
+   "date": "2020-03-20",
+   "place": "Angeles National Forest, Sierra Madre, CA, US",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/64054119/large.jpg",
+   "src": "https://www.inaturalist.org/observations/40329542",
+   "file": "/tmp/gts/sturtevant-falls/photos/c24.jpg",
+   "size": [
+    768,
+    1024
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Spotted towhee",
+   "sci": "Pipilo maculatus",
+   "count": 6,
+   "by": "coniferfan07",
+   "lic": "CC BY",
+   "date": "2026-07-13",
+   "place": "Los Angeles County, US-CA, US",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/697705970/large.jpg",
+   "src": "https://www.inaturalist.org/observations/381318039",
+   "file": "/tmp/gts/sturtevant-falls/photos/c25.jpg",
+   "size": [
+    633,
+    421
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Red-tailed hawk",
+   "sci": "Buteo jamaicensis",
+   "count": 5,
+   "by": "Dan Horowitz",
+   "lic": "CC0",
+   "date": "2019-11-11",
+   "place": "Sierra Madre, CA 91024, USA",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/56151684/large.jpg",
+   "src": "https://www.inaturalist.org/observations/35598966",
+   "file": "/tmp/gts/sturtevant-falls/photos/c26.jpg",
+   "size": [
+    949,
+    1024
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "American black bear",
+   "sci": "Ursus americanus",
+   "count": 5,
+   "by": "Dan Horowitz",
+   "lic": "CC0",
+   "date": "2019-11-11",
+   "place": "Sierra Madre, CA 91024, USA",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/56151979/large.jpeg",
+   "src": "https://www.inaturalist.org/observations/35599195",
+   "file": "/tmp/gts/sturtevant-falls/photos/c27.jpg",
+   "size": [
+    985,
+    1024
+   ]
+  }
+ ]
+}
