@@ -647,10 +647,10 @@ const anim={};
   wideRiver([[-131,245,1922],[-213,80,1922],[-337,-77,1922],[-482,-192,1921]],165,16);
   wideRiver([[-482,-192,1921],[-900,-420,1918],[-1400,-700,1917],[-1830,-900,1916]],200,8);
   // Kootenai Falls (photos): the whole river pours over long, flat ledges of tan rock in a line of low white falls, with rock islands in between
-  curtainFall([1700,1010],[1655,1020],{w:250,e0:1984,e1:1961,n:13,bow:10,rock:["#8C7F6E", "#7A6E5F", "#9C8F7C", "#6B6153"],st:[[-0.5,-0.5,0,0.44,0.48],[0.55,0.55,0,0.38,0.42]]});
-  curtainFall([1690,640],[1645,640],{w:240,e0:1984,e1:1960,n:13,bow:-10,rock:["#8C7F6E", "#7A6E5F", "#9C8F7C", "#6B6153"],st:[[-0.45,-0.45,0,0.4,0.46],[0.5,0.5,0.1,0.3,0.36]]});
-  curtainFall([1300,1060],[1245,1070],{w:270,e0:1966,e1:1938,n:15,bow:14,rock:["#8C7F6E", "#7A6E5F", "#9C8F7C", "#6B6153"],blocks:6,st:[[-0.35,-0.35,0,0.6,0.64],[0.7,0.7,0.1,0.2,0.26]]});
-  curtainFall([1295,740],[1240,735],{w:250,e0:1966,e1:1938,n:15,bow:-12,rock:["#8C7F6E", "#7A6E5F", "#9C8F7C", "#6B6153"],blocks:6,st:[[0,0,0,0.8,0.84]]});
+  curtainFall([1700,1010],[1640,1022],{w:270,e0:1994,e1:1960,n:11,bow:10,rim:1.06,rock:["#8C7F6E", "#7A6E5F", "#9C8F7C", "#6B6153"],st:[[-0.5,-0.5,0,0.46,0.5],[0.5,0.5,0,0.44,0.48]]});
+  curtainFall([1690,640],[1630,640],{w:260,e0:1994,e1:1960,n:11,bow:-10,rim:1.06,rock:["#8C7F6E", "#7A6E5F", "#9C8F7C", "#6B6153"],st:[[-0.5,-0.5,0,0.44,0.48],[0.5,0.5,0,0.46,0.5]]});
+  curtainFall([1300,1060],[1235,1072],{w:290,e0:1978,e1:1938,n:13,bow:14,rim:1.06,rock:["#8C7F6E", "#7A6E5F", "#9C8F7C", "#6B6153"],blocks:6,st:[[-0.38,-0.38,0,0.6,0.64],[0.62,0.62,0,0.34,0.38]]});
+  curtainFall([1295,740],[1230,735],{w:270,e0:1978,e1:1938,n:13,bow:-12,rim:1.06,rock:["#8C7F6E", "#7A6E5F", "#9C8F7C", "#6B6153"],blocks:6,st:[[0,0,0,0.96,1.0]]});
   // the swinging bridge (photos): a long sagging walkway hung on cables between timber towers
   {const a=G(-319,-215),b=G(-412,-30);a.y+=0.55;b.y+=0.55;const N=22,pt=t=>{const v=a.clone().lerp(b,t);v.y-=Math.sin(t*Math.PI)*0.5;return v;},th=-Math.atan2(b.z-a.z,b.x-a.x),L=Math.hypot(b.x-a.x,b.z-a.z);
    for(let i=0;i<=N;i++){const v=pt(i/N),m=part(world,box,i%2?"#B08A60":"#9A7650",v.x,v.y,v.z,L/N*0.8,0.06,0.42,0);rot(m,0,th,0);}
@@ -1001,7 +1001,7 @@ const STOP={};STOPS.forEach(s=>{s.v=G(s.x,s.n,0.6);STOP[s.id]=s;});
 function viewPoints(v){
   if(v==="all"){const p=[];boundary.forEach((b,i)=>{const X=(b.x-cx)*S,Z=-(b.n-cn)*S;p.push(new THREE.Vector3(X,-BAND-BASEH,Z),new THREE.Vector3(X,0,Z));});p.push(new THREE.Vector3(0,MAXY*0.8,0));return p;}
   const T=TR[v],p=[];T.world.forEach((q,i)=>{if(i%3===0)p.push(q.clone(),q.clone().add(new THREE.Vector3(0,3,0)));});ORDER[v].forEach(id=>p.push(STOP[id].v.clone()));return p;}
-const VIEWAZ={"all":-0.5,"A":-0.5};
+const VIEWAZ={"all":-1.1,"A":-1.1};
 function fitFor(v,az,el){
   const W=stage.clientWidth,Hh=stage.clientHeight,m=margins();
   const fwd=dirOf(az,el).negate(),right=new THREE.Vector3().crossVectors(fwd,new THREE.Vector3(0,1,0)).normalize(),up=new THREE.Vector3().crossVectors(right,fwd).normalize();
