@@ -348,8 +348,10 @@ function rot(m,x,y,z){m.rotation.set(x,y,z);if(m.userData.hull)m.userData.hull.r
 
 /* tile & organic boundary */
 const C={x0:-12000,x1:11000,n0:-12000,n1:9500,ve:3.0};
+
+const GTB_CLEAR=[[-6300, -5690, 1000], [-5700, -6050, 700], [-5600, -5300, 500], [6080, 5330, 620], [6120, 4530, 620], [6700, 4900, 600]];
+const LMFALLS=[{"x0": -6883.5, "n0": -5477.6, "e0": 772, "x1": -6300, "n1": -5690, "e1": 600, "w": 10, "R": 690, "nd": 1}, {"x0": 5808.7, "n0": 5209.2, "e0": 690, "x1": 6080, "n1": 5330, "e1": 585, "w": 10, "R": 330, "nd": 1}, {"x0": 5848.7, "n0": 4409.2, "e0": 695, "x1": 6120, "n1": 4530, "e1": 590, "w": 10, "R": 330, "nd": 1}];
 const LMCLEAR=[[-6600, -5560, 1300], [5950, 4900, 900]];const lmClear=(x,n)=>LMCLEAR.some(([a,b,r])=>Math.hypot(x-a,n-b)<r);
-const LMFALLS=[{"x0": -6690, "n0": -5545, "e0": 747, "x1": -6420, "n1": -5640, "e1": 587, "w": 520, "wx": 1.6, "R": 420, "cols": 21, "arc": 55, "taper": 0.1, "out": 0.3, "rock": ["#7A5638", "#8C6442", "#6B4B31", "#94704E"], "moss": "#5F7F45"}, {"x0": 5860, "n0": 5235, "e0": 674, "x1": 6120, "n1": 5360, "e1": 564, "w": 320, "wx": 2.2, "R": 260, "cols": 13, "arc": 60, "taper": 0.2, "out": 0.15, "rock": ["#7A5638", "#8C6442", "#6B4B31"], "moss": "#5F7F45"}, {"x0": 5900, "n0": 4440, "e0": 687, "x1": 6160, "n1": 4560, "e1": 577, "w": 320, "wx": 2.2, "R": 260, "cols": 13, "arc": 60, "taper": 0.2, "out": 0.15, "rock": ["#7A5638", "#8C6442", "#6B4B31"], "moss": "#5F7F45"}];
 const w=C.x1-C.x0,d=C.n1-C.n0,cx=(C.x0+C.x1)/2,cn=(C.n0+C.n1)/2,S=100/Math.max(w,d),VE=C.ve;
 function qOf(x,n){return Math.max(Math.abs((x-cx)/(w/2)),Math.abs((n-cn)/(d/2)));}
 const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
@@ -496,7 +498,7 @@ const nearTrail=v=>{const i=Math.floor(v.x/1.6),j=Math.floor(v.z/1.6);for(let a=
   const inst={};Object.keys(types).forEach(k=>inst[k]=[]);
   const tr=rng(907);
   for(let t=0;t<9000;t++){
-    const x=C.x0+tr()*w,n=C.n0+tr()*d,q=qOf(x,n);if(q>0.93)continue;
+    const x=C.x0+tr()*w,n=C.n0+tr()*d,q=qOf(x,n);if(q>0.93||GTB_CLEAR.some(c=>Math.hypot(x-c[0],n-c[1])<c[2]))continue;
     const mk=mask(x,n),e=surf(x,n),gx=(surf(x+dx*.5,n)-surf(x-dx*.5,n))/dx,gn=(surf(x,n+dn*.5)-surf(x,n-dn*.5))/dn,g=Math.hypot(gx,gn),south=g>1e-4?gn/g:0;
     const cd=creekDist(x,n);if(cd*S<0.8)continue;
     const cl=fbm(x/900+5,n/900-2);let type=null,p=0;
@@ -600,13 +602,39 @@ const anim={};
     const pd=Wv(cx+ux*R*0.55,cn+un*R*0.55,e1);part(world,new THREE.CylinderGeometry(1,1,0.06,24),"#BFE7EC",pd.x,Wv(x1,n1,e1).y+0.03,pd.z,R*S*0.75,1,R*S*0.6,1.03,false);
     return {pool:pd,top:lv};}
   // Upper Falls: one wide curtain drop of about 48 ft across the 200-ft river, amber water; Lower Falls: smaller cascades on both sides of the island
-  LMFALLS.forEach(o=>cliffFall(Object.assign({mat:fallMat},o)));
+  /* waterfalls rebuilt from photos (2026-12-17) */
+  const fallTex2=stripeTex("#EBCF9C","#FFFFFF",64,128,22,9,14);fallTex2.repeat.set(1,2.5);const rings=[],mist=[];
+  const FOAM=new THREE.MeshBasicMaterial({map:fallTex2,side:THREE.DoubleSide}),TREAD=new THREE.MeshBasicMaterial({color:"#CFEAEF"}),RIV=new THREE.MeshBasicMaterial({color:"#8FD0DA",side:THREE.DoubleSide});
+  function mistAt(v,n,sz){for(let i=0;i<n;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(sz||0.2,8,6),new THREE.MeshBasicMaterial({color:"#FFFFFF",transparent:true}));m.position.copy(v);world.add(m);mist.push({m,ph:i/n,x:(i%3-1)*0.5});}}
+  function wideRiver(P,w,up){const pos=[],idx=[];P.forEach((a,i)=>{const b=P[Math.min(i+1,P.length-1)],c=P[Math.max(i-1,0)],dx=b[0]-c[0],dn=b[1]-c[1],L=Math.hypot(dx,dn)||1;[-1,1].forEach(s=>{const v=Wv(a[0]-dn/L*s*w/2,a[1]+dx/L*s*w/2,a[2]+(up||3));pos.push(v.x,v.y,v.z);});if(i<P.length-1){const k=i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2);}});
+   const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);world.add(new THREE.Mesh(g,RIV));}
+
+  /* ledgeFall (2026-12-17): a curved cliff built in layers around a plunge pool. c pool centre, R wall radius ft, az compass bearing from pool to lip.
+     o.L layers [top fraction, bottom fraction, radius factor, colours, depth ft]; o.st strands [bearing offset deg, top width, foot width, throw ft, drift deg] */
+  function ledgeFall(c,R,az,arc,o){const D=Math.PI/180,yT=Wv(c[0],c[1],o.e0).y,yB=Wv(c[0],c[1],o.e1).y,r=rng(o.seed||7),H=yT-yB,NC=o.nc||15,P=(rr,a)=>Wv(c[0]+rr*Math.sin(a),c[1]+rr*Math.cos(a),o.e1);
+   o.L.forEach((l,li)=>{const n=l[5]||NC;for(let i=0;i<n;i++){const f=i/(n-1)*2-1,a=(az+f*arc)*D,ff=Math.abs(f),tp=(o.taper||0)*ff*ff*H,j=(o.jit==null?0.05:o.jit),rr=R*l[2]*(1+(r()-.5)*j)+l[4]/2,p=P(rr,a);
+     let y1=yT-l[0]*H-tp*(1-l[0])+(r()-.5)*(li?0.08:(o.tj||0.08)),y0=yT-l[1]*H-tp*(1-l[1]);if(l[1]>=1)y0=yB-0.6;const h=Math.max(0.05,y1-y0),w=2*(R*l[2]+l[4])*Math.sin(arc*D/(n-1)/1)*S*1.02;
+     const m=part(world,box,l[3][Math.floor(r()*l[3].length)],p.x,(y1+y0)/2,p.z,Math.max(0.2,w),h,l[4]*S,1.02);rot(m,0,-a,0);
+     if(li===0&&o.moss&&r()<(o.mf==null?0.55:o.mf)){const q=part(world,box,o.moss,p.x,y1+0.05,p.z,w,0.12,l[4]*S*1.02,0);rot(q,0,-a,0);}}});
+   const rl=R*o.L[0][2];
+   o.st.forEach((q,j)=>{const N=18,pos=[],uv=[],idx=[];for(let i=0;i<=N;i++){const t=i/N,a=(az+q[0]+(q[4]||0)*t)*D,rr=rl-1/S*0.06-(q[3]||10)*Math.sqrt(t),hw=(q[1]+(q[2]-q[1])*t)/2*(0.92+0.08*Math.sin(t*19+j)),y=yT+0.1-(H)*t;
+      [-1,1].forEach(s=>{const v=Wv(c[0]+rr*Math.sin(a)+s*hw*Math.cos(a),c[1]+rr*Math.cos(a)-s*hw*Math.sin(a),o.e1);pos.push(v.x,y,v.z);uv.push((s+1)/2*Math.max(1,hw*S),(1-t)*2);});if(i<N){const k=i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2);}}
+     const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);const m=new THREE.Mesh(g,FOAM);m.renderOrder=2;world.add(m);
+     const a=(az+q[0]+(q[4]||0))*D,v=P(rl-(q[3]||10)*1.1,a);v.y=yB+0.2;mistAt(v,4,o.mist||0.22);
+     const tp=P(rl+o.L[0][4]/2,(az+q[0])*D),w=new THREE.Mesh(new THREE.BoxGeometry(q[1]*S,0.07,(o.L[0][4]+8)*S),TREAD);w.position.set(tp.x,yT+0.12,tp.z);w.rotation.y=-(az+q[0])*D;world.add(w);});
+   const a=az*D,pr=o.pool||0.5,pc=P(R*(o.pf==null?0.2:o.pf),a),m=part(world,new THREE.CylinderGeometry(1,1,0.08,30),o.pc||"#8FD0DA",pc.x,yB+0.12,pc.z,R*pr*S,1,R*pr*0.85*S,1.03,false);rot(m,0,-a,0);
+   const rr=rng(31);for(let i=0;i<(o.blocks||0);i++){const b=(az+(rr()*2-1)*(arc+25))*D,v=P(R*(pr+0.12+rr()*0.28),b),s=(o.bs||0.4)*(0.6+rr()*0.8),k=part(world,ico,o.bc[i%o.bc.length],v.x,Math.max(yB,G(c[0]+R*(pr+0.2)*Math.sin(b),c[1]+R*(pr+0.2)*Math.cos(b)).y*0+yB)+s*0.35,v.z,s*1.3,s*0.8,s,1.04);rot(k,rr(),rr()*3,rr());}}
+  // Upper Falls (photos): one straight curtain about 200 feet wide and 48 feet high, amber with a white foot, on layered sandstone. Drawn much bigger than life
+  ledgeFall([-6300, -5690],640,290,44,{"e0": 772, "e1": 600, "nc": 23, "jit": 0.03, "taper": 0.0, "tj": 0.2, "mf": 0.5, "L": [[0, 0.35, 0.98, ["#A08458", "#8C7048", "#B89A68", "#7A6040"], 220], [0.33, 1, 0.94, ["#7A5638", "#8C6442", "#6B4B31", "#94704E"], 200]], "st": [[0, 700, 740, 60, 0]], "pool": 0.55, "pf": 0.35, "pc": "#8A6238", "blocks": 0, "bs": 0.5, "bc": ["#7A5638", "#8C6442", "#6B4B31", "#94704E"], "moss": "#5F7F45", "seed": 3, "mist": 0.4});
+  // Lower Falls: smaller drops on both sides of the island
+  ledgeFall([6080, 5330],300,246,60,{"e0": 690, "e1": 585, "nc": 13, "jit": 0.05, "taper": 0.0, "tj": 0.3, "mf": 0.5, "L": [[0, 0.5, 1.0, ["#A08458", "#8C7048", "#B89A68", "#7A6040"], 120], [0.45, 1, 0.88, ["#7A5638", "#8C6442", "#6B4B31", "#94704E"], 90]], "st": [[0, 250, 290, 40, 0]], "pool": 0.6, "pf": 0.2, "pc": "#8A6238", "blocks": 6, "bs": 0.6, "bc": ["#7A5638", "#8C6442", "#6B4B31", "#94704E"], "moss": "#5F7F45", "seed": 4});
+  ledgeFall([6120, 4530],300,246,60,{"e0": 695, "e1": 590, "nc": 13, "jit": 0.05, "taper": 0.0, "tj": 0.3, "mf": 0.5, "L": [[0, 0.5, 1.0, ["#A08458", "#8C7048", "#B89A68", "#7A6040"], 120], [0.45, 1, 0.88, ["#7A5638", "#8C6442", "#6B4B31", "#94704E"], 90]], "st": [[0, 250, 290, 40, 0]], "pool": 0.6, "pf": 0.2, "pc": "#8A6238", "blocks": 6, "bs": 0.6, "bc": ["#7A5638", "#8C6442", "#6B4B31", "#94704E"], "moss": "#5F7F45", "seed": 5});
   bench(-6661,-5400,0.4);bench(-5614,-6290,0.9);
   slab(-5589,-4265,5,3,"#D9D4C8",0.2);slab(7236,5170,5,3,"#D9D4C8",0.2);
   // Ronald A. Olson Island Bridge
   {const a=G(5454,4673),b=G(5599,4637);const m=new THREE.Vector3().addVectors(a,b).multiplyScalar(0.5);const br=part(world,box,"#8A6A4A",m.x,m.y+0.25,m.z,a.distanceTo(b)*1.1,0.1,0.25,1.06);br.rotation.y=-Math.atan2(b.z-a.z,b.x-a.x);}
 
-  anim.water=anim.water||{fallTex:{offset:{y:0}},rings:[],mist:[]};
+  anim.water={fallTex:fallTex2,rings,mist};
 })();
 
 /* ================= animals ================= */
@@ -952,13 +980,13 @@ const STOP={};STOPS.forEach(s=>{s.v=G(s.x,s.n,0.6);STOP[s.id]=s;});
 function viewPoints(v){
   if(v==="all"){const p=[];boundary.forEach((b,i)=>{const X=(b.x-cx)*S,Z=-(b.n-cn)*S;p.push(new THREE.Vector3(X,-BAND-BASEH,Z),new THREE.Vector3(X,0,Z));});p.push(new THREE.Vector3(0,MAXY*0.8,0));return p;}
   const T=TR[v],p=[];T.world.forEach((q,i)=>{if(i%3===0)p.push(q.clone(),q.clone().add(new THREE.Vector3(0,3,0)));});ORDER[v].forEach(id=>p.push(STOP[id].v.clone()));return p;}
-const VIEWAZ={"all":0.8,"A":0.9,"B":0.6,"C":0.8};
+const VIEWAZ={"all":0.9,"A":1.2,"B":1.95,"C":0.9};
 function fitFor(v,az,el){
   const W=stage.clientWidth,Hh=stage.clientHeight,m=margins();
   const fwd=dirOf(az,el).negate(),right=new THREE.Vector3().crossVectors(fwd,new THREE.Vector3(0,1,0)).normalize(),up=new THREE.Vector3().crossVectors(right,fwd).normalize();
   const pts=viewPoints(v);let mu=1e9,Mu=-1e9,mv=1e9,Mv=-1e9;pts.forEach(p=>{const u=p.dot(right),vv=p.dot(up);mu=Math.min(mu,u);Mu=Math.max(Mu,u);mv=Math.min(mv,vv);Mv=Math.max(Mv,vv);});
   const pad=v==="all"?1:1.25,du=(Mu-mu)*pad,dv=(Mv-mv)*pad,aw=Math.max(80,W-m.l-m.r),ah=Math.max(80,Hh-m.t-m.b);
-  let zoom=Math.min(aw*VIEW/(du*Hh),ah*VIEW/(dv*Hh));if(v!=="all")zoom=Math.min(zoom,fitFor("all",VIEWAZ.all,0.58).zoom*({"A": 6, "B": 6}[v]||2.4));
+  let zoom=Math.min(aw*VIEW/(du*Hh),ah*VIEW/(dv*Hh));if(v!=="all")zoom=Math.min(zoom,fitFor("all",VIEWAZ.all,0.58).zoom*({"A": 11, "B": 10}[v]||2.4));
   const wpp=VIEW/(Hh*zoom),target=new THREE.Vector3().copy(right).multiplyScalar((mu+Mu)/2).addScaledVector(up,(mv+Mv)/2).addScaledVector(right,-(m.l-m.r)/2*wpp).addScaledVector(up,(m.t-m.b)/2*wpp);
   return {zoom,target};}
 function fitGoal(){if(!stage.clientWidth||!stage.clientHeight)return;const f=fitFor(view,goal.az,goal.el);goal.zoom=f.zoom;goal.target.copy(f.target);}
