@@ -1,0 +1,570 @@
+{
+ "slug": "elysian-park",
+ "name": "Elysian Park, Los Angeles",
+ "ll": [
+  34.079,
+  -118.2415
+ ],
+ "items": [
+  {
+   "kind": "scene",
+   "title": "GreinkeNLDS.JPG",
+   "lic": "CC BY-SA 4.0",
+   "by": "Spanneraol",
+   "date": "2014-10-04",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/GreinkeNLDS.JPG/1920px-GreinkeNLDS.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:GreinkeNLDS.JPG",
+   "w": 3264,
+   "h": 2448,
+   "file": "/tmp/gts/elysian-park/photos/c00.jpg",
+   "size": [
+    1920,
+    1440
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "NLDS game2 A.JPG",
+   "lic": "CC BY-SA 4.0",
+   "by": "Spanneraol",
+   "date": "2014-10-04",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/NLDS_game2_A.JPG/1920px-NLDS_game2_A.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:NLDS_game2_A.JPG",
+   "w": 3264,
+   "h": 2448,
+   "file": "/tmp/gts/elysian-park/photos/c01.jpg",
+   "size": [
+    1920,
+    1440
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Dodger Stadium view from west 2015-10-04.jpg",
+   "lic": "CC0",
+   "by": "Junkyardsparkle",
+   "date": "2015-10-04",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Dodger_Stadium_view_from_west_2015-10-04.jpg/1920px-Dodger_Stadium_view_from_west_2015-10-04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Dodger_Stadium_view_from_west_2015-10-04.jpg",
+   "w": 3000,
+   "h": 2001,
+   "file": "/tmp/gts/elysian-park/photos/c02.jpg",
+   "size": [
+    1920,
+    1281
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Dodger Stadium stairs 2015-10-04.jpg",
+   "lic": "CC0",
+   "by": "Junkyardsparkle",
+   "date": "2015-10-04",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Dodger_Stadium_stairs_2015-10-04.jpg/1920px-Dodger_Stadium_stairs_2015-10-04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Dodger_Stadium_stairs_2015-10-04.jpg",
+   "w": 2250,
+   "h": 3000,
+   "file": "/tmp/gts/elysian-park/photos/c03.jpg",
+   "size": [
+    1920,
+    2560
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Matt Adams, St. Louis Cardinals 0, Los Angeles Dodgers 0, Dodger Stadium, Los Angeles, California (14516825182).jpg",
+   "lic": "CC BY-SA 2.0",
+   "by": "Ken Lund from Reno, Nevada, USA",
+   "date": "2014-06-26",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Matt_Adams%2C_St._Louis_Cardinals_0%2C_Los_Angeles_Dodgers_0%2C_Dodger_Stadium%2C_Los_Angeles%2C_California_%2814516825182%29.jpg/1920px-Matt_Adams%2C_St._Louis_Cardinals_0%2C_Los_Angeles_Dodgers_0%2C_Dodger_Stadium%2C_Los_Angeles%2C_California_%2814516825182%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Matt_Adams,_St._Louis_Cardinals_0,_Los_Angeles_Dodgers_0,_Dodger_Stadium,_Los_Angeles,_California_(14516825182).jpg",
+   "w": 4000,
+   "h": 3000,
+   "file": "/tmp/gts/elysian-park/photos/c04.jpg",
+   "size": [
+    1920,
+    1440
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Matt Adams, St. Louis Cardinals 0, Los Angeles Dodgers 0, Dodger Stadium, Los Angeles, California (14331465287).jpg",
+   "lic": "CC BY-SA 2.0",
+   "by": "Ken Lund from Reno, Nevada, USA",
+   "date": "2014-06-26",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Matt_Adams%2C_St._Louis_Cardinals_0%2C_Los_Angeles_Dodgers_0%2C_Dodger_Stadium%2C_Los_Angeles%2C_California_%2814331465287%29.jpg/1920px-Matt_Adams%2C_St._Louis_Cardinals_0%2C_Los_Angeles_Dodgers_0%2C_Dodger_Stadium%2C_Los_Angeles%2C_California_%2814331465287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Matt_Adams,_St._Louis_Cardinals_0,_Los_Angeles_Dodgers_0,_Dodger_Stadium,_Los_Angeles,_California_(14331465287).jpg",
+   "w": 4000,
+   "h": 3000,
+   "file": "/tmp/gts/elysian-park/photos/c05.jpg",
+   "size": [
+    1920,
+    1440
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Matt Carpenter, St. Louis Cardinals 0, Los Angeles Dodgers 0, Dodger Stadium, Los Angeles, California (14538027013).jpg",
+   "lic": "CC BY-SA 2.0",
+   "by": "Ken Lund from Reno, Nevada, USA",
+   "date": "2014-06-26",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Matt_Carpenter%2C_St._Louis_Cardinals_0%2C_Los_Angeles_Dodgers_0%2C_Dodger_Stadium%2C_Los_Angeles%2C_California_%2814538027013%29.jpg/1920px-Matt_Carpenter%2C_St._Louis_Cardinals_0%2C_Los_Angeles_Dodgers_0%2C_Dodger_Stadium%2C_Los_Angeles%2C_California_%2814538027013%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Matt_Carpenter,_St._Louis_Cardinals_0,_Los_Angeles_Dodgers_0,_Dodger_Stadium,_Los_Angeles,_California_(14538027013).jpg",
+   "w": 4000,
+   "h": 3000,
+   "file": "/tmp/gts/elysian-park/photos/c06.jpg",
+   "size": [
+    1920,
+    1440
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Adrian Gonzalez, St. Louis Cardinals 0, Los Angeles Dodgers 0, Dodger Stadium, Los Angeles, California (14331269690).jpg",
+   "lic": "CC BY-SA 2.0",
+   "by": "Ken Lund from Reno, Nevada, USA",
+   "date": "2014-06-26",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Adrian_Gonzalez%2C_St._Louis_Cardinals_0%2C_Los_Angeles_Dodgers_0%2C_Dodger_Stadium%2C_Los_Angeles%2C_California_%2814331269690%29.jpg/1920px-Adrian_Gonzalez%2C_St._Louis_Cardinals_0%2C_Los_Angeles_Dodgers_0%2C_Dodger_Stadium%2C_Los_Angeles%2C_California_%2814331269690%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Adrian_Gonzalez,_St._Louis_Cardinals_0,_Los_Angeles_Dodgers_0,_Dodger_Stadium,_Los_Angeles,_California_(14331269690).jpg",
+   "w": 4000,
+   "h": 3000,
+   "file": "/tmp/gts/elysian-park/photos/c07.jpg",
+   "size": [
+    1920,
+    1440
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Adrian Gonzalez, St. Louis Cardinals 0, Los Angeles Dodgers 0, Dodger Stadium, Los Angeles, California (14331478727).jpg",
+   "lic": "CC BY-SA 2.0",
+   "by": "Ken Lund from Reno, Nevada, USA",
+   "date": "2014-06-26",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Adrian_Gonzalez%2C_St._Louis_Cardinals_0%2C_Los_Angeles_Dodgers_0%2C_Dodger_Stadium%2C_Los_Angeles%2C_California_%2814331478727%29.jpg/1920px-Adrian_Gonzalez%2C_St._Louis_Cardinals_0%2C_Los_Angeles_Dodgers_0%2C_Dodger_Stadium%2C_Los_Angeles%2C_California_%2814331478727%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Adrian_Gonzalez,_St._Louis_Cardinals_0,_Los_Angeles_Dodgers_0,_Dodger_Stadium,_Los_Angeles,_California_(14331478727).jpg",
+   "w": 4000,
+   "h": 3000,
+   "file": "/tmp/gts/elysian-park/photos/c08.jpg",
+   "size": [
+    1920,
+    1440
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Adam Wainwright, St. Louis Cardinals, Los Angeles Dodgers 0, St. Louis Cardinals 0, Dodger Stadium, Los Angeles, California (14538030493).jpg",
+   "lic": "CC BY-SA 2.0",
+   "by": "Ken Lund from Reno, Nevada, USA",
+   "date": "2014-06-26",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Adam_Wainwright%2C_St._Louis_Cardinals%2C_Los_Angeles_Dodgers_0%2C_St._Louis_Cardinals_0%2C_Dodger_Stadium%2C_Los_Angeles%2C_California_%2814538030493%29.jpg/1920px-Adam_Wainwright%2C_St._Louis_Cardinals%2C_Los_Angeles_Dodgers_0%2C_St._Louis_Cardinals_0%2C_Dodger_Stadium%2C_Los_Angeles%2C_California_%2814538030493%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Adam_Wainwright,_St._Louis_Cardinals,_Los_Angeles_Dodgers_0,_St._Louis_Cardinals_0,_Dodger_Stadium,_Los_Angeles,_California_(14538030493).jpg",
+   "w": 4000,
+   "h": 3000,
+   "file": "/tmp/gts/elysian-park/photos/c09.jpg",
+   "size": [
+    1920,
+    1440
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Josh Beckett, St. Louis Cardinals 0, Los Angeles Dodgers 0, Dodger Stadium, Los Angeles, California (14331337709).jpg",
+   "lic": "CC BY-SA 2.0",
+   "by": "Ken Lund from Reno, Nevada, USA",
+   "date": "2014-06-26",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Josh_Beckett%2C_St._Louis_Cardinals_0%2C_Los_Angeles_Dodgers_0%2C_Dodger_Stadium%2C_Los_Angeles%2C_California_%2814331337709%29.jpg/1920px-Josh_Beckett%2C_St._Louis_Cardinals_0%2C_Los_Angeles_Dodgers_0%2C_Dodger_Stadium%2C_Los_Angeles%2C_California_%2814331337709%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Josh_Beckett,_St._Louis_Cardinals_0,_Los_Angeles_Dodgers_0,_Dodger_Stadium,_Los_Angeles,_California_(14331337709).jpg",
+   "w": 4000,
+   "h": 3000,
+   "file": "/tmp/gts/elysian-park/photos/c10.jpg",
+   "size": [
+    1920,
+    1440
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Still 0-0 in Seventh Inning, St. Louis Cardinals 0, Los Angeles Dodgers 0, Dodger Stadium, Los Angeles, California (14494847156).jpg",
+   "lic": "CC BY-SA 2.0",
+   "by": "Ken Lund from Reno, Nevada, USA",
+   "date": "2014-06-26",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Still_0-0_in_Seventh_Inning%2C_St._Louis_Cardinals_0%2C_Los_Angeles_Dodgers_0%2C_Dodger_Stadium%2C_Los_Angeles%2C_California_%2814494847156%29.jpg/1920px-Still_0-0_in_Seventh_Inning%2C_St._Louis_Cardinals_0%2C_Los_Angeles_Dodgers_0%2C_Dodger_Stadium%2C_Los_Angeles%2C_California_%2814494847156%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Still_0-0_in_Seventh_Inning,_St._Louis_Cardinals_0,_Los_Angeles_Dodgers_0,_Dodger_Stadium,_Los_Angeles,_California_(14494847156).jpg",
+   "w": 4000,
+   "h": 3000,
+   "file": "/tmp/gts/elysian-park/photos/c11.jpg",
+   "size": [
+    1920,
+    1440
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "St. Louis Cardinals 0, Los Angeles Dodgers 0, Dodger Stadium, Los Angeles, California (14516551954).jpg",
+   "lic": "CC BY-SA 2.0",
+   "by": "Ken Lund from Reno, Nevada, USA",
+   "date": "2014-06-26",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/St._Louis_Cardinals_0%2C_Los_Angeles_Dodgers_0%2C_Dodger_Stadium%2C_Los_Angeles%2C_California_%2814516551954%29.jpg/1920px-St._Louis_Cardinals_0%2C_Los_Angeles_Dodgers_0%2C_Dodger_Stadium%2C_Los_Angeles%2C_California_%2814516551954%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:St._Louis_Cardinals_0,_Los_Angeles_Dodgers_0,_Dodger_Stadium,_Los_Angeles,_California_(14516551954).jpg",
+   "w": 4000,
+   "h": 3000,
+   "file": "/tmp/gts/elysian-park/photos/c12.jpg",
+   "size": [
+    1920,
+    1440
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "St. Louis Cardinals 0, Los Angeles Dodgers 0, Dodger Stadium, Los Angeles, California (14516544664).jpg",
+   "lic": "CC BY-SA 2.0",
+   "by": "Ken Lund from Reno, Nevada, USA",
+   "date": "2014-06-26",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/St._Louis_Cardinals_0%2C_Los_Angeles_Dodgers_0%2C_Dodger_Stadium%2C_Los_Angeles%2C_California_%2814516544664%29.jpg/1920px-St._Louis_Cardinals_0%2C_Los_Angeles_Dodgers_0%2C_Dodger_Stadium%2C_Los_Angeles%2C_California_%2814516544664%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:St._Louis_Cardinals_0,_Los_Angeles_Dodgers_0,_Dodger_Stadium,_Los_Angeles,_California_(14516544664).jpg",
+   "w": 4000,
+   "h": 3000,
+   "file": "/tmp/gts/elysian-park/photos/c13.jpg",
+   "size": [
+    1920,
+    1440
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Dodger game.jpg",
+   "lic": "CC BY-SA 4.0",
+   "by": "Joshcarlin10",
+   "date": "2017-05-23",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Dodger_game.jpg/1920px-Dodger_game.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Dodger_game.jpg",
+   "w": 3024,
+   "h": 4032,
+   "file": "/tmp/gts/elysian-park/photos/c14.jpg",
+   "size": [
+    1920,
+    2560
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "It S About To Get Reckless At Elysian Park (23565527).jpeg",
+   "lic": "CC BY-SA 3.0",
+   "by": "Jay West",
+   "date": "before 19 ",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/It_S_About_To_Get_Reckless_At_Elysian_Park_%2823565527%29.jpeg/1920px-It_S_About_To_Get_Reckless_At_Elysian_Park_%2823565527%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:It_S_About_To_Get_Reckless_At_Elysian_Park_(23565527).jpeg",
+   "w": 2048,
+   "h": 1357,
+   "file": "/tmp/gts/elysian-park/photos/c15.jpg",
+   "size": [
+    1920,
+    1272
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Elysian Park Run Down (23565529).jpeg",
+   "lic": "CC BY-SA 3.0",
+   "by": "Jay West",
+   "date": "before 19 ",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Elysian_Park_Run_Down_%2823565529%29.jpeg/1920px-Elysian_Park_Run_Down_%2823565529%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Elysian_Park_Run_Down_(23565529).jpeg",
+   "w": 2048,
+   "h": 1267,
+   "file": "/tmp/gts/elysian-park/photos/c16.jpg",
+   "size": [
+    1920,
+    1188
+   ]
+  },
+  {
+   "kind": "scene",
+   "title": "Los Angeles (26423378121).jpg",
+   "lic": "CC BY 2.0",
+   "by": "Sergei Gussev",
+   "date": "2016-04-16",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Los_Angeles_%2826423378121%29.jpg/1920px-Los_Angeles_%2826423378121%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "https://commons.wikimedia.org/wiki/File:Los_Angeles_(26423378121).jpg",
+   "w": 2448,
+   "h": 3264,
+   "file": "/tmp/gts/elysian-park/photos/c17.jpg",
+   "size": [
+    1920,
+    2560
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Red-tailed hawk",
+   "sci": "Buteo jamaicensis",
+   "count": 1711,
+   "by": "Daniel S. Katz",
+   "lic": "CC BY",
+   "date": "2024-12-31",
+   "place": "LA River, Elysian Valley, Los Angeles, CA, USA",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/460825644/large.jpeg",
+   "src": "https://www.inaturalist.org/observations/256950942",
+   "file": "/tmp/gts/elysian-park/photos/c18.jpg",
+   "size": [
+    1000,
+    1000
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Red-tailed hawk",
+   "sci": "Buteo jamaicensis",
+   "count": 1711,
+   "by": "Justin Diaz",
+   "lic": "CC BY",
+   "date": "2018-02-17",
+   "place": "Silver Lake, Los Angeles, CA, USA",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/13566685/large.jpg",
+   "src": "https://www.inaturalist.org/observations/9895273",
+   "file": "/tmp/gts/elysian-park/photos/c19.jpg",
+   "size": [
+    1024,
+    683
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Mallard",
+   "sci": "Anas platyrhynchos",
+   "count": 1069,
+   "by": "Daniel S. Katz",
+   "lic": "CC BY",
+   "date": "2022-01-06",
+   "place": "Glendale Narrows - LA River",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/175108127/large.jpeg",
+   "src": "https://www.inaturalist.org/observations/104497490",
+   "file": "/tmp/gts/elysian-park/photos/c20.jpg",
+   "size": [
+    1000,
+    1000
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Mallard",
+   "sci": "Anas platyrhynchos",
+   "count": 1069,
+   "by": "Ryan Donnelly",
+   "lic": "CC BY",
+   "date": "2017-08-19",
+   "place": "Echo Park Lake, Los Angeles, CA, US",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/9872668/large.jpg",
+   "src": "https://www.inaturalist.org/observations/7562182",
+   "file": "/tmp/gts/elysian-park/photos/c21.jpg",
+   "size": [
+    1024,
+    768
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Western fence lizard",
+   "sci": "Sceloporus occidentalis",
+   "count": 947,
+   "by": "Justin Diaz",
+   "lic": "CC BY",
+   "date": "2018-05-28",
+   "place": "Los Angeles River Greenway Trail, Los Angeles, CA 90039, USA",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/18865041/large.jpeg",
+   "src": "https://www.inaturalist.org/observations/12974344",
+   "file": "/tmp/gts/elysian-park/photos/c22.jpg",
+   "size": [
+    1024,
+    683
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Western fence lizard",
+   "sci": "Sceloporus occidentalis",
+   "count": 947,
+   "by": "Bennett Grappone",
+   "lic": "CC BY",
+   "date": "2022-07-18",
+   "place": "Mount Washington, Los Angeles, CA, USA",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/215252731/large.jpeg",
+   "src": "https://www.inaturalist.org/observations/126836351",
+   "file": "/tmp/gts/elysian-park/photos/c23.jpg",
+   "size": [
+    768,
+    1024
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Great blue heron",
+   "sci": "Ardea herodias",
+   "count": 927,
+   "by": "Daniel S. Katz",
+   "lic": "CC BY",
+   "date": "2022-01-06",
+   "place": "Glendale Narrows - LA River",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/175106783/large.jpeg",
+   "src": "https://www.inaturalist.org/observations/104496739",
+   "file": "/tmp/gts/elysian-park/photos/c24.jpg",
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Great blue heron",
+   "sci": "Ardea herodias",
+   "count": 927,
+   "by": "velodrome",
+   "lic": "CC BY",
+   "date": "2021-06-26",
+   "place": "Northeast Los Angeles, Los Angeles, CA, USA",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/139645525/large.jpeg",
+   "src": "https://www.inaturalist.org/observations/84927195",
+   "file": "/tmp/gts/elysian-park/photos/c25.jpg",
+   "size": [
+    170,
+    160
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Canada goose",
+   "sci": "Branta canadensis",
+   "count": 881,
+   "by": "Malena Lacque",
+   "lic": "CC BY",
+   "date": "2026-01-01",
+   "place": "W Silver Lake Dr, Los Angeles, CA, US",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605479065/large.jpg",
+   "src": "https://www.inaturalist.org/observations/333499965",
+   "file": "/tmp/gts/elysian-park/photos/c26.jpg",
+   "size": [
+    768,
+    1024
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Canada goose",
+   "sci": "Branta canadensis",
+   "count": 881,
+   "by": "velodrome",
+   "lic": "CC BY",
+   "date": "2022-03-26",
+   "place": "Los Angeles, California, United States",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/184996120/large.jpg",
+   "src": "https://www.inaturalist.org/observations/109732971",
+   "file": "/tmp/gts/elysian-park/photos/c27.jpg",
+   "size": [
+    1024,
+    683
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "House sparrow",
+   "sci": "Passer domesticus",
+   "count": 855,
+   "by": "Max",
+   "lic": "CC BY",
+   "date": "2025-03-08",
+   "place": "S Grand Ave, Los Angeles, CA, US",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/475043149/large.jpg",
+   "src": "https://www.inaturalist.org/observations/264549959",
+   "file": "/tmp/gts/elysian-park/photos/c28.jpg",
+   "size": [
+    768,
+    1024
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "House sparrow",
+   "sci": "Passer domesticus",
+   "count": 855,
+   "by": "Roberto Daniel Avila",
+   "lic": "CC BY",
+   "date": "2023-12-09",
+   "place": "N Alvarado St, Los Angeles, CA, US",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/339951003/large.jpg",
+   "src": "https://www.inaturalist.org/observations/193516517",
+   "file": "/tmp/gts/elysian-park/photos/c29.jpg",
+   "size": [
+    768,
+    1024
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "American coot",
+   "sci": "Fulica americana",
+   "count": 791,
+   "by": "Diego Blanco",
+   "lic": "CC0",
+   "date": "2025-03-01",
+   "place": "Echo Park, Los Angeles, CA, USA",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/473580466/large.jpeg",
+   "src": "https://www.inaturalist.org/observations/263599800",
+   "file": "/tmp/gts/elysian-park/photos/c30.jpg",
+   "size": [
+    1024,
+    683
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "American coot",
+   "sci": "Fulica americana",
+   "count": 791,
+   "by": "Mariana Vee",
+   "lic": "CC BY",
+   "date": "2022-11-26",
+   "place": "Echo Park Lake",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/245114759/large.jpeg",
+   "src": "https://www.inaturalist.org/observations/142930088",
+   "file": "/tmp/gts/elysian-park/photos/c31.jpg",
+   "size": [
+    576,
+    1024
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Black-crowned night heron",
+   "sci": "Nycticorax nycticorax",
+   "count": 661,
+   "by": "Justin Diaz",
+   "lic": "CC BY",
+   "date": "2021-05-13",
+   "place": "Lincoln Park, Los Angeles, CA, US",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/131143080/large.jpg",
+   "src": "https://www.inaturalist.org/observations/80037905",
+   "file": "/tmp/gts/elysian-park/photos/c32.jpg",
+   "size": [
+    1024,
+    683
+   ]
+  },
+  {
+   "kind": "animal",
+   "name": "Black-crowned night heron",
+   "sci": "Nycticorax nycticorax",
+   "count": 661,
+   "by": "Justin Diaz",
+   "lic": "CC BY",
+   "date": "2022-05-07",
+   "place": "Echo Park, Los Angeles, CA, USA",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/196036759/large.jpg",
+   "src": "https://www.inaturalist.org/observations/116152379",
+   "file": "/tmp/gts/elysian-park/photos/c33.jpg",
+   "size": [
+    1024,
+    683
+   ]
+  }
+ ]
+}
