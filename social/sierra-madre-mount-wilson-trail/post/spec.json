@@ -1,0 +1,130 @@
+{
+ "park": "Mount Wilson Trail",
+ "slug": "sierra-madre-mount-wilson-trail",
+ "seen": "Seen along the Mount Wilson Trail",
+ "trail": {
+  "letter": "B",
+  "color": "rgb(227, 154, 33)",
+  "name": "Mount Wilson Trail to Orchard Camp",
+  "difficulty": "Moderate",
+  "stats": [
+   [
+    "Distance",
+    "7 mi",
+    "round trip"
+   ],
+   [
+    "Climb",
+    "2,000 ft",
+    "up to 2,977 ft"
+   ],
+   [
+    "Time",
+    "3.5–4 hr",
+    "there and back"
+   ],
+   [
+    "Start",
+    "978 ft",
+    "Sierra Madre trailhead"
+   ]
+  ]
+ },
+ "hook": "Who planted an orchard up here?",
+ "cover": {
+  "img": "/mnt/files/gts/cover.jpg",
+  "pos": "57% 50%",
+  "credit": "Crishazzard, CC BY-SA 4.0",
+  "sub": "The Mount Wilson Trail in Sierra Madre, drawn as a 3D map."
+ },
+ "map": {
+  "img": "/mnt/files/gts/ov.png",
+  "pos": "50% 40%",
+  "zoom": 1.0,
+  "headline": "One trail, three places to turn around.",
+  "body": "First Water, Orchard Camp, or all the way to the observatory. I drew all three on one map."
+ },
+ "trailshot": {
+  "img": "/mnt/files/gts/map_B.png",
+  "pos": "50% 52%"
+ },
+ "ground": {
+  "headline": "Sunny first, then all shade.",
+  "body": "The sign is at First Water, 1.5 miles in. After that you climb through chaparral, and then the oaks close over you.",
+  "photos": [
+   {
+    "img": "/mnt/files/gts/sc/s0.jpg",
+    "pos": "48% 50%",
+    "credit": "Crishazzard, CC BY-SA 4.0"
+   },
+   {
+    "img": "/mnt/files/gts/sc/s2.jpg",
+    "pos": "78% 50%",
+    "credit": "Jason Hollinger, CC BY 2.0"
+   }
+  ]
+ },
+ "top": {
+  "img": "/mnt/files/gts/sc/s4.jpg",
+  "pos": "30% 50%",
+  "stop": "6",
+  "eyebrow": "Orchard Camp · about 2,960 ft",
+  "headline": "The steps are still here.",
+  "credit": "Crishazzard, CC BY-SA 4.0"
+ },
+ "animals": {
+  "headline": "Your neighbors on the way up",
+  "note": "Real people photographed all four close to the trail and shared them.",
+  "list": [
+   {
+    "img": "/mnt/files/gts/an/c00.jpg",
+    "pos": "50% 42%",
+    "name": "Mule deer",
+    "credit": "Adam Wachtel, CC0 · Jan 2024"
+   },
+   {
+    "img": "/mnt/files/gts/jay.jpg",
+    "name": "California scrub-jay",
+    "credit": "Vic, CC BY · Oct 2026"
+   },
+   {
+    "img": "/mnt/files/gts/poor.jpg",
+    "name": "Common poorwill",
+    "credit": "Diego Blanco, CC0 · Mar 2024"
+   },
+   {
+    "img": "/mnt/files/gts/an/c10.jpg",
+    "pos": "50% 50%",
+    "name": "Pacific rattlesnake",
+    "credit": "TM, CC BY · Aug 2024"
+   }
+  ]
+ },
+ "checklist": [
+  [
+   "Start",
+   "Mount Wilson Trail road, just north of E. Mira Monte Ave"
+  ],
+  [
+   "Distance",
+   "7 mi round trip, 2,000 ft up"
+  ],
+  [
+   "Water",
+   "Bring plenty. Don’t count on the creek for drinking"
+  ],
+  [
+   "Watch for",
+   "Hot lower miles, poison oak, rattlesnakes"
+  ],
+  [
+   "Wildlife",
+   "Give animals room and let snakes move off first"
+  ]
+ ],
+ "cta": {
+  "headline": "Walk it in 3D before you walk it for real.",
+  "body": "Every stop, every climb, and the animals people see along the way. Free, no sign-up.",
+  "mascot": "/mnt/files/gts/kitten.webp"
+ }
+}
