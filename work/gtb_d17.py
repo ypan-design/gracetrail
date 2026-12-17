@@ -12,7 +12,8 @@ SPK={'adams':{'East Inlet Trailhead':[41],'Stone steps':[38],'Adams Falls':[20,2
  'glenellis':{'Top of the falls':[8,10],'Glen Ellis Falls':[18,6,11]},
  'hedgecreek':{'Hedge Creek Falls':[2]},
  'battlecreek':{'Battle Creek Trailhead':[14],'Battle Creek Falls':[16,13,5]},
- 'noccalula':{'Falls overlook and statue':[11,8,1],'Behind the falls':[0,10]}}
+ 'noccalula':{'Falls overlook and statue':[11,8,1],'Behind the falls':[0,10]},
+ 'blackwater':{'Blackwater Falls':['f1','f2','f3','amber','autumn'],'Falls parking and trading post':['boardwalk'],'Elakala Falls':['elk','e0','rocks'],'Gentle Trail overlook':['overlook1']}}
 def stop_ph(slug,stops):
     out={}
     for nm,ix in SPK[slug].items():
@@ -231,3 +232,67 @@ if WH=='noccalula':
      {'A':[('Noccalula Falls Park · Friends of the Falls','https://noccalulafallspark.com/?p=1655'),('Noccalula Falls and Historic Gorge · AllTrails',AT+'alabama/noccalula-falls-and-historic-gorge-via-black-creek-trail')],'B':[('Noccalula Falls Park · Encyclopedia of Alabama','https://encyclopediaofalabama.org/article/noccalula-falls-park/'),('Black Creek Trail to Noccalula Falls · AllTrails',AT+'alabama/black-creek-trail-to-noccalula-falls')]},{'all':-0.85,'A':-0.95,'B':-0.7},
      'Noccalula Falls in Gadsden, Alabama: the gorge loop behind a 90-foot waterfall and the Black Creek Trail as an interactive 3D map.')
     ground('noccalula-falls')
+
+if WH=='blackwater':
+    p=Park('blackwater',39.11,-79.492); LD=(-1662,-906); EL=(-2050,-1061); BR=(-2679,-4033)
+    R={'A':route_xy(p,(2077,866),(2605,916),(2711,1060),(2554,1174),(2711,1060),(2605,916),(2077,866)),
+       'B':route_xy(p,LD,EL,(-3023,-840),EL,LD),
+       'C':route_xy(p,LD,EL,(-3023,-840),(-2267,-2924),BR,(-2267,-2924),(-1600,-2775),(-729,-2165),(-1116,-1010),LD),
+       'D':route_xy(p,(-1166,1975),(-2456,1952),(-5551,1186),(-7217,1249),(-5551,1186),(-2456,1952),(-1166,1975)),
+       'E':route_xy(p,LD,EL,(-3023,-840),(-2395,-2505),(-1600,-2775),(-729,-2165),(1792,-1983),(2084,-1323),(3749,334),(3510,1286),(3070,1197),(3510,1286),(3749,334),(2084,-1323),(667,-1151),(-1044,-845),LD)}
+    for q in R: Park.smooth_E(R[q],9); p.describe(R[q],q)
+    print({q:round(R[q]['mi'],2) for q in R})
+    G=(-8600,4400,-5600,3200); W=p.WID
+    lk=[[round(v) for v in p.xy(q)] for q in W['398451339']['p']]; lk=lk[:-1] if lk[0]==lk[-1] else lk; lk=[a for a in lk if a[1]<2750]; le=round(sum(p.elev(*a) for a in lk)/len(lk))
+    FC=(2850,1200); EC=(-2110,-925)
+    TN=['#8A6F52','#A08462','#75604A','#6A5846']; DK=['#4A4139','#5A4E43','#3F3832','#655749']
+    CL=LEDGE+"""
+  // Blackwater Falls (photos): amber water pouring over a blocky brown sandstone ledge in two heavy falls and a thin lacy one, into a tea-brown pool; a taller gray cliff stands to the right
+"""+LF(FC,335,298,44,dict(e0=3040,e1=2800,nc=17,jit=0.05,taper=0.12,tj=0.12,mf=0.25,L=[[0,0.2,0.92,TN,150],[0.18,0.62,0.98,DK,120],[0.58,1,0.92,['#5D4D3E','#6E5A46','#4C4036'],110]],st=[[17,125,190,90,3],[-9,62,88,60,0],[-27,18,30,36,-2],[-35,12,20,34,-2]],pool=0.62,pf=0.1,pc='#8C6B3C',blocks=26,bs=0.6,bc=['#8A7A66','#A39179','#6B5E4F'],moss='#6E8F47',seed=5,mist=0.3))+"""
+  // Elakala Falls (photo): a narrow white strand dropping past mossy boulders under a white footbridge
+"""+LF(EC,185,160,62,dict(e0=3098,e1=2950,nc=11,jit=0.08,taper=0.1,tj=0.2,mf=0.8,L=[[0,0.3,0.95,DK,80],[0.28,0.65,0.9,['#4E5546','#5A5F4D','#434A3D'],70],[0.6,1,0.8,DK,60]],st=[[0,30,46,36,4],[10,11,18,28,2]],pool=0.6,pf=0.1,pc='#7E6238',blocks=16,bs=0.4,bc=['#6B7358','#7C8567','#5B5F4C'],moss='#6E9A3F',seed=9))+"""
+  {const a=G(-2110,-1105),b=G(-1975,-1085),y=Wv(-2042,-1095,3112).y,L=Math.hypot(b.x-a.x,b.z-a.z)*1.35,th=-Math.atan2(b.z-a.z,b.x-a.x),x=(a.x+b.x)/2,z=(a.z+b.z)/2;const d=part(world,box,"#CFC6B4",x,y,z,L,0.09,0.42,1.04);rot(d,0,th,0);[-1,1].forEach(s=>{const m=part(world,box,"#EFEADD",x+Math.sin(th)*0.19*s,y+0.34,z+Math.cos(th)*0.19*s,L,0.06,0.05,0);rot(m,0,th,0);for(let i=0;i<6;i++){const t=(i/5-0.5)*L;part(world,box,"#EFEADD",x+Math.cos(th)*t+Math.sin(th)*0.19*s,y+0.18,z-Math.sin(th)*t+Math.cos(th)*0.19*s,0.05,0.34,0.05,0);}});}
+  // Balanced Rock: one big sandstone block sitting on top of a smaller one
+  {const q=G(-2690,-4060);const a=part(world,box,"#8E8574",q.x,q.y+0.55,q.z,1.15,1.2,1.0,1.04);rot(a,0.05,0.4,0.03);const b=part(world,box,"#A59B87",q.x+0.1,q.y+1.75,q.z,2.3,1.25,1.7,1.04);rot(b,0.06,0.25,-0.07);const c=part(world,box,"#6E8F47",q.x+0.1,q.y+2.42,q.z,2.1,0.1,1.5,0);rot(c,0.06,0.25,-0.07);}
+  // Pase Point: bare rock ledges at the canyon rim
+  {const q=G(-7250,1215);[[0,0,1.6,0.5],[0.9,0.5,1.2,0.35],[-1.0,0.4,1.3,0.4]].forEach(([x,z,w,h],i)=>{const m=part(world,box,["#A59B87","#938975","#B3A994"][i],q.x+x,q.y+h*0.4,q.z+z,w,h,w*0.8,1.04);rot(m,0,i*0.5,0);});}
+  // park lodge, long and low with a green roof
+  {const q=G(-1560,-735);part(world,box,"#B79B78",q.x,q.y+0.4,q.z,2.6,0.8,0.8,1.04);part(world,box,"#4F6B4A",q.x,q.y+0.87,q.z,2.8,0.14,1.0,1.04);part(world,box,"#8C8377",q.x,q.y+0.6,q.z,0.6,1.25,0.95,1.04);}
+  lakeAt(%s,%d);
+"""%(json.dumps(lk),le)
+    run('blackwater','blackwater-falls','Blackwater Falls','Blackwater Falls State Park near Davis, West Virginia',p,R,
+     {'A1':(2077,866,'A'),'A2':(2554,1174,'A'),'1':(-1662,-906,'BCE'),'2':(-2050,-1061,'BCE'),'3':(-2814,-2173,'CE'),'C1':(-2679,-4033,'C'),'D1':(-1166,1975,'D'),'D2':(-2420,1960,'D'),'D3':(-7217,1249,'D'),'E1':(2084,-1323,'E'),'E2':(3070,1197,'E')},
+     [('A1','A','Falls parking and trading post','Park here for the boardwalk. It’s about 200 steps down, and then the same 200 back up.'),
+      ('A2','A','Blackwater Falls','The river drops 57 feet right in front of the platform. The water is the color of tea because of tannins from hemlock and red spruce needles.'),
+      ('1','BCE','Blackwater Lodge','The Elakala Trail starts by the lodge parking lot. Before you go, look over the canyon from the back of the lodge.'),
+      ('2','BCE','Elakala Falls','A footbridge crosses Shays Run right at the top of the first waterfall, about 35 feet high. There are three more below it, but there’s no real trail down to them.'),
+      ('3','CE','Balanced Rock Trail','Across the park road the trail goes through spruce and rhododendron. It stays muddy for a long time after rain.'),
+      ('C1','C','Balanced Rock','A big sandstone block sitting on top of another one. It’s in the middle of the woods.'),
+      ('D1','D','Nature center','Start at the Harold S. Walters Nature Center and head for the lake.'),
+      ('D2','D','Pendleton Lake','The trail goes past the dam and crosses Pendleton Creek on a footbridge.'),
+      ('D3','D','Pase Point','Flat rocks at the edge of the canyon, with a long view down the Blackwater. Stay back from the edge.'),
+      ('E1','E','Yellow Birch junction','The Yellow Birch Trail goes two ways from here: north to the falls overlook, or west back to the lodge.'),
+      ('E2','E','Gentle Trail overlook','You see the falls from across the canyon. The Gentle Trail is also a short paved path from its own parking lot, the easiest way to see the falls.')],
+     [dict(id='A',name='Blackwater Falls Boardwalk',short='Boardwalk',official=round(R['A']['mi'],1),unit='round trip',route='Out and back',time='30 min',level='Moderate',every=40,desc='The classic one. Boardwalk and about 200 wooden steps down to the platform in front of the falls, then back up. Distance measured on the map; AllTrails lists 0.4 mi.'),
+      dict(id='B',name='Elakala Trail',short='Elakala',official=round(R['B']['mi'],1),unit='round trip',route='Out and back',time='30 min',level='Easy',every=70,desc='From the lodge through mossy woods and over the bridge at the top of Elakala Falls, out to the park road and back. Distance measured on the map; AllTrails lists 0.9 mi.'),
+      dict(id='C',name='Balanced Rock Loop',short='Balanced Rock',official=round(R['C']['mi'],1),unit='loop',route='Loop',time='1–1.5 hr',level='Moderate',every=110,desc='Elakala Trail, then the Balanced Rock Trail to the rock, and back to the lodge on the Red Spruce and Water Tank trails. Distance measured on the map; AllTrails lists 2.4 mi.'),
+      dict(id='D',name='Pase Point via Dobbin House Trail',short='Pase Point',official=round(R['D']['mi'],1),unit='round trip',route='Out and back',time='1.5 hr',level='Easy',every=120,desc='Mostly flat forest from the nature center, past Pendleton Lake, to rock ledges over Blackwater Canyon. Back the same way. Distance measured on the map; AllTrails lists 2.9 mi.'),
+      dict(id='E',name='Elakala to Yellow Birch Loop',short='Yellow Birch Loop',official=round(R['E']['mi'],1),unit='loop',route='Loop',time='2–2.5 hr',level='Moderate',every=130,desc='The big loop on the lodge side: Elakala Falls, Red Spruce Trail, a side trip on the Yellow Birch Trail to see the falls from across the canyon, and back. Distance measured on the map; AllTrails lists 4.8 mi.')],
+     G,60,1.5,99999,'east',[dict(id='bw',**p.creek(['223619915'],G,minor=False,every=120)),dict(id='sr',**p.creek(['1347714068'],G,minor=True,every=90))],CL,
+     [CV(FC,335,298,3040,2800)]+[CV(q,r,298,2960,e) for q,r,e in (((2915,900),190,2797),((2790,650),180,2794),((2580,500),170,2790),((2300,450),150,2787),((1950,350),150,2783),((1690,60),140,2780),((1450,-60),130,2776))]+[CV(EC,175,160,3085,2950),CV((-2175,-730),100,160,2960,2915)],
+     cone(FC,(4000,600),1500,420,380)+[(2554,1174,150),(2711,1060,120),(2605,916,110)]+cone(EC,(-2350,-300),1100,230,230)+[(-2690,-4060,230),(-7250,1215,260),(-1560,-735,190)]+along(R,'A',120,70)+along(R,'C',170,70)+along(R,'D',170,75)+along(R,'E',170,70),
+     [sp('rhodo','Great rhododendron','Rhododendron maximum','#F7EDEE','dome',[6,7],'West Virginia’s state flower. Big white and pale pink bunches over leathery leaves. Near the canyon it grows so thick you can’t walk through it.'),
+      sp('mtlaurel','Mountain laurel','Kalmia latifolia','#F3C3D6','dome',[6],'Pink and white cups on shiny bushes. Each flower has little spring-loaded arms that flick pollen at bees.'),
+      sp('hobblebush','Hobblebush','Viburnum lantanoides','#FBF9F0','flat',[5],'Flat white flowers with a ring of bigger ones around the edge. The branches bend down and root, so they trip people. That’s the name.',600),
+      sp('ladyslipper','Pink lady’s slipper','Cypripedium acaule','#E58FB0','cup',[5,6],'A wild orchid with one pink pouch. Please don’t pick it. It takes years to grow and almost never survives being moved.',400),
+      sp('ptrillium','Painted trillium','Trillium undulatum','#F6E3EA','star',[5],'Three white petals with a pink splash in the middle, like someone used a paintbrush.',500),
+      sp('cottongrass','Tawny cottongrass','Eriophorum virginicum','#E9D3B0','pompom',[8,9],'Not really a grass. It’s a sedge with fluffy tan heads that grows in the wet, boggy spots.',700)],
+     [('deer','C',0.35,1,150,'path'),('turkey','D',0.3,1,160,'flock'),('chipmunk','B',0.35,-1,80,'at'),('squirrel','E',0.3,1,130,'at'),('snake','D',0.7,-1,110,'at'),('deer','E',0.75,-1,170,'at'),('squirrel','C',0.8,1,120,'at')],
+     ['deer','turkey','chipmunk','squirrel','snake'],
+     {'deer':('White-tailed deer','The animal people record the most here. Look around the lodge and the meadows in the evening.'),'turkey':('Wild turkey','Little groups walk through the woods, flipping leaves for acorns and bugs.'),'chipmunk':('Eastern chipmunk','They sit on the rocks, and then they’re gone.'),'squirrel':('Red squirrel','Small, loud, and very sure the spruce trees belong to it.'),'snake':('Common garter snake','Thin with yellow stripes, and harmless. They warm up on the rocks and the trail.')},
+     dict(h2='Amber water in a spruce canyon',p='Blackwater Falls is a state park near Davis, West Virginia, up in the Allegheny Mountains. The river drops 57 feet and then keeps falling through a deep canyon with trails on both rims. Click anything on the trail for a quick note.',numbers='Plain numbers mark spots more than one trail reaches. Lettered stops are on one trail only: A2 is right in front of the falls.',wild_h='Wildlife around Blackwater Canyon',note='Blackwater Falls State Park (West Virginia State Parks). The boardwalk stairs can be icy in winter, and the forest trails stay muddy after rain. Only go as far as the Elakala bridge: the way down to the lower falls is steep and unmarked.'+NOTE),
+     {'A':[('Blackwater Falls State Park · WV State Parks','https://wvstateparks.com/parks/blackwater-falls-state-park/'),('Blackwater Falls State Park trails · AllTrails','https://www.alltrails.com/parks/us/west-virginia/blackwater-falls-state-park')],
+      'B':[('Elakala Trail · AllTrails',AT+'west-virginia/elakala-trail')],'C':[('Balanced Rock Trail · AllTrails',AT+'west-virginia/balanced-rock-trail')],'D':[('Pase Point via Dobbin House Trail · AllTrails',AT+'west-virginia/pase-point-via-dobbin-house-trail')],'E':[('Elakala to Yellow Birch Trail · AllTrails',AT+'west-virginia/elakala-to-yellow-birch-trail-loop')]},{'all':1.0,'A':1.15,'B':-2.75,'C':0.5,'D':0.5,'E':0.9},
+     'Blackwater Falls near Davis, West Virginia: the falls boardwalk, Elakala Falls, Balanced Rock, Pase Point and the Yellow Birch loop as an interactive 3D map.')
+    f_=f'{SITE}/blackwater-falls/index.html'; h_=open(f_).read(); a_='fitFor("all",VIEWAZ.all,0.58).zoom*2.4)'; assert h_.count(a_)==1; g_='const x=p.x+(r()-.5)*500,n=p.n+(r()-.5)*500;'; assert h_.count(g_)==1; h_=h_.replace(g_,'const w=T.id==="A"||T.id==="B"?1200:500,x=p.x+(r()-.5)*w,n=p.n+(r()-.5)*w;if([[2850,1200,560],[3300,950,450],[-2110,-925,330],[-2230,-600,300],[-2350,-300,300]].some(c=>Math.hypot(x-c[0],n-c[1])<c[2]))continue;'); open(f_,'w').write(h_.replace(a_,a_[:-4]+'({A:5.5,B:4.5}[v]||2.4))'))
+    ground('blackwater-falls')
