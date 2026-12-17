@@ -318,7 +318,7 @@ function rot(m,x,y,z){m.rotation.set(x,y,z);if(m.userData.hull)m.userData.hull.r
 
 /* tile & organic boundary */
 const C={x0:-6875,x1:3954,n0:-5365,n1:3866,ve:1.8};
-const GTB_CLEAR=[[2280, 2130, 330], [2235, 1990, 200]];
+const GTB_CLEAR=[[2300, 2160, 560], [2200, 1880, 460], [2120, 1620, 420], [2050, 1380, 360]];
 const w=C.x1-C.x0,d=C.n1-C.n0,cx=(C.x0+C.x1)/2,cn=(C.n0+C.n1)/2,S=100/Math.max(w,d),VE=C.ve;
 function qOf(x,n){return Math.max(Math.abs((x-cx)/(w/2)),Math.abs((n-cn)/(d/2)));}
 const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
@@ -567,7 +567,7 @@ const anim={};
    [-0.6,-0.2,0.2,0.6].forEach(u=>{const f=face(u,16),v=Wv(f[0],f[1],o.e1);v.y=yB+0.2;mistAt(v,3,0.24);});if(o.pool)poolAt(B[0]+ux*o.pool*0.7,B[1]+un*o.pool*0.7,o.e1,o.w/2*1.15,o.pool,th);
    if(o.blocks)for(let i=0;i<o.blocks;i++){const sd=i%2?1:-1,u=sd*(1.1+r()*0.5),f=face(u,20+r()*70),v=G(f[0],f[1]);const s=0.35+r()*0.5;const m=part(world,box,o.rock[i%o.rock.length],v.x,v.y+s*0.3,v.z,s*1.5,s*0.8,s,1.05);rot(m,r()*0.3,r()*3,r()*0.3);}}
   // Cascades Falls (photos): 66 feet, one broad sheet fanning over a dark stepped cliff into a round pool
-  veilFall([2312,2212],[2262,2070],{e0:2960,e1:2852,w0:95,w1:230,nr:9,lift:0.85,bs:0.5,pool:120,rock:["#5A5248", "#6B6154", "#4B443B", "#756A5B"],st:[[-0.3,-0.45,0.3,0.36],[0.28,0.4,0.28,0.4],[0.0,0.0,0.12,0.16]]});
+  veilFall([2350,2290],[2245,1985],{e0:3015,e1:2850,w0:230,w1:540,nr:11,lift:1.15,bs:0.8,pool:230,rock:["#5A5248", "#6B6154", "#4B443B", "#756A5B"],st:[[-0.3,-0.45,0.3,0.36],[0.28,0.4,0.28,0.4],[0.0,0.0,0.12,0.16]]});
   anim.water={fallTex,rings,mist};
   anim.water=anim.water||{fallTex:{offset:{y:0}},rings:[],mist:[]};
 })();
@@ -908,7 +908,7 @@ const STOP={};STOPS.forEach(s=>{s.v=G(s.x,s.n,0.6);STOP[s.id]=s;});
 function viewPoints(v){
   if(v==="all"){const p=[];boundary.forEach((b,i)=>{const X=(b.x-cx)*S,Z=-(b.n-cn)*S;p.push(new THREE.Vector3(X,-BAND-BASEH,Z),new THREE.Vector3(X,0,Z));});p.push(new THREE.Vector3(0,MAXY*0.8,0));return p;}
   const T=TR[v],p=[];T.world.forEach((q,i)=>{if(i%3===0)p.push(q.clone(),q.clone().add(new THREE.Vector3(0,3,0)));});ORDER[v].forEach(id=>p.push(STOP[id].v.clone()));return p;}
-const VIEWAZ={"all":0.8,"A":0.6};
+const VIEWAZ={"all":-0.4,"A":-0.4};
 function fitFor(v,az,el){
   const W=stage.clientWidth,Hh=stage.clientHeight,m=margins();
   const fwd=dirOf(az,el).negate(),right=new THREE.Vector3().crossVectors(fwd,new THREE.Vector3(0,1,0)).normalize(),up=new THREE.Vector3().crossVectors(right,fwd).normalize();
