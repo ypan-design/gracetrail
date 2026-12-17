@@ -35,9 +35,9 @@ LEDGE="""
      o.L layers [top fraction, bottom fraction, radius factor, colours, depth ft]; o.st strands [bearing offset deg, top width, foot width, throw ft, drift deg] */
   function ledgeFall(c,R,az,arc,o){const D=Math.PI/180,yT=Wv(c[0],c[1],o.e0).y,yB=Wv(c[0],c[1],o.e1).y,r=rng(o.seed||7),H=yT-yB,NC=o.nc||15,P=(rr,a)=>Wv(c[0]+rr*Math.sin(a),c[1]+rr*Math.cos(a),o.e1);
    o.L.forEach((l,li)=>{const n=l[5]||NC;for(let i=0;i<n;i++){const f=i/(n-1)*2-1,a=(az+f*arc)*D,ff=Math.abs(f),tp=(o.taper||0)*ff*ff*H,j=(o.jit==null?0.05:o.jit),rr=R*l[2]*(1+(r()-.5)*j)+l[4]/2,p=P(rr,a);
-     let y1=yT-l[0]*H-tp*(1-l[0])+(r()-.5)*0.08,y0=yT-l[1]*H-tp*(1-l[1]);if(l[1]>=1)y0=yB-0.6;const h=Math.max(0.05,y1-y0),w=2*(R*l[2]+l[4])*Math.sin(arc*D/(n-1)/1)*S*1.02;
+     let y1=yT-l[0]*H-tp*(1-l[0])+(r()-.5)*(li?0.08:(o.tj||0.08)),y0=yT-l[1]*H-tp*(1-l[1]);if(l[1]>=1)y0=yB-0.6;const h=Math.max(0.05,y1-y0),w=2*(R*l[2]+l[4])*Math.sin(arc*D/(n-1)/1)*S*1.02;
      const m=part(world,box,l[3][Math.floor(r()*l[3].length)],p.x,(y1+y0)/2,p.z,Math.max(0.2,w),h,l[4]*S,1.02);rot(m,0,-a,0);
-     if(li===0&&o.moss){const q=part(world,box,o.moss,p.x,y1+0.05,p.z,w,0.12,l[4]*S*1.02,0);rot(q,0,-a,0);}}});
+     if(li===0&&o.moss&&r()<(o.mf==null?0.55:o.mf)){const q=part(world,box,o.moss,p.x,y1+0.05,p.z,w,0.12,l[4]*S*1.02,0);rot(q,0,-a,0);}}});
    const rl=R*o.L[0][2];
    o.st.forEach((q,j)=>{const N=18,pos=[],uv=[],idx=[];for(let i=0;i<=N;i++){const t=i/N,a=(az+q[0]+(q[4]||0)*t)*D,rr=rl-1/S*0.06-(q[3]||10)*Math.sqrt(t),hw=(q[1]+(q[2]-q[1])*t)/2*(0.92+0.08*Math.sin(t*19+j)),y=yT+0.1-(H)*t;
       [-1,1].forEach(s=>{const v=Wv(c[0]+rr*Math.sin(a)+s*hw*Math.cos(a),c[1]+rr*Math.cos(a)-s*hw*Math.sin(a),o.e1);pos.push(v.x,y,v.z);uv.push((s+1)/2*Math.max(1,hw*S),(1-t)*2);});if(i<N){const k=i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2);}}
@@ -54,8 +54,8 @@ if WH=='adams':
     G=(-480,1600,-1840,480); DK=['#5A534A','#6B6257','#4C463F','#7A7064']
     CL="""
   // Adams Falls (photos): white water squeezed between dark rock walls, dropping in two steep zigzag steps
-  veilFall([652,-1078],[566,-1040],{e0:8478,e1:8434,w0:26,w1:46,nr:8,lift:0.6,pool:0,seed:4,rock:%s,st:[[-0.1,0.3,0.5,0.6]]});
-  veilFall([560,-1036],[500,-1100],{e0:8432,e1:8396,w0:34,w1:62,nr:8,lift:0.6,pool:44,seed:9,rock:%s,st:[[-0.35,-0.2,0.34,0.3],[0.35,0.4,0.28,0.4]]});
+  veilFall([652,-1078],[566,-1040],{e0:8478,e1:8434,w0:34,w1:56,nr:8,lift:0.8,pool:0,seed:4,rock:%s,st:[[-0.1,0.2,0.7,0.8]]});
+  veilFall([560,-1036],[500,-1100],{e0:8432,e1:8396,w0:46,w1:84,nr:8,lift:0.8,pool:50,seed:9,rock:%s,st:[[-0.35,-0.3,0.42,0.42],[0.45,0.5,0.34,0.46]]});
   {const r=rng(5);for(let i=0;i<30;i++){const t=r(),s=r()<0.5?-1:1,x=650-160*t+s*(6+r()*10),n=-1070-20*t+s*(36+r()*34),q=G(x,n),k=0.5+r()*0.8;const m=part(world,ico,["#6B6257","#857A6B","#5A534A","#978C7B"][i%%4],q.x,q.y+k*0.35,q.z,k*1.2,k*1.1,k,1.04);rot(m,r(),r()*3,r());}}
   // railed overlook with stone steps
   {const q=G(540,-982);part(world,box,"#B9AE9B",q.x,q.y+0.08,q.z,1.5,0.18,1.1,1.04);for(let i=0;i<4;i++)part(world,box,"#8C7A62",q.x-0.6+i*0.4,q.y+0.4,q.z+0.5,0.07,0.6,0.07,0);part(world,box,"#8C7A62",q.x,q.y+0.66,q.z+0.5,1.4,0.07,0.07,0);}
@@ -67,7 +67,7 @@ if WH=='adams':
       ('A2','A','Stone steps','The short loop to the falls splits off here and goes down a few stone steps through the pines.'),
       ('A3','A','Adams Falls','East Inlet squeezes between dark rock walls and drops in steps toward Grand Lake. It’s loudest in early summer, when the snow is melting. It was named for Jay E. Adams, who settled in Grand Lake early on.'),
       ('A4','A','East Inlet','The loop follows the creek back up to the East Inlet Trail. Turn left to go home, or keep going right a little way to a big open meadow where moose sometimes eat.')],
-     [dict(id='A',name='Adams Falls Trail',short='Adams Falls',official=0.6,unit='round trip',route='Out and back with a small loop',time='30–45 min',level='Easy',every=55,desc='A short walk on the East Inlet Trail, then a small loop past the falls. The National Park Service lists 68 feet of climbing. AllTrails lists 0.8 mi for its version, which adds a side trip to the creek.')],
+     [dict(id='A',name='Adams Falls Trail',short='Adams Falls',official=round(R['A']['mi'],1),unit='round trip',route='Out and back',time='30–45 min',level='Easy',every=55,desc='A short walk on the East Inlet Trail, then a small loop past the falls. Distance measured on the map with the whole loop; the National Park Service lists 0.6 mi and AllTrails 0.8 mi.')],
      G,20,1.0,99999,'conifer',[dict(id='ei',**p.creek(['40329515','40275494'],G,minor=False,every=60))],CL,(),
      cone((640,-1078),(480,-1110),520,70,140)+[(640,-1060,90),(540,-985,60)]+along(R,'A',60,44),
      [sp('bcolumbine','Blue columbine','Aquilegia coerulea','#8FA8EA','tube',[6,7,8],'Colorado’s state flower, with blue and white petals and long spurs. Please leave it for the next person.'),
@@ -80,7 +80,7 @@ if WH=='adams':
      ['moose','marmot','squirrel','osprey','swift'],
      {'moose':('Moose','The animal people record here the most, by a lot. They like the wet meadow just past the falls. Stay far back, because they are much faster than they look.'),'marmot':('Yellow-bellied marmot','A chubby brown ground squirrel that lies on warm rocks and whistles when it’s worried.'),'squirrel':('Golden-mantled ground squirrel','Looks like a chipmunk, but there are no stripes on its face. It will beg for your snack. Please don’t.'),'osprey':('Osprey','A fish hawk that hunts over Grand Lake, diving in feet first.'),'swift':('American dipper','A round gray bird that bobs on wet rocks and walks underwater to find insects. Check the rocks near the falls.')},
      dict(h2='A loud little waterfall by Grand Lake',p='Adams Falls is on the west side of Rocky Mountain National Park, just outside the town of Grand Lake, Colorado. The East Inlet Trail was first built in 1913, and the falls are only about a third of a mile in. Click anything on the trail for a quick note.',numbers='Lettered stops belong to the one trail on this map: A3 is the falls.',wild_h='Wildlife by the East Inlet',note='Rocky Mountain National Park (National Park Service). Dogs aren’t allowed on park trails. In some months you need a timed entry reservation for parts of the park, so check the park’s page first. The trail gets very icy in winter, and the rocks by the falls are slippery all year.'+NOTE),
-     {'A':[('Hike to Adams Falls · National Park Service',NP),('Adams Falls Trail · AllTrails',AT+'colorado/adams-falls-trail')]},{'all':-0.9,'A':-0.9},
+     {'A':[('Hike to Adams Falls · National Park Service',NP),('Adams Falls Trail · AllTrails',AT+'colorado/adams-falls-trail')]},{'all':-1.15,'A':-1.15},
      'Adams Falls near Grand Lake, Colorado: the short Rocky Mountain National Park trail as an interactive 3D map with stops, wildlife and wildflowers.')
     ground('adams-falls')
 
@@ -89,7 +89,7 @@ if WH=='glenellis':
     G=(-560,960,-1264,368); c=(300,-580); RK=['#7D7B75','#8C8A83','#6E6C66','#958C7F','#85796A']
     CL=LEDGE+"""
   // Glen Ellis Falls (photos): one tall white ribbon slanting down a smooth chute in a high gray rock wall, getting wider near the bottom, into a round green pool
-"""+LF(c,62,-36,66,dict(e0=1906,e1=1834,nc=13,jit=0.12,taper=0.12,L=[[0,1,1.0,RK,44],[0.28,1,0.9,RK,14],[0.62,1,0.8,RK,14]],st=[[6,7,26,20,-10]],pool=0.46,pf=0.12,pc='#8CC7B4',blocks=12,bs=0.75,bc=RK,moss='#6E8F4E',seed=4))+"""
+"""+LF(c,62,-36,66,dict(e0=1896,e1=1834,nc=15,jit=0.16,taper=0.1,tj=0.9,mf=0.35,L=[[0,1,1.0,RK,26],[0.28,1,0.9,RK,14],[0.62,1,0.8,RK,14]],st=[[6,7,26,20,-10]],pool=0.46,pf=0.12,pc='#8CC7B4',blocks=12,bs=0.75,bc=RK,moss='#6E8F4E',seed=4))+"""
   // stone walls and steps down to the pool
   {const P=[[244,-596],[249,-625],[254,-652],[258,-682],[261,-712]];P.forEach(([x,n],i)=>{const q=G(x,n);part(world,box,"#A9A39A",q.x-0.55,q.y+0.3,q.z,0.22,0.6,1.9,1.04);});}
   // the tunnel under Route 16
@@ -104,7 +104,7 @@ if WH=='glenellis':
       ('A5','A','Glen Ellis Falls','The Ellis River drops 64 feet down one smooth chute into a round green pool. The rocks are always wet from the spray, so hold the railing. Then you get to climb all the steps back up.')],
      [dict(id='A',name='Glen Ellis Falls Trail',short='Glen Ellis Falls',official=0.4,unit='round trip',route='Out and back',time='30 min',level='Easy',every=45,desc='Through a tunnel, along the river, and down a lot of stone steps to the bottom of the waterfall. Back the same way, which means back up the steps.')],
      G,16,1.0,99999,'conifer',[dict(id='el',**p.creek(['262485807'],G,minor=False,every=45))],CL,
-     [CV(c,64,-36,1906,1832),CV((352,-606),46,-60,1860,1832),CV((392,-660),46,-30,1856,1828),CV((402,-740),44,0,1850,1824)],
+     [CV(c,64,-36,1896,1832),CV((352,-606),46,-60,1860,1832),CV((392,-660),46,-30,1856,1828),CV((402,-740),44,0,1850,1824)],
      cone(c,(400,-700),420,78,150)+[(260,-520,70),(230,-470,60)]+along(R,'A',50,40),
      [sp('bunchberry','Canadian bunchberry','Cornus canadensis','#FBFAF2','cup',[5,6],'A tiny dogwood that only grows a few inches tall. The flowers shoot out their pollen super fast, and later there are red berries.',450,[8,9]),
       sp('bluebead','Bluebead lily','Clintonia borealis','#E9D75A','tube',[5,6],'Nodding yellow flowers in spring, then shiny dark blue berries. The berries look amazing but don’t eat them.',450,[8]),
@@ -125,7 +125,7 @@ if WH=='hedgecreek':
     G=(-480,864,-448,896); c=(384,382); RK=['#6F706C','#7F807B','#5F605D','#8B8A82']; CAVE=['#5A4A38','#4C3F31','#6A5640']
     CL=LEDGE+"""
   // Hedge Creek Falls (photo): one thin white column dropping from a notch in a gray basalt overhang, with a deep dark cave behind it that the trail walks through
-"""+LF(c,74,62,84,dict(e0=2598,e1=2545,nc=17,jit=0.05,taper=0.08,L=[[0,0.5,0.62,RK,62],[0.46,1,1.12,CAVE,18]],st=[[0,5,9,5]],pool=0.3,pf=0.26,pc='#9CCFC9',blocks=11,bs=0.6,bc=['#A8A69C','#8F8D84','#BDB9AC'],moss='#6E8F4E',seed=3))+"""
+"""+LF(c,74,62,84,dict(e0=2592,e1=2545,nc=17,jit=0.08,taper=0.1,tj=0.8,mf=0.4,L=[[0,0.5,0.62,RK,62],[0.46,1,1.12,CAVE,18]],st=[[0,5,9,5]],pool=0.3,pf=0.26,pc='#9CCFC9',blocks=11,bs=0.6,bc=['#A8A69C','#8F8D84','#BDB9AC'],moss='#6E8F4E',seed=3))+"""
   // wooden viewing platform over the Sacramento River
   {const q=G(-125,400);part(world,box,"#A9825A",q.x,q.y+0.35,q.z,1.9,0.14,1.7,1.04);[[-0.85,-0.75],[0.85,-0.75],[-0.85,0.75],[0.85,0.75],[-0.85,0],[0,-0.75]].forEach(([a,b])=>part(world,box,"#7E5F40",q.x+a,q.y+0.6,q.z+b,0.09,0.75,0.09,0));part(world,box,"#8C6A47",q.x,q.y+0.95,q.z-0.75,1.8,0.08,0.08,0);part(world,box,"#8C6A47",q.x-0.85,q.y+0.95,q.z,0.08,0.08,1.6,0);}
   // the little pavilion at the top of the ravine
@@ -139,7 +139,7 @@ if WH=='hedgecreek':
       ('A4','A','Sacramento River overlook','The trail follows the creek down to a wooden platform over the Sacramento River. On a clear day you can see Mount Shasta from around here.')],
      [dict(id='A',name='Hedge Creek Falls Trail',short='Hedge Creek Falls',official=round(R['A']['mi'],1),unit='round trip',route='Out and back',time='30–45 min',level='Easy',every=45,desc='Down into a shady ravine, behind the waterfall, and on to a platform above the Sacramento River. The way back is uphill. Distance measured on the map; AllTrails lists 0.5 mi for its version.')],
      G,14,1.0,99999,'conifer',[dict(id='hc',**p.creek(['1525338855','90320056','90249765'],G,minor=False,every=45)),dict(id='sr',**p.creek(['90366393'],G,minor=False,every=60))],CL,
-     [CV(c,78,62,2598,2545),CV((330,372),40,90,2560,2541)],
+     [CV(c,78,62,2592,2545),CV((330,372),40,90,2560,2541)],
      cone(c,(180,360),420,86,120)+[(440,400,90),(-125,400,60),(-2,120,50)]+along(R,'A',45,36),
      [sp('umbrella','Umbrella plant','Darmera peltata','#F3B6CF','dome',[4,5],'Pink flowers come up first, on bare stalks, and then huge round leaves. It grows right in the creek, and people record it here more than any other plant.',160),
       sp('dogwood','Pacific dogwood','Cornus nuttallii','#FCFAF0','cup',[4,5],'A small tree covered in big creamy white flowers in spring. In fall the leaves turn pink and red.'),
@@ -151,7 +151,7 @@ if WH=='hedgecreek':
      ['swift','squirrel','deer','bear','steller'],
      {'swift':('American dipper','The bird people record here the most. It’s round and gray, it bobs up and down on wet rocks, and it walks underwater to find insects.'),'squirrel':('Western gray squirrel','Silver-gray with a huge fluffy tail. It buries acorns and pine seeds all over the ravine.'),'deer':('Mule deer','Big-eared deer that come out early and late in the day.'),'bear':('Black bear','They live in the forest around Dunsmuir. Usually brown, and usually gone before you see them.'),'steller':'A dark blue jay with a black pointy crest. Very loud.'},
      dict(h2='The trail goes behind the waterfall',p='Hedge Creek Falls is in Dunsmuir, California, a railroad town on the Sacramento River south of Mount Shasta. It’s one of the easiest waterfalls to visit from Interstate 5. Northern alligator lizards and rough-skinned newts live in the damp parts, so watch where you step. Click anything on the trail for a quick note.',numbers='Lettered stops belong to the one trail on this map: A3 is the waterfall.',wild_h='Wildlife in the ravine',note='Free. The path is steep in places and slippery near the falls, and there is poison oak next to it. Rocks can fall from the overhang, so don’t stay under it too long. Please don’t walk on the railroad tracks by the river, it’s dangerous and not allowed.'+NOTE),
-     {'A':[('Hedge Creek Falls · Mount Shasta Trail Association','https://mountshastatrailassociation.org/trails/hedge-creek-falls/'),('Hedge Creek Falls · Discover Siskiyou','https://discoversiskiyou.com/activities/hedge-creek-falls'),('Hedge Creek Falls · AllTrails',AT+'california/hedge-creek-falls--4')]},{'all':-0.75,'A':-0.75},
+     {'A':[('Hedge Creek Falls · Mount Shasta Trail Association','https://mountshastatrailassociation.org/trails/hedge-creek-falls/'),('Hedge Creek Falls · Discover Siskiyou','https://discoversiskiyou.com/activities/hedge-creek-falls'),('Hedge Creek Falls · AllTrails',AT+'california/hedge-creek-falls--4')]},{'all':-0.95,'A':-0.95},
      'Hedge Creek Falls in Dunsmuir, California: the short trail behind a 35-foot waterfall as an interactive 3D map with stops, wildlife and wildflowers.')
     ground('hedge-creek-falls')
 
@@ -160,7 +160,7 @@ if WH=='battlecreek':
     G=(-800,3120,-880,2640); c=(2176,1586); TN=['#C9B48E','#B39C76','#D6C4A1','#A58F6B']; T2=['#9C8560','#B09870','#8A7553']
     CL=LEDGE+"""
   // Battle Creek Falls (photos): two thin white strands side by side, falling over stacked tan limestone ledges that stick out like shelves, onto broken rock
-"""+LF(c,112,86,78,dict(e0=5752,e1=5640,nc=13,jit=0.07,taper=0.1,L=[[0,0.13,0.78,TN,70],[0.11,0.26,0.86,T2,56],[0.24,0.36,0.8,TN,66],[0.34,0.52,0.9,T2,50],[0.5,0.62,0.85,TN,56],[0.6,1,0.95,T2,50]],st=[[-13,13,24,12,-2],[13,10,17,10,3]],pool=0.26,pf=0.3,pc='#B9DDE0',blocks=22,bs=0.55,bc=['#A9997E','#8F8168','#BFB094'],moss='#8FA25C',seed=6))+"""
+"""+LF(c,112,86,78,dict(e0=5738,e1=5640,nc=15,tj=0.5,mf=0.45,jit=0.07,taper=0.1,L=[[0,0.13,0.78,TN,70],[0.11,0.26,0.86,T2,56],[0.24,0.36,0.8,TN,66],[0.34,0.52,0.9,T2,50],[0.5,0.62,0.85,TN,56],[0.6,1,0.95,T2,50]],st=[[-13,13,24,12,-2],[13,10,17,10,3]],pool=0.26,pf=0.3,pc='#B9DDE0',blocks=16,bs=0.42,bc=['#A9997E','#8F8168','#BFB094'],moss='#8FA25C',seed=6))+"""
   // small spillway by the trail
   {const q=G(1278,1283);part(world,box,"#A9A39A",q.x,q.y+0.3,q.z,1.3,0.7,0.35,1.04);part(world,box,"#CFEAEF",q.x,q.y+0.34,q.z+0.22,0.5,0.6,0.06,0);}
 """
@@ -172,7 +172,7 @@ if WH=='battlecreek':
       ('A4','A','Battle Creek Falls','Two thin waterfalls, about 50 feet tall, fall over shelves of limestone. A short, steep side path goes down to the bottom. If you stay on the main trail you end up above the falls, so keep little kids away from the edge.')],
      [dict(id='A',name='Battle Creek Falls Trail',short='Battle Creek Falls',official=round(R['A']['mi'],1),unit='round trip',route='Out and back',time='45 min–1.5 hr',level='Moderate',every=85,desc='Up a wide gravel path into the canyon, over a bridge, then down a short steep side path to the bottom of the falls. Not much shade. Distance measured on the map to the falls and back; AllTrails lists 4.2 mi for its version, which keeps climbing the canyon.')],
      G,40,1.0,99999,'desert',[dict(id='bc',**p.creek(['80453467'],G,minor=False,every=90))],CL,
-     [CV(c,116,86,5752,5640),CV((2080,1590),90,90,5660,5606)],
+     [CV(c,116,86,5738,5640),CV((2080,1590),90,90,5660,5606)],
      cone(c,(2050,1590),900,170,260)+[(1278,1260,90)]+along(R,'A',90,62),
      [sp('firecracker','Firecracker penstemon','Penstemon eatonii','#E2412B','tube',[5,6],'Bright red tubes all the way up the stem. Hummingbirds love it, and people record it here more than any other wildflower.'),
       sp('cliffrose','Stansbury’s cliffrose','Purshia stansburyana','#FBF1D2','cup',[5,6],'A scruffy desert shrub with creamy flowers that smell amazing.'),
@@ -196,9 +196,9 @@ if WH=='noccalula':
     G=(-5200,1000,-5200,1000); c=(-196,-300); RK=['#A88F6A','#94795A','#B9A27C','#7D6A50']; DK=['#4E4234','#5B4C3B','#43392D']
     CL=LEDGE+"""
   // Noccalula Falls (photos): a thin white curtain dropping 90 feet off a wide sandstone roof, with a huge dark cave behind it and a round green pool below
-"""+LF(c,250,56,82,dict(e0=640,e1=520,nc=21,jit=0.03,taper=0.0,L=[[0,0.2,0.66,RK,170],[0.18,0.36,0.74,['#94795A','#83694C'],140],[0.34,1,1.0,DK,70]],st=[[-3,34,44,22,0],[10,10,12,16,0]],pool=0.46,pf=0.25,pc='#8CC3A8',blocks=24,bs=0.5,bc=['#8F8676','#A79C8A','#766E61'],moss='#7FA05A',seed=8))+"""
+"""+LF(c,215,56,80,dict(e0=622,e1=520,nc=21,jit=0.04,taper=0.0,tj=0.35,mf=0.6,L=[[0,0.2,0.74,RK,120],[0.18,0.36,0.82,['#94795A','#83694C'],90],[0.34,1,1.02,DK,46]],st=[[-3,40,50,20,0],[13,12,14,14,0]],pool=0.5,pf=0.25,pc='#8CC3A8',blocks=24,bs=0.5,bc=['#8F8676','#A79C8A','#766E61'],moss='#7FA05A',seed=8))+"""
   // bronze statue of Noccalula on her sandstone boulder at the edge of the falls (made 1969, nine feet tall, drawn much bigger)
-  {const q=G(-28,-401);const g=new THREE.Group();g.position.copy(q);g.rotation.y=-0.6;world.add(g);const BZ="#5F8C7A",B2="#4F7868";
+  {const q=G(-28,-401);const g=new THREE.Group();g.position.copy(q);g.rotation.y=-0.6;g.scale.set(1.7,1.7,1.7);world.add(g);const BZ="#5F8C7A",B2="#4F7868";
    const a=part(g,ico,"#B5793F",0,0.45,0,1.25,0.6,0.95,1.04);rot(a,0,0.5,0.05);part(g,ico,"#C98E52",0.1,0.85,0,0.95,0.3,0.75,1.04);
    const sk=part(g,new THREE.CylinderGeometry(0.16,0.34,1.1,8),BZ,-0.1,1.6,0,1,1,1,1.06);rot(sk,0,0,-0.22);const tr=part(g,new THREE.CylinderGeometry(0.19,0.17,0.75,8),BZ,0.1,2.4,0,1,1,1,1.06);rot(tr,0,0,-0.12);
    part(g,new THREE.SphereGeometry(0.19,10,8),B2,0.22,2.98,0,1,1.1,1,1.06);[-1,1].forEach(s=>{const m=part(g,cyl,B2,0.36,2.5,0.14*s,0.06,0.62,0.06,1.05);rot(m,0.25*s,0,-0.9);});const f=part(g,box,B2,0.06,3.3,0,0.07,0.42,0.03,0);rot(f,0,0,0.5);}
@@ -216,8 +216,8 @@ if WH=='noccalula':
      [dict(id='A',name='Noccalula Falls and Gorge Loop',short='Gorge Loop',official=round(R['A']['mi'],1),unit='loop',route='Loop',time='1–1.5 hr',level='Moderate',every=110,desc='Along the rim on the Black Creek Trail, down into the gorge, behind the waterfall, across a suspension bridge and back. Distance measured on the map; AllTrails lists 2.2 mi for its version.'),
       dict(id='B',name='Black Creek Trail to Noccalula Falls',short='Black Creek Trail',official=round(R['B']['mi'],1),unit='round trip',route='Out and back',time='1.5–2 hr',level='Easy',every=130,desc='The gentle way in. A wide crushed-stone path follows Black Creek uphill through the woods to the falls overlook. Back the same way. Distance measured on the map; AllTrails lists 3.7 mi.')],
      G,62,1.5,99999,'east',[dict(id='bk',**p.creek(['281569994'],G,minor=False,every=120)),dict(id='cc',**p.creek(['1051292447'],G,minor=True,every=130))],CL,
-     [CV(c,262,56,640,520)]+[CV(q,r,60,575,e) for q,r,e in (((-420,-470),150,519),((-575,-526),140,518),((-750,-590),130,517),((-921,-658),120,516),((-1070,-700),110,515),((-1253,-775),110,514),((-1479,-827),100,514))],
-     cone(c,(-575,-526),1500,300,230)+[(-28,-401,130),(60,-420,110)]+along(R,'A',150,75)+along(R,'B',170,75),
+     [CV(c,215,56,622,520)]+[CV(q,r,60,575,e) for q,r,e in (((-420,-470),150,519),((-575,-526),140,518),((-750,-590),130,517),((-921,-658),120,516),((-1070,-700),110,515),((-1253,-775),110,514),((-1479,-827),100,514))],
+     cone(c,(-575,-526),1500,300,230)+[(-28,-401,190),(-110,-500,190),(-230,-560,170),(60,-420,150)]+along(R,'A',150,75)+along(R,'B',170,75),
      [sp('oakhydrangea','Oakleaf hydrangea','Hydrangea quercifolia','#FBF6E8','dome',[5,6,7],'Alabama’s state wildflower. Big cones of white flowers that fade to pink, and leaves shaped like an oak’s.'),
       sp('mtlaurel','Mountain laurel','Kalmia latifolia','#F3C3D6','dome',[4,5],'Pink and white cups on shiny bushes. Each flower has little spring-loaded arms that flick pollen at bees.'),
       sp('elforpine','Elf orpine','Sedum smallii','#D9433B','cup',[3,4],'A tiny bright red plant with white stars that only lives on flat bare rock. People record it here more than any other plant.',500),
