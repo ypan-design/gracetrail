@@ -81,12 +81,12 @@ if WH=='mccloud':
     G=(-5000,600,-2300,450); BA=['#4A4744','#57524D','#3F3C3A','#625B54']; MO='#6F8F48'
     CL=KIT2+"""
   // Lower Falls (photos): the river pours through a notch in dark basalt and drops about 15 ft into a deep, round green pool ringed by cliffs
-"""+LF((-4520,-1030),52,338,58,dict(e0=3230,e1=3204,nc=15,jit=0.1,taper=0.1,tj=0.5,mf=0.3,L=[[0,1,1.0,BA,36],[0.3,1,1.08,BA,24,9]],st=[[0,20,28,16,0]],pool=0.78,pf=0.12,pc='#5FA38F',blocks=12,bs=0.7,bc=BA,moss=MO,seed=5))+"""
+"""+LF((-4520,-1030),120,338,58,dict(e0=3262,e1=3200,nc=17,jit=0.1,taper=0.1,tj=0.5,mf=0.3,L=[[0,1,1.0,BA,60],[0.3,1,1.08,BA,40,9]],st=[[0,50,64,30,0]],pool=0.7,pf=0.12,pc='#5FA38F',blocks=6,bs=1.2,bc=BA,moss=MO,seed=5))+"""
   // Middle Falls (photos): a wide white curtain, over 50 ft high and 100 ft across, off a straight wall of dark columnar basalt into a big pool
-"""+LF((-180,-330),92,128,52,dict(e0=3392,e1=3335,nc=23,jit=0.06,taper=0.05,tj=0.3,mf=0.3,L=[[0,1,1.0,BA,40],[0.2,1,1.06,BA,26,13]],st=[[-14,60,70,26,0],[16,44,54,26,0]],pool=0.8,pf=0.14,pc='#5FA38F',blocks=16,bs=0.9,bc=BA,moss=MO,seed=7,mist=0.35))+"""
+"""+LF((-180,-330),210,128,50,dict(e0=3450,e1=3328,nc=27,jit=0.06,taper=0.05,tj=0.3,mf=0.3,L=[[0,1,1.0,BA,70],[0.2,1,1.06,BA,44,13]],st=[[-14,140,160,44,0],[16,100,120,44,0]],pool=0.75,pf=0.14,pc='#5FA38F',blocks=6,bs=1.4,bc=BA,moss=MO,seed=7,mist=0.35))+"""
   // Upper Falls (photos): the river shoots out of a narrow slot in a basalt canyon and drops into a pool
-"""+LF((-120,-1360),56,221,48,dict(e0=3486,e1=3445,nc=15,jit=0.1,taper=0.1,tj=0.5,mf=0.3,L=[[0,1,1.0,BA,34],[0.25,1,1.1,BA,24,9]],st=[[0,12,22,24,0]],pool=0.7,pf=0.12,pc='#5FA38F',blocks=10,bs=0.7,bc=BA,moss=MO,seed=3))+DECK%'deck(0,0,2.2,1.8);deck(-49,-1412,-2.4,1.6);'
-    CVS=[CV((-4520,-1030),56,338,3230,3204),CV((-180,-330),98,128,3392,3335),CV((-120,-1360),60,221,3486,3445),CV((-300,-300),60,110,3337,3330)]
+"""+LF((-120,-1360),130,221,48,dict(e0=3530,e1=3440,nc=17,jit=0.1,taper=0.1,tj=0.5,mf=0.3,L=[[0,1,1.0,BA,60],[0.25,1,1.1,BA,40,9]],st=[[0,34,56,40,0]],pool=0.65,pf=0.12,pc='#5FA38F',blocks=5,bs=1.2,bc=BA,moss=MO,seed=3))+DECK%'deck(0,0,2.2,1.8);deck(-49,-1412,-2.4,1.6);'
+    CVS=[CV((-4520,-1030),126,338,3262,3200),CV((-180,-330),218,128,3450,3328),CV((-120,-1360),136,221,3530,3440),CV((-380,-260),90,110,3330,3324)]
     run('mccloud','mccloud-falls','McCloud Falls','McCloud River Falls near McCloud, California',p,R,
      {'A1':(-4520,-1378,'A'),'A2':(-4569,-1118,'A'),'B1':(-208,-1928,'B'),'B2':(-49,-1412,'B'),'C1':(0,0,'C'),'C2':(-337,-258,'C')},
      [('A1','A','Lower Falls Day Use Area','Nine picnic sites, a vault toilet and drinking water, about half a mile below Fowlers Campground.'),
@@ -95,11 +95,11 @@ if WH=='mccloud':
       ('B2','B','Upper Falls overlook','From the rim you look down into a narrow canyon, where the river shoots out of a slot and falls into a pool.'),
       ('C1','C','Middle Falls overlook','A viewpoint on the cliff right by the parking lot looks across at the widest of the three falls.'),
       ('C2','C','Below Middle Falls','A short switchback and staircase trail drops to the river. The Forest Service says Middle Falls is over 50 feet high and 100 feet across.')],
-     [dict(id='A',name='McCloud Lower Falls',short='Lower Falls',official=0.2,unit='round trip',route='Out and back',time='10–15 min',level='Easy',every=30,desc='A short walk from the day-use area down a few steps to the overlook above the pool. Back the same way.'),
+     [dict(id='A',name='McCloud Lower Falls',short='Lower Falls',official=0.1,unit='round trip',route='Out and back',time='10–15 min',level='Easy',every=30,desc='A short walk from the day-use area down a few steps to the overlook above the pool. Back the same way. Distance measured on the map; AllTrails lists 0.2 mi.'),
       dict(id='B',name='McCloud Upper Falls',short='Upper Falls',official=0.2,unit='round trip',route='Out and back',time='10–15 min',level='Easy',every=30,desc='From the parking lot along the canyon rim to the overlook. Back the same way. Distance measured on the map; AllTrails lists 0.3 mi.'),
       dict(id='C',name='McCloud Middle Falls',short='Middle Falls',official=0.8,unit='round trip',route='Out and back',time='30 min',level='Easy',every=40,desc='From the overlook by the parking lot down the switchbacks and stairs to the river below the falls. Back the same way.')],
      G,26,1.5,99999,'conifer',[dict(id='mr',**p.creek(['90375046'],G,minor=False,every=60))],CL,CVS,
-     [(-4520,-1030,90),(-180,-330,140),(-120,-1360,90),(0,0,40),(-49,-1412,40)]+along(R,'A',40,30)+along(R,'B',40,30)+along(R,'C',40,30),
+     [(-4520,-1030,200),(-180,-330,300),(-120,-1360,200),(0,0,40),(-49,-1412,40)]+along(R,'A',40,30)+along(R,'B',40,30)+along(R,'C',40,30),
      [sp('umbrella','Umbrella plant','Darmera peltata','#E7A1C4','dome',[4,5],'People record it here more than any other plant. Pink flower balls come up on bare stalks among the river rocks before the giant round leaves open.',250),
       sp('dogwood','Pacific dogwood','Cornus nuttallii','#FBFAF2','cup',[5,6],'A small tree under the pines with big white “petals” that are really leaves around a tiny button of flowers.',600),
       sp('wcolumbine','Western columbine','Aquilegia formosa','#D9452E','tube',[5,6,7],'Red and yellow lanterns that hang down. Hummingbirds feed on them.',400),
@@ -112,7 +112,7 @@ if WH=='mccloud':
      dict(h2='Three waterfalls on the McCloud River',p='The McCloud River Falls are in the Shasta-Trinity National Forest, about five miles east of McCloud, California, on the south side of Mount Shasta. Within a couple of miles the river drops over three ledges of dark lava rock: Lower, Middle and Upper Falls. The Forest Service says they range from 15 to 50 feet high. Click anything on the trail for a quick note.',numbers='Lettered stops belong to one trail each: A2 is Lower Falls, B2 Upper Falls and C2 the bottom of Middle Falls.',wild_h='Wildlife along the McCloud River',note='The falls are in the Shasta-Trinity National Forest. The McCloud River Trail also links all three falls, about three miles round trip from Fowlers Campground. Dispersed camping is not allowed along the falls.'+NOTE),
      {'A':[('Lower Falls Picnic Area · USDA Forest Service','https://fs.usda.gov/r05/shasta-trinity/recreation/lower-falls-picnic-area'),('McCloud Lower Falls · AllTrails',AT+'california/mccloud-lower-falls-short-hike')],'B':[('Upper McCloud River Loop · USDA Forest Service','https://www.fs.usda.gov/r05/shasta-trinity/recreation/upper-mccloud-river-loop'),('McCloud Upper Falls · AllTrails',AT+'california/mccloud-upper-falls-short-hike')],'C':[('McCloud River Trail · USDA Forest Service (PDF)','https://www.fs.usda.gov/media/134654'),('McCloud Middle Falls · AllTrails',AT+'california/mccloud-middle-falls-short-hike')]},{'all':-2.23,'A':0.38,'B':2.43,'C':-2.23},
      'McCloud Falls near McCloud, California: short walks to the Lower, Middle and Upper Falls of the McCloud River as an interactive 3D map with stops, wildlife and wildflowers.')
-    ground('mccloud-falls'); tune('mccloud-falls',{'A':6.0,'B':6.0,'C':5.0},[[-4520,-1030,90],[-180,-330,140],[-120,-1360,90]])
+    ground('mccloud-falls'); tune('mccloud-falls',{'A':6.0,'B':6.0,'C':5.0},[[-4520,-1030,200],[-180,-330,300],[-120,-1360,200]])
 
 if WH=='feather':
     p=Park('feather',39.6143731,-121.266733)
