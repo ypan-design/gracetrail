@@ -155,9 +155,9 @@ if WH=='hawk':
     bm=p.at_mile(R['B'],1.35)[0]
     CL=KIT2+"""
   // Hawk Falls (photos): Hawk Run slides 25 ft down a steep, tilted slab of brown-gray rock in a white fan, into a pool just above Mud Run; rhododendron all around
-"""+LF(c,95,350,44,dict(e0=1408,e1=1348,nc=17,jit=0.1,taper=0.2,tj=0.5,mf=0.5,L=[[0,1,1.0,SL,46],[0.3,1,1.12,SL,32,9]],st=[[-4,22,56,50,10]],pool=0.6,pf=0.15,pc='#7FA9A0',blocks=0,bs=0.5,bc=SL,moss='#5F7F3C',seed=4))+"""
+"""+LF(c,150,350,50,dict(e0=1440,e1=1346,nc=21,jit=0.1,taper=0.25,tj=0.5,mf=0.5,L=[[0,1,1.0,SL,64],[0.3,1,1.12,SL,44,11]],st=[[-4,40,90,80,10]],pool=0.6,pf=0.15,pc='#7FA9A0',blocks=0,bs=0.5,bc=SL,moss='#5F7F3C',seed=4))+"""
 """
-    CVS=[CV(c,100,350,1408,1348),CV((140,-1800),50,320,1350,1344)]
+    CVS=[CV(c,156,350,1440,1346),CV((140,-1800),50,320,1350,1344)]
     run('hawk','hickory-run-hawk-falls','Hawk Falls','Hawk Falls in Hickory Run State Park, near White Haven, Pennsylvania',p,R,
      {'1':(0,0,'AB'),'2':(136,-1120,'AB'),'3':(165,-1726,'AB'),'B1':(bm[0],bm[1],'B'),'B2':(2658,-1603,'B')},
      [('1','AB','Hawk Falls Trailhead','A parking area on PA 534, just east of the Turnpike’s Northeast Extension.'),
@@ -180,4 +180,4 @@ if WH=='hawk':
      dict(h2='A 25-foot waterfall in the Poconos',p='Hawk Falls is in Hickory Run State Park, near White Haven in the western Pocono Mountains of Pennsylvania. Hawk Run slides down a tilted rock face into a pool just before it joins Mud Run, near the high bridge of the Turnpike’s Northeast Extension. Click anything on the trail for a quick note.',numbers='Plain numbers mark spots both trails share; lettered stops belong to the Orchard Loop.',wild_h='Wildlife in Hickory Run State Park',note='Hickory Run State Park is run by Pennsylvania DCNR. The Hawk Falls Trail is often icy in winter, and swimming is not allowed at the falls.'+NOTE),
      {'A':[('Hiking at Hickory Run State Park · Pennsylvania DCNR','https://www.dcnr.pa.gov/StateParks/FindAPark/HickoryRunStatePark/Pages/Hiking.aspx'),('Hawk Falls Trail · AllTrails',AT+'pennsylvania/hawk-falls-trail--2')],'B':[('Hiking at Hickory Run State Park · Pennsylvania DCNR','https://www.dcnr.pa.gov/StateParks/FindAPark/HickoryRunStatePark/Pages/Hiking.aspx'),('Orchard Loop via Hawk Falls Trail · AllTrails',AT+'pennsylvania/orchard-trail')]},{'all':0.17,'A':0.17,'B':0.17},
      'Hawk Falls near White Haven, Pennsylvania: the Hickory Run State Park trail to a 25-foot waterfall and the Orchard Loop as an interactive 3D map with stops, wildlife and wildflowers.')
-    ground('hickory-run-hawk-falls'); tune('hickory-run-hawk-falls',{'A':5.0,'B':3.0},[[125,-1700,280],[165,-1726,150],[125,-1600,200]])
+    ground('hickory-run-hawk-falls'); tune('hickory-run-hawk-falls',{'A':7.0,'B':3.0},[[125,-1700,280],[165,-1726,150],[125,-1600,200]])
