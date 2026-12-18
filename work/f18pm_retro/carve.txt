@@ -1,0 +1,2 @@
+if(typeof LMFALLS!=="undefined")LMFALLS.forEach(o=>{const L=Math.hypot(o.x0-o.x1,o.n0-o.n1)||1,ux=(o.x0-o.x1)/L,un=(o.n0-o.n1)/L,R=o.R,cxx=o.x0-ux*R*0.9,cnn=o.n0-un*R*0.9;
+  for(let j=0;j<=nn;j++)for(let i=0;i<=nx;i++){const x=C.x0+i*dx,n=C.n0+j*dn,d=Math.hypot(x-cxx,n-cnn);if(d<R*0.92){const t=Math.max(0,(d-R*0.55)/(R*0.37));hv[j*R1+i]=Math.min(hv[j*R1+i],o.e1+4+t*t*(o.e0-o.e1)*0.15);}}});
