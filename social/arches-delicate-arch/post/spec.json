@@ -1,0 +1,128 @@
+{
+ "park": "Arches National Park",
+ "slug": "arches-delicate-arch",
+ "trail": {
+  "letter": "A",
+  "color": "rgb(226, 85, 63)",
+  "name": "Delicate Arch Trail",
+  "difficulty": "Strenuous",
+  "stats": [
+   [
+    "Distance",
+    "3 mi",
+    "round trip"
+   ],
+   [
+    "Climb",
+    "620 ft",
+    "up to 4,852 ft"
+   ],
+   [
+    "Time",
+    "2\u20133 hr",
+    "round trip"
+   ],
+   [
+    "Shade",
+    "None",
+    "bare slickrock"
+   ]
+  ]
+ },
+ "hook": "When does the arch finally appear?",
+ "cover": {
+  "img": "/tmp/gts/arches/photos/c16.jpg",
+  "pos": "center 55%",
+  "credit": "Ken Lund, CC BY-SA 2.0",
+  "sub": "The Delicate Arch Trail, drawn as a 3D map."
+ },
+ "map": {
+  "img": "/tmp/gts/arches/map_overview.png",
+  "pos": "50% 52%",
+  "headline": "One trail, one famous arch.",
+  "body": "I drew the walk from real elevation data, from the old ranch all the way to the arch."
+ },
+ "trailshot": {
+  "img": "/tmp/gts/arches/map_trail.png",
+  "pos": "45% 45%"
+ },
+ "ground": {
+  "headline": "Sand first, then bare slickrock.",
+  "body": "You pass the 1906 Wolfe Ranch cabin and a Ute rock panel before the long climb.",
+  "photos": [
+   {
+    "img": "/tmp/gts/arches/photos/c00.jpg",
+    "credit": "Wolfe Ranch \u00b7 SkybirdForever, CC BY-SA 3.0"
+   },
+   {
+    "img": "/tmp/gts/arches/photos/c03.jpg",
+    "credit": "Ute petroglyphs \u00b7 Greg Willis, CC BY-SA 2.0"
+   }
+  ]
+ },
+ "top": {
+  "img": "/tmp/gts/arches/photos/c06.jpg",
+  "pos": "50% 50%",
+  "stop": "A6",
+  "eyebrow": "Delicate Arch \u00b7 1.57 mi in",
+  "headline": "It stays hidden until the very end.",
+  "credit": "Allisunee, CC BY-SA 3.0"
+ },
+ "animals": {
+  "headline": "Your neighbors on the trail",
+  "note": "Real hikers took these near the trail and shared them on iNaturalist (CC0 / CC BY).",
+  "list": [
+   {
+    "img": "/tmp/gts/arches/photos/c25.jpg",
+    "name": "Hopi chipmunk",
+    "credit": "mattmsa \u00b7 Oct 2025",
+    "pos": "50% 40%"
+   },
+   {
+    "img": "/tmp/gts/arches/photos/c30.jpg",
+    "name": "Long-nosed leopard lizard",
+    "credit": "Devin Kellar \u00b7 May 2024",
+    "pos": "50% 50%"
+   },
+   {
+    "img": "/tmp/gts/arches/photos/c32.jpg",
+    "name": "Black-throated sparrow",
+    "credit": "Kat B \u00b7 May 2024",
+    "pos": "50% 40%"
+   },
+   {
+    "img": "/tmp/gts/arches/photos/c19.jpg",
+    "name": "Common raven",
+    "credit": "d33j \u00b7 Jun 2023",
+    "pos": "50% 50%"
+   }
+  ]
+ },
+ "checklist": [
+  [
+   "Start",
+   "Wolfe Ranch trailhead, Delicate Arch Road"
+  ],
+  [
+   "Distance",
+   "3 mi round trip, 620 ft up"
+  ],
+  [
+   "Sun",
+   "No shade, and no drinking water at the trailhead"
+  ],
+  [
+   "Watch for",
+   "A cliff ledge near the end; follow the cairns"
+  ],
+  [
+   "Animals",
+   "Give them room, and don\u2019t climb on the arch"
+  ]
+ ],
+ "cta": {
+  "headline": "Walk it in 3D before you walk it for real.",
+  "body": "Every stop, every climb, and the animals people see along the way. Free, no sign-up.",
+  "mascot": "/tmp/gts/kitten.webp"
+ }
+}
