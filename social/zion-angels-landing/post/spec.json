@@ -1,0 +1,128 @@
+{
+ "park": "Zion National Park",
+ "slug": "zion-angels-landing",
+ "trail": {
+  "letter": "B",
+  "color": "rgb(227, 154, 33)",
+  "name": "Angels Landing",
+  "difficulty": "Strenuous",
+  "stats": [
+   [
+    "Distance",
+    "5.4 mi",
+    "out and back"
+   ],
+   [
+    "Climb",
+    "1,490 ft",
+    "up to 5,787 ft"
+   ],
+   [
+    "Time",
+    "4 hr",
+    "round trip"
+   ],
+   [
+    "Route",
+    "Chains",
+    "last half mile"
+   ]
+  ]
+ },
+ "hook": "Would you hold the chains?",
+ "cover": {
+  "img": "/tmp/gts/zal/p2/c05.jpg",
+  "pos": "center 45%",
+  "credit": "Zion National Park (NPS), public domain",
+  "sub": "The Angels Landing trail, drawn as a 3D map."
+ },
+ "map": {
+  "img": "/tmp/gts/zal/map_overview.png",
+  "pos": "50% 52%",
+  "headline": "Three trails from the Grotto.",
+  "body": "I drew them from real elevation data, with the river at the bottom of the canyon."
+ },
+ "trailshot": {
+  "img": "/tmp/gts/zal/map_trail.png",
+  "pos": "50% 45%"
+ },
+ "ground": {
+  "headline": "Switchbacks first, then a narrow fin.",
+  "body": "Walter\u2019s Wiggles lead up to Scout Lookout, where the chains begin.",
+  "photos": [
+   {
+    "img": "/tmp/gts/zal/p2/c01.jpg",
+    "credit": "Scout Lookout \u00b7 Alex Proimos, CC BY 2.0"
+   },
+   {
+    "img": "/tmp/gts/zal/p2/c20.jpg",
+    "credit": "The ridge \u00b7 Pavel \u0160pindler, CC BY 3.0"
+   }
+  ]
+ },
+ "top": {
+  "img": "/tmp/gts/zal/p2/c03.jpg",
+  "pos": "50% 50%",
+  "stop": "B2",
+  "eyebrow": "Angels Landing summit \u00b7 2.3 mi in",
+  "headline": "About 1,500 ft above the river.",
+  "credit": "Gauravbharadwajm, CC BY-SA 4.0"
+ },
+ "animals": {
+  "headline": "Your neighbors on the trail",
+  "note": "Real hikers took these near Angels Landing and shared them on iNaturalist (CC BY / CC BY-SA).",
+  "list": [
+   {
+    "img": "/tmp/gts/zal/p2/c40.jpg",
+    "name": "California condor",
+    "credit": "Shawn O'Donnell \u00b7 Apr 2015",
+    "pos": "50% 50%"
+   },
+   {
+    "img": "/tmp/gts/zal/p2/c30.jpg",
+    "name": "Rock squirrel",
+    "credit": "Mila C. \u00b7 Jul 2023",
+    "pos": "50% 50%"
+   },
+   {
+    "img": "/tmp/gts/zal/p2/c38.jpg",
+    "name": "Uinta chipmunk",
+    "credit": "Romain Boisseau \u00b7 Sep 2018",
+    "pos": "50% 50%"
+   },
+   {
+    "img": "/tmp/gts/zal/p2/c35.jpg",
+    "name": "Plateau fence lizard",
+    "credit": "Ken D. \u00b7 Sep 2021",
+    "pos": "50% 50%"
+   }
+  ]
+ },
+ "checklist": [
+  [
+   "Start",
+   "The Grotto, shuttle stop 6"
+  ],
+  [
+   "Distance",
+   "5.4 mi out and back, 1,490 ft up"
+  ],
+  [
+   "Permit",
+   "Needed past Scout Lookout"
+  ],
+  [
+   "Watch for",
+   "Long drop-offs along the chains"
+  ],
+  [
+   "Animals",
+   "Give them room, and don\u2019t feed the squirrels"
+  ]
+ ],
+ "cta": {
+  "headline": "Walk it in 3D before you walk it for real.",
+  "body": "Every stop, every climb, and the animals people see along the way. Free, no sign-up.",
+  "mascot": "/tmp/gts/kitten.webp"
+ }
+}
