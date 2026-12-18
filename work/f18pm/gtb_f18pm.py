@@ -155,7 +155,7 @@ if WH=='hawk':
     bm=p.at_mile(R['B'],1.35)[0]
     CL=KIT2+"""
   // Hawk Falls (photos): Hawk Run slides 25 ft down a steep, tilted slab of brown-gray rock in a white fan, into a pool just above Mud Run; rhododendron all around
-"""+LF(c,95,350,44,dict(e0=1408,e1=1348,nc=17,jit=0.1,taper=0.2,tj=0.5,mf=0.5,L=[[0,1,1.0,SL,46],[0.3,1,1.12,SL,32,9]],st=[[-4,22,56,50,10]],pool=0.6,pf=0.15,pc='#7FA9A0',blocks=6,bs=0.9,bc=SL,moss='#5F7F3C',seed=4))+"""
+"""+LF(c,95,350,44,dict(e0=1408,e1=1348,nc=17,jit=0.1,taper=0.2,tj=0.5,mf=0.5,L=[[0,1,1.0,SL,46],[0.3,1,1.12,SL,32,9]],st=[[-4,22,56,50,10]],pool=0.6,pf=0.15,pc='#7FA9A0',blocks=0,bs=0.5,bc=SL,moss='#5F7F3C',seed=4))+"""
 """
     CVS=[CV(c,100,350,1408,1348),CV((140,-1800),50,320,1350,1344)]
     run('hawk','hickory-run-hawk-falls','Hawk Falls','Hawk Falls in Hickory Run State Park, near White Haven, Pennsylvania',p,R,
@@ -168,7 +168,7 @@ if WH=='hawk':
      [dict(id='A',name='Hawk Falls Trail',short='Hawk Falls',official=1.2,unit='round trip',route='Out and back',time='30–45 min',level='Easy',every=50,desc='Across Hawk Run and down through the rhododendron to the bottom of the falls. Back the same way.'),
       dict(id='B',name='Orchard Loop via Hawk Falls Trail',short='Orchard Loop',official=3.1,unit='loop',route='Loop',time='1.5–2 hr',level='Moderate',every=80,desc='Down to Hawk Falls, then upstream along Mud Run, around the Orchard Trail loop on the hill, and back to the start.')],
      G,28,1.5,99999,'mixed',[dict(id='mr',**p.creek(['61386967'],G,minor=False,every=60)),dict(id='hr',**p.creek(['56298307','1535702838','1436856623'],G,minor=True,every=50))],CL,CVS,
-     cone(c,(165,-1726),160,160,70)+[(165,-1726,60),(136,-1120,40)]+along(R,'A',50,30)+along(R,'B',70,36),
+     cone(c,(165,-1726),200,260,150)+[(165,-1726,150),(125,-1600,200),(136,-1120,40)]+along(R,'A',50,30)+along(R,'B',70,36),
      [sp('rhododendron','Great rhododendron','Rhododendron maximum','#F7E6EC','dome',[6,7],'People record it here more than any other plant. It makes the tunnel the trail walks through, with balls of pale pink flowers in early summer.',400),
       sp('teaberry','Eastern teaberry','Gaultheria procumbens','#FBF6EE','cup',[7,8],'A low evergreen with shiny leaves that smell like wintergreen when you crush them. White bells in summer, red berries later.',500,[10,11]),
       sp('starflower','Northern starflower','Lysimachia borealis','#FBFBF6','star',[5,6],'One tiny white star of a flower above a ring of pointed leaves.',500),
@@ -180,4 +180,4 @@ if WH=='hawk':
      dict(h2='A 25-foot waterfall in the Poconos',p='Hawk Falls is in Hickory Run State Park, near White Haven in the western Pocono Mountains of Pennsylvania. Hawk Run slides down a tilted rock face into a pool just before it joins Mud Run, near the high bridge of the Turnpike’s Northeast Extension. Click anything on the trail for a quick note.',numbers='Plain numbers mark spots both trails share; lettered stops belong to the Orchard Loop.',wild_h='Wildlife in Hickory Run State Park',note='Hickory Run State Park is run by Pennsylvania DCNR. The Hawk Falls Trail is often icy in winter, and swimming is not allowed at the falls.'+NOTE),
      {'A':[('Hiking at Hickory Run State Park · Pennsylvania DCNR','https://www.dcnr.pa.gov/StateParks/FindAPark/HickoryRunStatePark/Pages/Hiking.aspx'),('Hawk Falls Trail · AllTrails',AT+'pennsylvania/hawk-falls-trail--2')],'B':[('Hiking at Hickory Run State Park · Pennsylvania DCNR','https://www.dcnr.pa.gov/StateParks/FindAPark/HickoryRunStatePark/Pages/Hiking.aspx'),('Orchard Loop via Hawk Falls Trail · AllTrails',AT+'pennsylvania/orchard-trail')]},{'all':0.17,'A':0.17,'B':0.17},
      'Hawk Falls near White Haven, Pennsylvania: the Hickory Run State Park trail to a 25-foot waterfall and the Orchard Loop as an interactive 3D map with stops, wildlife and wildflowers.')
-    ground('hickory-run-hawk-falls'); tune('hickory-run-hawk-falls',{'A':5.0,'B':3.0},[[125,-1700,170],[165,-1726,60]])
+    ground('hickory-run-hawk-falls'); tune('hickory-run-hawk-falls',{'A':5.0,'B':3.0},[[125,-1700,280],[165,-1726,150],[125,-1600,200]])
