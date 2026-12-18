@@ -81,11 +81,11 @@ if WH=='mccloud':
     G=(-5000,600,-2300,450); BA=['#4A4744','#57524D','#3F3C3A','#625B54']; MO='#6F8F48'
     CL=KIT2+"""
   // Lower Falls (photos): the river pours through a notch in dark basalt and drops about 15 ft into a deep, round green pool ringed by cliffs
-"""+LF((-4520,-1030),120,338,58,dict(e0=3262,e1=3200,nc=17,jit=0.1,taper=0.1,tj=0.5,mf=0.3,L=[[0,1,1.0,BA,60],[0.3,1,1.08,BA,40,9]],st=[[0,50,64,30,0]],pool=0.7,pf=0.12,pc='#5FA38F',blocks=6,bs=1.2,bc=BA,moss=MO,seed=5))+"""
+"""+LF((-4520,-1030),120,338,58,dict(e0=3262,e1=3200,nc=17,jit=0.1,taper=0.1,tj=0.5,mf=0.3,L=[[0,1,1.0,BA,60],[0.3,1,1.08,BA,40,9]],st=[[0,50,64,30,0]],pool=0.7,pf=0.12,pc='#5FA38F',blocks=3,bs=0.5,bc=BA,moss=MO,seed=5))+"""
   // Middle Falls (photos): a wide white curtain, over 50 ft high and 100 ft across, off a straight wall of dark columnar basalt into a big pool
-"""+LF((-180,-330),210,128,50,dict(e0=3450,e1=3328,nc=27,jit=0.06,taper=0.05,tj=0.3,mf=0.3,L=[[0,1,1.0,BA,70],[0.2,1,1.06,BA,44,13]],st=[[-14,140,160,44,0],[16,100,120,44,0]],pool=0.75,pf=0.14,pc='#5FA38F',blocks=6,bs=1.4,bc=BA,moss=MO,seed=7,mist=0.35))+"""
+"""+LF((-180,-330),210,128,50,dict(e0=3450,e1=3328,nc=27,jit=0.06,taper=0.05,tj=0.3,mf=0.3,L=[[0,1,1.0,BA,70],[0.2,1,1.06,BA,44,13]],st=[[-14,140,160,44,0],[16,100,120,44,0]],pool=0.75,pf=0.14,pc='#5FA38F',blocks=3,bs=0.5,bc=BA,moss=MO,seed=7,mist=0.35))+"""
   // Upper Falls (photos): the river shoots out of a narrow slot in a basalt canyon and drops into a pool
-"""+LF((-120,-1360),130,221,48,dict(e0=3530,e1=3440,nc=17,jit=0.1,taper=0.1,tj=0.5,mf=0.3,L=[[0,1,1.0,BA,60],[0.25,1,1.1,BA,40,9]],st=[[0,34,56,40,0]],pool=0.65,pf=0.12,pc='#5FA38F',blocks=5,bs=1.2,bc=BA,moss=MO,seed=3))+DECK%'deck(0,0,2.2,1.8);deck(-49,-1412,-2.4,1.6);'
+"""+LF((-120,-1360),130,221,48,dict(e0=3530,e1=3440,nc=17,jit=0.1,taper=0.1,tj=0.5,mf=0.3,L=[[0,1,1.0,BA,60],[0.25,1,1.1,BA,40,9]],st=[[0,34,56,40,0]],pool=0.65,pf=0.12,pc='#5FA38F',blocks=3,bs=0.5,bc=BA,moss=MO,seed=3))+DECK%'deck(0,0,2.2,1.8);deck(-49,-1412,-2.4,1.6);'
     CVS=[CV((-4520,-1030),126,338,3262,3200),CV((-180,-330),218,128,3450,3328),CV((-120,-1360),136,221,3530,3440),CV((-380,-260),90,110,3330,3324)]
     run('mccloud','mccloud-falls','McCloud Falls','McCloud River Falls near McCloud, California',p,R,
      {'A1':(-4520,-1378,'A'),'A2':(-4569,-1118,'A'),'B1':(-208,-1928,'B'),'B2':(-49,-1412,'B'),'C1':(0,0,'C'),'C2':(-337,-258,'C')},
