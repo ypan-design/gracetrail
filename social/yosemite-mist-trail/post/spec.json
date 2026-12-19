@@ -32,7 +32,7 @@
  "hook": "How wet do you get here?",
  "cover": {
   "img": "/tmp/gts/ymt/p2/big00.jpg",
-  "pos": "center 55%",
+  "pos": "75% 70%",
   "credit": "Fabio Achilli, CC BY 2.0",
   "sub": "The Mist Trail to Vernal and Nevada Falls, drawn as a 3D map."
  },
@@ -62,7 +62,7 @@
  },
  "top": {
   "img": "/tmp/gts/ymt/p2/big13.jpg",
-  "pos": "50% 50%",
+  "pos": "80% 60%",
   "stop": "B5",
   "eyebrow": "Top of Nevada Fall · 2.8 mi in",
   "headline": "594 feet, right beside Liberty Cap.",
