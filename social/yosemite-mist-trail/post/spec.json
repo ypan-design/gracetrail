@@ -1,0 +1,128 @@
+{
+ "park": "Yosemite National Park",
+ "slug": "yosemite-mist-trail",
+ "trail": {
+  "letter": "B",
+  "color": "rgb(227, 154, 33)",
+  "name": "Vernal and Nevada Falls Loop",
+  "difficulty": "Strenuous",
+  "stats": [
+   [
+    "Distance",
+    "6.1 mi",
+    "loop"
+   ],
+   [
+    "Climb",
+    "2,050 ft",
+    "up to 6,033 ft"
+   ],
+   [
+    "Time",
+    "5–6 hr",
+    "round trip"
+   ],
+   [
+    "Route",
+    "Mist Trail",
+    "up, JMT down"
+   ]
+  ]
+ },
+ "hook": "How wet do you get here?",
+ "cover": {
+  "img": "/tmp/gts/ymt/p2/big00.jpg",
+  "pos": "center 55%",
+  "credit": "Fabio Achilli, CC BY 2.0",
+  "sub": "The Mist Trail to Vernal and Nevada Falls, drawn as a 3D map."
+ },
+ "map": {
+  "img": "/tmp/gts/ymt/map_overview.png",
+  "pos": "50% 52%",
+  "headline": "Three trails from Happy Isles.",
+  "body": "I drew them from real elevation data, following the Merced River up to Half Dome."
+ },
+ "trailshot": {
+  "img": "/tmp/gts/ymt/map_trail.png",
+  "pos": "50% 45%"
+ },
+ "ground": {
+  "headline": "Two waterfalls, one after the other.",
+  "body": "More than 600 granite steps beside Vernal Fall, then Emerald Pool above it.",
+  "photos": [
+   {
+    "img": "/tmp/gts/ymt/p2/big08.jpg",
+    "credit": "Vernal Fall · Alexander Migl, CC BY-SA 4.0"
+   },
+   {
+    "img": "/tmp/gts/ymt/p2/big17.jpg",
+    "credit": "Emerald Pool · Pavel Špindler, CC BY 3.0"
+   }
+  ]
+ },
+ "top": {
+  "img": "/tmp/gts/ymt/p2/big13.jpg",
+  "pos": "50% 50%",
+  "stop": "B5",
+  "eyebrow": "Top of Nevada Fall · 2.8 mi in",
+  "headline": "594 feet, right beside Liberty Cap.",
+  "credit": "Iphotos, CC BY-SA 4.0"
+ },
+ "animals": {
+  "headline": "Your neighbors on the trail",
+  "note": "Real visitors took these in Yosemite, near the Mist Trail, and shared them on iNaturalist (CC0 / CC BY).",
+  "list": [
+   {
+    "img": "/tmp/gts/ymt/photos/c19.jpg",
+    "name": "Steller's jay",
+    "credit": "Zoltán Stekkelpak · May 2010",
+    "pos": "50% 50%"
+   },
+   {
+    "img": "/tmp/gts/ymt/photos/c20.jpg",
+    "name": "California ground squirrel",
+    "credit": "Irene · Jul 2025",
+    "pos": "50% 50%"
+   },
+   {
+    "img": "/tmp/gts/ymt/photos/c22.jpg",
+    "name": "Mule deer",
+    "credit": "Christoph Moning · Aug 2012",
+    "pos": "50% 40%"
+   },
+   {
+    "img": "/tmp/gts/ymt/photos/c26.jpg",
+    "name": "Western fence lizard",
+    "credit": "velodrome · Jun 2021",
+    "pos": "50% 50%"
+   }
+  ]
+ },
+ "checklist": [
+  [
+   "Start",
+   "Happy Isles, by shuttle or on foot"
+  ],
+  [
+   "Distance",
+   "6.1 mi loop, 2,050 ft up"
+  ],
+  [
+   "Water",
+   "Last tap at the footbridge"
+  ],
+  [
+   "Watch for",
+   "Slick wet steps; no swimming above the falls"
+  ],
+  [
+   "Animals",
+   "Give them room, and don’t feed the squirrels"
+  ]
+ ],
+ "cta": {
+  "headline": "Walk it in 3D before you walk it for real.",
+  "body": "Every stop, every climb, and the animals people see along the way. Free, no sign-up.",
+  "mascot": "/tmp/gts/kitten.webp"
+ }
+}
