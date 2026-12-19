@@ -1,0 +1,370 @@
+{
+ "sph": {
+  "mckittrick": {
+   "animal": {
+    "deer": [
+     {
+      "f": "../photos/sp_odocoileushemionus_281972074.jpg",
+      "by": "Kevin Anderson",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/281972074",
+      "t": "Mule Deer"
+     }
+    ],
+    "squirrel": [
+     {
+      "f": "../photos/sp_otospermophilusvariegatus_237733029.jpg",
+      "by": "Kevin Floyd",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/237733029",
+      "t": "Rock Squirrel"
+     }
+    ],
+    "chipmunk": [
+     {
+      "f": "../photos/sp_neotamiascanipes_49919425.jpg",
+      "by": "CK2AZ",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/49919425",
+      "t": "Gray-footed Chipmunk"
+     }
+    ],
+    "woodpecker": [
+     {
+      "f": "../photos/sp_melanerpesformicivorus_125823154.jpg",
+      "by": "John Rosford",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/125823154",
+      "t": "Acorn Woodpecker"
+     }
+    ],
+    "bluebird": [
+     {
+      "f": "../photos/sp_sialiamexicana_335823673.jpg",
+      "by": "Chris (CP) and Pamela (PP) Pipes",
+      "lic": "CC0",
+      "src": "https://www.inaturalist.org/observations/335823673",
+      "t": "Western Bluebird"
+     }
+    ],
+    "snake": [
+     {
+      "f": "../photos/sp_crotalusornatus_232264339.jpg",
+      "by": "Bob Nieman",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/232264339",
+      "t": "Eastern Black-tailed Rattlesnake"
+     }
+    ],
+    "lion": [
+     {
+      "f": "../photos/sp_pumaconcolor_94681545.jpg",
+      "by": "Jeff Bartlett",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/94681545",
+      "t": "North American Mountain Lion"
+     }
+    ]
+   },
+   "flower": {
+    "agave": [
+     {
+      "f": "../photos/sp_agaveparryi_168568081.jpg",
+      "by": "Wendy McCrady",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/168568081",
+      "t": "Parry's agave"
+     }
+    ],
+    "hedgehog": [
+     {
+      "f": "../photos/sp_echinocereuscoccineus_22542515.jpg",
+      "by": "CK2AZ",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/22542515",
+      "t": "hedgehog"
+     }
+    ],
+    "columbine": [
+     {
+      "f": "../photos/sp_aquilegiachrysantha_15279669.jpg",
+      "by": "Alex Abair",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/15279669",
+      "t": "golden columbine"
+     }
+    ],
+    "milkweed": [
+     {
+      "f": "../photos/sp_asclepiastuberosa_130911217.jpg",
+      "by": "Michelle W. \uff08\u937e\u5049\u744b\uff09",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/130911217",
+      "t": "butterfly milkweed"
+     }
+    ],
+    "sage": [
+     {
+      "f": "../photos/sp_salviafarinacea_53739082.jpg",
+      "by": "johnyochum",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/53739082",
+      "t": "Mealy Blue Sage"
+     }
+    ],
+    "apacheplume": [
+     {
+      "f": "../photos/sp_fallugiaparadoxa_368099901.jpg",
+      "by": "Cristhian Mace",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/368099901",
+      "t": "Apache plume"
+     }
+    ]
+   }
+  },
+  "carlsbad": {
+   "animal": {
+    "squirrel": [
+     {
+      "f": "../photos/sp_otospermophilusvariegatus_91551634.jpg",
+      "by": "Jos\u00e9 Francisco Colorado-Dapa",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/91551634",
+      "t": "Rock Squirrel"
+     }
+    ],
+    "deer": [
+     {
+      "f": "../photos/sp_odocoileushemionus_281972074.jpg",
+      "by": "Kevin Anderson",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/281972074",
+      "t": "Mule Deer"
+     }
+    ],
+    "javelina": [
+     {
+      "f": "../photos/sp_pecaritajacu_323940759.jpg",
+      "by": "Clifton Ladd, C.W.B.",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/323940759",
+      "t": "Collared Peccary"
+     }
+    ],
+    "coyote": [
+     {
+      "f": "../photos/sp_canislatrans_56666370.jpg",
+      "by": "Wendy McCrady",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/56666370",
+      "t": "Coyote"
+     }
+    ],
+    "snake": [
+     {
+      "f": "../photos/sp_crotalusatrox_190155336.jpg",
+      "by": "highsinger",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/190155336",
+      "t": "Western Diamond-backed Rattlesnake"
+     }
+    ],
+    "vulture": [
+     {
+      "f": "../photos/sp_cathartesaura_181685227.jpg",
+      "by": "Kevin Floyd",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/181685227",
+      "t": "Turkey Vulture"
+     }
+    ]
+   },
+   "flower": {
+    "mtlaurel": [
+     {
+      "f": "../photos/sp_dermatophyllumsecundiflorum_40555065.jpg",
+      "by": "Nick Block",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/40555065",
+      "t": "Texas mountain laurel"
+     }
+    ],
+    "strawhedgehog": [
+     {
+      "f": "../photos/sp_echinocereusstramineus_275149022.jpg",
+      "by": "Chris (CP) and Pamela (PP) Pipes",
+      "lic": "CC0",
+      "src": "https://www.inaturalist.org/observations/275149022",
+      "t": "strawberry hedgehog cactus"
+     }
+    ],
+    "buckeye": [
+     {
+      "f": "../photos/sp_ungnadiaspeciosa_11412429.jpg",
+      "by": "Alex Abair",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/11412429",
+      "t": "Mexican buckeye"
+     }
+    ],
+    "desertwillow": [
+     {
+      "f": "../photos/sp_chilopsislinearis_181953362.jpg",
+      "by": "Steve Taylor",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/181953362",
+      "t": "desert willow"
+     }
+    ],
+    "dalea": [
+     {
+      "f": "../photos/sp_daleaformosa_10651051.jpg",
+      "by": "Alex Abair",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/10651051",
+      "t": "feather dalea"
+     }
+    ]
+   }
+  }
+ },
+ "pm": {
+  "mckittrick": {
+   "2": {
+    "f": "../photos/pl_mckittrick_2.jpg",
+    "by": "Fredlyfish4",
+    "lic": "CC BY-SA 3.0",
+    "src": "https://commons.wikimedia.org/wiki/File:McKittrick_Canyon_stream.JPG",
+    "t": "McKittrick Canyon stream.JPG"
+   },
+   "5": {
+    "f": "../photos/pl_mckittrick_5.jpg",
+    "by": "Fredlyfish4",
+    "lic": "CC BY-SA 3.0",
+    "src": "https://commons.wikimedia.org/wiki/File:Pratt_Cabin_1.JPG",
+    "t": "Pratt Cabin 1.JPG"
+   },
+   "7": {
+    "f": "../photos/pl_mckittrick_7.jpg",
+    "by": "Fredlyfish4",
+    "lic": "CC BY-SA 3.0",
+    "src": "https://commons.wikimedia.org/wiki/File:Pratt_Cabin_2.JPG",
+    "t": "Pratt Cabin 2.JPG"
+   },
+   "8": {
+    "f": "../photos/pl_mckittrick_8.jpg",
+    "by": "Fredlyfish4",
+    "lic": "CC BY-SA 3.0",
+    "src": "https://commons.wikimedia.org/wiki/File:Pratt_Cabin_3.JPG",
+    "t": "Pratt Cabin 3.JPG"
+   },
+   "17": {
+    "f": "../photos/pl_mckittrick_17.jpg",
+    "by": "Fredlyfish4",
+    "lic": "CC BY-SA 4.0",
+    "src": "https://commons.wikimedia.org/wiki/File:Trail_in_McKittrick_Canyon_-_panoramio.jpg",
+    "t": "Trail in McKittrick Canyon - panoramio.jpg"
+   },
+   "22": {
+    "f": "../photos/pl_mckittrick_22.jpg",
+    "by": "Fredlyfish4",
+    "lic": "CC BY-SA 3.0",
+    "src": "https://commons.wikimedia.org/wiki/File:Hunter_Line_Shack.JPG",
+    "t": "Hunter Line Shack.JPG"
+   },
+   "24": {
+    "f": "../photos/pl_mckittrick_24.jpg",
+    "by": "Fredlyfish4",
+    "lic": "CC BY-SA 3.0",
+    "src": "https://commons.wikimedia.org/wiki/File:Hunter_Line_Shack_sign.JPG",
+    "t": "Hunter Line Shack sign.JPG"
+   },
+   "34": {
+    "f": "../photos/pl_mckittrick_34.jpg",
+    "by": "Fredlyfish4",
+    "lic": "CC BY-SA 3.0",
+    "src": "https://commons.wikimedia.org/wiki/File:The_Grotto_2.JPG",
+    "t": "The Grotto 2.JPG"
+   }
+  },
+  "carlsbad": {
+   "0": {
+    "f": "../photos/pl_carlsbad_0.jpg",
+    "by": "Peter Giesbrecht",
+    "lic": "CC BY-SA 3.0",
+    "src": "https://commons.wikimedia.org/wiki/File:Carlsbad_2004_-_panoramio.jpg",
+    "t": "Carlsbad 2004 - panoramio.jpg"
+   },
+   "1": {
+    "f": "../photos/pl_carlsbad_1.jpg",
+    "by": "JYB Devot",
+    "lic": "CC BY-SA 4.0",
+    "src": "https://commons.wikimedia.org/wiki/File:Carlsbad_Caverns_Entrance_P1011759mod.jpg",
+    "t": "Carlsbad Caverns Entrance P1011759mod.jpg"
+   },
+   "5": {
+    "f": "../photos/pl_carlsbad_5.jpg",
+    "by": "daveynin",
+    "lic": "CC BY 2.0",
+    "src": "https://commons.wikimedia.org/wiki/File:Bat_Flight_Amphitheater_(from_top).jpg",
+    "t": "Bat Flight Amphitheater (from top).jpg"
+   },
+   "10": {
+    "f": "../photos/pl_carlsbad_10.jpg",
+    "by": "InSapphoWeTrust from Los Angeles, California, USA",
+    "lic": "CC BY-SA 2.0",
+    "src": "https://commons.wikimedia.org/wiki/File:Natural_Entrance,_Carlsbad_Caverns_(5527823535).jpg",
+    "t": "Natural Entrance, Carlsbad Caverns (5527823535).jpg"
+   },
+   "11": {
+    "f": "../photos/pl_carlsbad_11.jpg",
+    "by": "Peter Giesbrecht",
+    "lic": "CC BY-SA 3.0",
+    "src": "https://commons.wikimedia.org/wiki/File:Looking_south_-_panoramio.jpg",
+    "t": "Looking south - panoramio.jpg"
+   },
+   "14": {
+    "f": "../photos/pl_carlsbad_14.jpg",
+    "by": "Escobedodora9876",
+    "lic": "CC BY-SA 4.0",
+    "src": "https://commons.wikimedia.org/wiki/File:Carlsbad_Caverns_Entrance,_July_2022.jpg",
+    "t": "Carlsbad Caverns Entrance, July 2022.jpg"
+   },
+   "6": {
+    "f": "../photos/pl_carlsbad_6.jpg",
+    "by": "Ben Soyka",
+    "lic": "CC BY-SA 4.0",
+    "src": "https://commons.wikimedia.org/wiki/File:Dasylirion_leiophyllum_(107977988).jpg",
+    "t": "Dasylirion leiophyllum (107977988).jpg"
+   }
+  }
+ },
+ "spk": {
+  "mckittrick": {
+   "Pratt Cabin": [
+    "5",
+    "7",
+    "8"
+   ],
+   "The Grotto": [
+    "34",
+    "22",
+    "24"
+   ],
+   "Stream crossing": [
+    "2",
+    "17"
+   ]
+  },
+  "carlsbad": {
+   "Natural Entrance and Bat Flight Amphitheater": [
+    "10",
+    "14",
+    "5",
+    "0",
+    "1"
+   ]
+  }
+ }
+}
