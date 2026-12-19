@@ -1,0 +1,125 @@
+{
+ "park": "Silver Falls State Park",
+ "slug": "silver-falls-trail-of-ten-falls",
+ "trail": {
+  "letter": "C",
+  "color": "rgb(110, 74, 168)",
+  "name": "Trail of Ten Falls",
+  "difficulty": "Moderate",
+  "stats": [
+   [
+    "Distance",
+    "7.2 mi",
+    "loop"
+   ],
+   [
+    "Climb",
+    "1,300 ft",
+    "up to 1,528 ft"
+   ],
+   [
+    "Time",
+    "3\u20134 hr",
+    "whole loop"
+   ],
+   [
+    "Route",
+    "Loop",
+    "behind four falls"
+   ]
+  ]
+ },
+ "hook": "What is it like behind a waterfall?",
+ "cover": {
+  "img": "/tmp/gts/silver/photos/c06.jpg",
+  "pos": "30% 50%",
+  "credit": "Little Mountain 5, CC BY-SA 3.0",
+  "sub": "The Trail of Ten Falls, drawn as a 3D map."
+ },
+ "map": {
+  "img": "/tmp/gts/silver/map_overview.png",
+  "pos": "50% 52%",
+  "headline": "Three loops, ten waterfalls.",
+  "body": "I drew Silver Falls from real elevation data, so you can see both creek canyons before you go."
+ },
+ "trailshot": {
+  "img": "/tmp/gts/silver/map_trail.png",
+  "pos": "40% 40%"
+ },
+ "ground": {
+  "headline": "Down one fork, up the other.",
+  "body": "The Canyon Trail follows both forks of Silver Creek, then the Rim Trail brings you back through the forest.",
+  "photos": [
+   {
+    "img": "/tmp/gts/silver/photos/c08.jpg",
+    "credit": "Double Falls \u00b7 Little Mountain 5, CC BY-SA 3.0"
+   },
+   {
+    "img": "/tmp/gts/silver/photos/c10.jpg",
+    "credit": "Lower North Falls \u00b7 Little Mountain 5, CC BY-SA 3.0"
+   }
+  ]
+ },
+ "top": {
+  "img": "/tmp/gts/silver/photos/c15.jpg",
+  "pos": "50% 50%",
+  "stop": "C6",
+  "eyebrow": "North Falls \u00b7 about 1,120 ft",
+  "headline": "The trail walks right through the cavern.",
+  "credit": "Johnny.m76, CC BY 3.0"
+ },
+ "animals": {
+  "headline": "Your neighbors on the trail",
+  "note": "Real hikers took these near the park and shared them on iNaturalist (CC BY).",
+  "list": [
+   {
+    "img": "/tmp/gts/silver/photos/c25.jpg",
+    "name": "Rough-skinned newt",
+    "credit": "Rachel Stringham \u00b7 Sep 2026"
+   },
+   {
+    "img": "/tmp/gts/silver/photos/c27.jpg",
+    "name": "American dipper",
+    "credit": "Brodie Cass Talbott \u00b7 Jun 2022"
+   },
+   {
+    "img": "/tmp/gts/silver/photos/c20.jpg",
+    "name": "Townsend\u2019s chipmunk",
+    "credit": "John Hibbard \u00b7 May 2022",
+    "pos": "50% 40%"
+   },
+   {
+    "img": "/tmp/gts/silver/photos/c19.jpg",
+    "name": "Steller\u2019s jay",
+    "credit": "ErrantEvelyn \u00b7 Apr 2026"
+   }
+  ]
+ },
+ "checklist": [
+  [
+   "Start",
+   "South Falls Lodge day-use area"
+  ],
+  [
+   "Distance",
+   "7.2 mi loop, about 1,300 ft of climbing"
+  ],
+  [
+   "Wet",
+   "Spray behind the falls, ice common in winter"
+  ],
+  [
+   "Know",
+   "No dogs on the Canyon Trail. Day-use permit $10\u2013$12"
+  ],
+  [
+   "Animals",
+   "Give them room and leave them where they are"
+  ]
+ ],
+ "cta": {
+  "headline": "Walk it in 3D before you walk it for real.",
+  "body": "Every stop, every climb, and the animals people see along the way. Free, no sign-up.",
+  "mascot": "/tmp/gts/kitten.webp"
+ }
+}
