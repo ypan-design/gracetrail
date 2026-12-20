@@ -14,7 +14,7 @@ if WH=='mist':
        'C':route_xy(p,(-4645,-270),(-4537,-510),(-5088,-1175),(-5025,-1330),(-4587,-1427),(-4206,-1591),(-3594,-1319),(-3121,-860),(-3635,-657),(-4087,-565),(-4408,-711),(-4463,-1242),(-4587,-1427),(-5025,-1330),(-5088,-1175),(-4537,-510),(-4645,-270))}
     for q in R: Park.smooth_E(R[q],9); p.describe(R[q],q)
     c=(9952,6860); e1=round(p.elev(*c)); e0=e1+170; print('falls elev',e1,e0, 'lip ground',round(p.elev(c[0]+41,c[1]+155)))
-    G=(-5600,11200,-3400,8000)
+    G=(-7600,12800,-4500,9700)
     cv=p.at_mile(R['A'],3.0)[0]; kz=p.at_mile(R['B'],3.1)[0]
     if len(sys.argv)>2 and sys.argv[2]=='dry': sys.exit(0)
     GR=['#B9B6AD','#C9C6BC','#A8A49A','#D3D0C6']; az=15
@@ -36,7 +36,7 @@ if WH=='mist':
      [dict(id='A',name='Mist Falls',short='Mist Falls',official=8.0,unit='round trip',route='Out and back',time='4–5 hr',level='Moderate',every=160,desc='From Road’s End along the Paradise Valley Trail: about 2 fairly flat, open miles to the Bubbs Creek junction, then up the South Fork through the woods, climbing about 600 feet in the last mile to the falls. Back the same way. Measured 7.7 mi on the map; the park and AllTrails list 8 mi.'),
       dict(id='B',name='Road’s End to the Bailey Bridge',short='Bailey Bridge',official=4.6,unit='loop',route='Loop',time='2–3 hr',level='Easy',every=120,desc='A nearly flat loop on both sides of the South Fork: out on the Paradise Valley Trail, across the river on the Bailey Bridge, and back on the Kanawyer Loop Trail past Muir Rock. AllTrails lists 4.6 mi.'),
       dict(id='C',name='Zumwalt Meadow Loop',short='Zumwalt Meadow',official=1.5,unit='loop',route='Loop',time='45 min–1 hr',level='Easy',every=50,desc='A short loop around a meadow by the river, partly on boardwalk and partly over a boulder field under the canyon wall. Measured 1.6 mi from the parking area; AllTrails lists 1.5 mi.')],
-     G,70,1.2,99999,'conifer',[dict(id='sf',**p.creek(['77313843','76626667','76469105','77297051','76543782','77234229'],G,minor=False,every=140)),dict(id='bc',**p.creek(['76552976'],G,minor=True,every=150)),dict(id='cc',**p.creek(['76474737'],G,minor=True,every=150))],CL,CVS,
+     G,80,1.2,99999,'conifer',[dict(id='sf',**p.creek(['77313843','76626667','76469105','77297051','76543782','77234229'],G,minor=False,every=140)),dict(id='bc',**p.creek(['76552976'],G,minor=True,every=150)),dict(id='cc',**p.creek(['76474737'],G,minor=True,every=150))],CL,CVS,
      cone(c,MF,500,340,160)+[(MF[0],MF[1],90),(BJ[0],BJ[1],70)]+along(R,'A',160,60)+along(R,'B',120,45)+along(R,'C',50,30),
      [sp('mariposa','Leichtlin’s mariposa lily','Calochortus leichtlinii','#FBF8F0','cup',[6,7,8],'The flower people record most here: three white petals with a yellow center and a dark spot at the base of each.',600),
       sp('snowplant','Snow plant','Sarcodes sanguinea','#D81E2E','spike',[5,6,7],'A rare sight: a bright red stalk with no green leaves that pushes up through the needles under the conifers. It lives off fungi in the soil, so please leave it be.',700),
