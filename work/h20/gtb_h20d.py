@@ -37,7 +37,7 @@ if WH=='cucamonga':
      dict(h2='From a shady canyon to an 8,859-foot summit',p='Icehouse Canyon climbs from just past Mount Baldy Village in the San Gabriel Mountains to Icehouse Saddle, where five trails meet. From there a trail climbs into the Cucamonga Wilderness to Cucamonga Peak, high above Rancho Cucamonga. Click anything on the trail for a quick note.',numbers='Numbered stops are shared by both trails; B1 is the summit.',wild_h='Wildlife in Icehouse Canyon',note='Parking at the Icehouse Canyon Trailhead needs a Forest Adventure Pass. A free wilderness permit is required past Icehouse Saddle, where the trail enters the Cucamonga Wilderness on the San Bernardino National Forest. These are long, steep hikes with snow and ice in winter; check conditions with the forest before you go.'+NOTE),
      {'A':[('Cucamonga Wilderness · San Bernardino National Forest','https://www.fs.usda.gov/r05/sanbernardino/recreation/cucamonga-wilderness'),('Icehouse Canyon to Icehouse Saddle · AllTrails',AT+'california/icehouse-canyon-to-icehouse-saddle')],
       'B':[('Cucamonga Wilderness · San Bernardino National Forest','https://www.fs.usda.gov/r05/sanbernardino/recreation/cucamonga-wilderness'),('Icehouse Canyon to Cucamonga Peak · AllTrails',AT+'california/icehouse-canyon-to-cucamonga-peak-trail')]},
-     {'all':0.0,'A':0.0,'B':0.0},
+     {'all':3.0,'A':3.0,'B':3.0},
      'Cucamonga Peak and Icehouse Saddle from Icehouse Canyon, above Mount Baldy Village, California, as an interactive 3D map with stops, wildlife and wildflowers.',
      pal={"ground":"#E4E0D2","groundN":"#DAD5C4","rock":"#C9C4B6","rockDeep":"#AEA898","ridge":"#EFECE2","oak":"#5E7A4A","shrub":"#8E9A6E"})
     ground('cucamonga-peak')
