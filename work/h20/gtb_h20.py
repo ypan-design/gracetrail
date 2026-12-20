@@ -20,7 +20,7 @@ if WH=='mist':
     GR=['#B9B6AD','#C9C6BC','#A8A49A','#D3D0C6']; az=15
     CL=KIT2+"""
   // Mist Falls (photos): the South Fork of the Kings River pours in a wide white fan down a sloping slab of pale gray granite, about 45 ft, between rounded boulders, with dark conifers on both banks and spray rising off the foot
-"""+LF(c,300,az,62,dict(e0=e0,e1=e1,nc=23,jit=0.1,taper=0.22,tj=0.5,mf=0.15,L=[[0,1,1.0,GR,120],[0.3,1,1.12,GR,80,13]],st=[[-8,110,240,200,8],[18,40,90,150,4]],pool=0.6,pf=0.15,pc='#7FB7B0',blocks=22,bs=1.8,bc=GR,moss='#6F8048',seed=6,mist=0.5))
+"""+LF(c,300,az,62,dict(e0=e0,e1=e1,nc=23,jit=0.1,taper=0.22,tj=0.5,mf=0.15,L=[[0,1,1.0,GR,120],[0.3,1,1.12,GR,80,13]],st=[[-8,110,240,200,8],[18,40,90,150,4]],pool=0.6,pf=0.15,pc='#7FB7B0',blocks=12,bs=0.45,bc=GR,moss='#6F8048',seed=6,mist=0.5))
     CVS=[CV(c,310,az,e0,e1)]
     run('mist','kings-canyon-mist-falls','Mist Falls','Mist Falls and Road’s End in Kings Canyon National Park, California',p,R,
      {'1':(S0[0],S0[1],'AB'),'2':(BJ[0],BJ[1],'AB'),'A1':(cv[0],cv[1],'A'),'A2':(MF[0],MF[1],'A'),'B1':(kz[0],kz[1],'B'),'B2':(-131,-419,'B'),'C1':(-4645,-270,'C'),'C2':(-3600,-680,'C'),'C3':(-3933,-1476,'C')},

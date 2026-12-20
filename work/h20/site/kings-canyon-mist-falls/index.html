@@ -670,7 +670,7 @@ const anim={};
   function bar(a,b,t,c,h){const L=a.distanceTo(b),m=part(world,box,c,(a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2,L,h||t,t,0);m.quaternion.setFromUnitVectors(new THREE.Vector3(1,0,0),b.clone().sub(a).normalize());return m;}
 
   // Mist Falls (photos): the South Fork of the Kings River pours in a wide white fan down a sloping slab of pale gray granite, about 45 ft, between rounded boulders, with dark conifers on both banks and spray rising off the foot
-  ledgeFall([9952, 6860],300,15,62,{"e0": 5973, "e1": 5733, "nc": 23, "jit": 0.1, "taper": 0.22, "tj": 0.5, "mf": 0.15, "L": [[0, 1, 1.0, ["#B9B6AD", "#C9C6BC", "#A8A49A", "#D3D0C6"], 120], [0.3, 1, 1.12, ["#B9B6AD", "#C9C6BC", "#A8A49A", "#D3D0C6"], 80, 13]], "st": [[-8, 110, 240, 200, 8], [18, 40, 90, 150, 4]], "pool": 0.6, "pf": 0.15, "pc": "#7FB7B0", "blocks": 22, "bs": 1.8, "bc": ["#B9B6AD", "#C9C6BC", "#A8A49A", "#D3D0C6"], "moss": "#6F8048", "seed": 6, "mist": 0.5});
+  ledgeFall([9952, 6860],300,15,62,{"e0": 5973, "e1": 5733, "nc": 23, "jit": 0.1, "taper": 0.22, "tj": 0.5, "mf": 0.15, "L": [[0, 1, 1.0, ["#B9B6AD", "#C9C6BC", "#A8A49A", "#D3D0C6"], 120], [0.3, 1, 1.12, ["#B9B6AD", "#C9C6BC", "#A8A49A", "#D3D0C6"], 80, 13]], "st": [[-8, 110, 240, 200, 8], [18, 40, 90, 150, 4]], "pool": 0.6, "pf": 0.15, "pc": "#7FB7B0", "blocks": 12, "bs": 0.45, "bc": ["#B9B6AD", "#C9C6BC", "#A8A49A", "#D3D0C6"], "moss": "#6F8048", "seed": 6, "mist": 0.5});
 
   anim.water=anim.water||{fallTex:{offset:{y:0}},rings:[],mist:[]};
 })();
