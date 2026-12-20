@@ -13,14 +13,14 @@ if WH=='mist':
        'B':route_xy(p,S0,BJ,(8860,-2080),(9000,-2550),(5065,-2434),(1961,-842),(-198,-713),(-245,-42),S0),
        'C':route_xy(p,(-4645,-270),(-4537,-510),(-5088,-1175),(-5025,-1330),(-4587,-1427),(-4206,-1591),(-3594,-1319),(-3121,-860),(-3635,-657),(-4087,-565),(-4408,-711),(-4463,-1242),(-4587,-1427),(-5025,-1330),(-5088,-1175),(-4537,-510),(-4645,-270))}
     for q in R: Park.smooth_E(R[q],9); p.describe(R[q],q)
-    c=(9952,6860); e1=round(p.elev(*c)); e0=e1+240; print('falls elev',e1,e0, 'lip ground',round(p.elev(c[0]+41,c[1]+155)))
+    c=(9952,6860); e1=round(p.elev(*c)); e0=e1+170; print('falls elev',e1,e0, 'lip ground',round(p.elev(c[0]+41,c[1]+155)))
     G=(-5600,11200,-3400,8000)
     cv=p.at_mile(R['A'],3.0)[0]; kz=p.at_mile(R['B'],3.1)[0]
     if len(sys.argv)>2 and sys.argv[2]=='dry': sys.exit(0)
     GR=['#B9B6AD','#C9C6BC','#A8A49A','#D3D0C6']; az=15
     CL=KIT2+"""
   // Mist Falls (photos): the South Fork of the Kings River pours in a wide white fan down a sloping slab of pale gray granite, about 45 ft, between rounded boulders, with dark conifers on both banks and spray rising off the foot
-"""+LF(c,300,az,62,dict(e0=e0,e1=e1,nc=23,jit=0.1,taper=0.22,tj=0.5,mf=0.15,L=[[0,1,1.0,GR,120],[0.3,1,1.12,GR,80,13]],st=[[-8,110,240,200,8],[18,40,90,150,4]],pool=0.6,pf=0.15,pc='#7FB7B0',blocks=12,bs=0.45,bc=GR,moss='#6F8048',seed=6,mist=0.5))
+"""+LF(c,300,az,62,dict(e0=e0,e1=e1,nc=23,jit=0.1,taper=0.22,tj=0.5,mf=0.15,L=[[0,1,1.0,GR,90],[0.35,1,1.1,GR,60,13]],st=[[-6,210,400,240,6],[24,70,150,200,4],[-30,60,120,190,-4]],pool=0.6,pf=0.15,pc='#7FB7B0',blocks=12,bs=0.45,bc=GR,moss='#6F8048',seed=6,mist=0.5))
     CVS=[CV(c,310,az,e0,e1)]
     run('mist','kings-canyon-mist-falls','Mist Falls','Mist Falls and Road’s End in Kings Canyon National Park, California',p,R,
      {'1':(S0[0],S0[1],'AB'),'2':(BJ[0],BJ[1],'AB'),'A1':(cv[0],cv[1],'A'),'A2':(MF[0],MF[1],'A'),'B1':(kz[0],kz[1],'B'),'B2':(-131,-419,'B'),'C1':(-4645,-270,'C'),'C2':(-3600,-680,'C'),'C3':(-3933,-1476,'C')},
