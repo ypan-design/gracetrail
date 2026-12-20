@@ -37,7 +37,7 @@ if WH=='mist':
       dict(id='B',name='Road’s End to the Bailey Bridge',short='Bailey Bridge',official=4.6,unit='loop',route='Loop',time='2–3 hr',level='Easy',every=120,desc='A nearly flat loop on both sides of the South Fork: out on the Paradise Valley Trail, across the river on the Bailey Bridge, and back on the Kanawyer Loop Trail past Muir Rock. AllTrails lists 4.6 mi.'),
       dict(id='C',name='Zumwalt Meadow Loop',short='Zumwalt Meadow',official=1.5,unit='loop',route='Loop',time='45 min–1 hr',level='Easy',every=50,desc='A short loop around a meadow by the river, partly on boardwalk and partly over a boulder field under the canyon wall. Measured 1.6 mi from the parking area; AllTrails lists 1.5 mi.')],
      G,80,1.2,99999,'conifer',[dict(id='sf',**p.creek(['77313843','76626667','76469105','77297051','76543782','77234229'],G,minor=False,every=140)),dict(id='bc',**p.creek(['76552976'],G,minor=True,every=150)),dict(id='cc',**p.creek(['76474737'],G,minor=True,every=150))],CL,CVS,
-     cone(c,MF,500,340,160)+cone(c,(10300,5900),1000,420,220)+[(MF[0],MF[1],90),(BJ[0],BJ[1],70)]+along(R,'A',160,60)+along(R,'B',120,45)+along(R,'C',50,30),
+     cone(c,MF,500,340,160)+cone(c,(10300,5900),1000,420,220)+cone((10300,5900),(10500,4200),1700,260,200)+[(MF[0],MF[1],90),(BJ[0],BJ[1],70)]+along(R,'A',160,60)+along(R,'B',120,45)+along(R,'C',50,30),
      [sp('mariposa','Leichtlin’s mariposa lily','Calochortus leichtlinii','#FBF8F0','cup',[6,7,8],'The flower people record most here: three white petals with a yellow center and a dark spot at the base of each.',600),
       sp('snowplant','Snow plant','Sarcodes sanguinea','#D81E2E','spike',[5,6,7],'A rare sight: a bright red stalk with no green leaves that pushes up through the needles under the conifers. It lives off fungi in the soil, so please leave it be.',700),
       sp('kelleylily','Kelley’s lily','Lilium kelleyanum','#F08A1E','cup',[6,7,8],'Nodding orange lilies with small dark spots, in wet places along streams.',350),
@@ -51,7 +51,7 @@ if WH=='mist':
      {'A':[('Mist Falls · NPS','https://www.nps.gov/thingstodo/mist-falls.htm'),('Mist Falls · AllTrails',AT+'california/mist-falls')],
       'B':[('Cedar Grove Trails · NPS','https://www.nps.gov/seki/planyourvisit/cgdayhikesum.htm'),('Road’s End to the Bailey Bridge · AllTrails',AT+'california/roads-end-to-the-bailey-bridge')],
       'C':[('Cedar Grove Trails · NPS','https://www.nps.gov/seki/planyourvisit/cgdayhikesum.htm'),('Zumwalt Meadow · AllTrails',AT+'california/zumwalt-meadow')]},
-     {'all':0.0,'A':-0.26,'B':0.0,'C':0.0},
+     {'all':0.0,'A':0.39,'B':0.0,'C':0.0},
      'Mist Falls in Kings Canyon National Park, California: the hike from Road’s End to the falls, the Bailey Bridge loop and Zumwalt Meadow as an interactive 3D map with stops, wildlife and wildflowers.',
      pal={"ground":"#E2E0D4","groundN":"#D8D5C6","rock":"#C8C5BB","rockDeep":"#ACA89E","ridge":"#EEEDE6","oak":"#5E7A4A","shrub":"#8E9A6E"})
     ground('kings-canyon-mist-falls'); tune('kings-canyon-mist-falls',{'A':2.2},[[c[0],c[1],420],[MF[0],MF[1],80]])
