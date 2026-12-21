@@ -1,0 +1,150 @@
+{
+ "sph": {
+  "elbert": {
+   "animal": {
+    "marmot": [
+     {
+      "f": "../photos/sp_marmotaflaviventris_297472315.jpg",
+      "by": "Tyler",
+      "lic": "CC0",
+      "src": "https://www.inaturalist.org/observations/297472315",
+      "t": "Marmota flaviventris"
+     }
+    ],
+    "pika": [
+     {
+      "f": "../photos/sp_ochotonaprincepssaxatilis_318784451.jpg",
+      "by": "Jared Shorma",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/318784451",
+      "t": "Ochotona princeps saxatilis"
+     }
+    ],
+    "chipmunk": [
+     {
+      "f": "../photos/sp_callospermophiluslateralis_122735613.jpg",
+      "by": "Christian Pietzsch",
+      "lic": "CC0",
+      "src": "https://www.inaturalist.org/observations/122735613",
+      "t": "Callospermophilus lateralis"
+     }
+    ],
+    "goat": [
+     {
+      "f": "../photos/sp_oreamnosamericanus_380782570.jpg",
+      "by": "Archer Silverman",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/380782570",
+      "t": "Oreamnos americanus"
+     }
+    ],
+    "nutcracker": [
+     {
+      "f": "../photos/sp_perisoreuscanadensis_409160564.jpg",
+      "by": "wildrollo",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/409160564",
+      "t": "Perisoreus canadensis"
+     }
+    ],
+    "ptarmigan": [
+     {
+      "f": "../photos/sp_lagopusleucura_183761010.jpg",
+      "by": "Spencer Hurt",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/183761010",
+      "t": "Lagopus leucura"
+     }
+    ],
+    "deer": [
+     {
+      "f": "../photos/sp_odocoileushemionus_414036097.jpg",
+      "by": "Andrew Jensen",
+      "lic": "CC0",
+      "src": "https://www.inaturalist.org/observations/414036097",
+      "t": "Odocoileus hemionus"
+     }
+    ]
+   },
+   "flower": {
+    "springbeauty": [
+     {
+      "f": "../photos/sp_claytoniamegarhiza_176159871.jpg",
+      "by": "Roland Godon",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/176159871",
+      "t": "Claytonia megarhiza"
+     }
+    ],
+    "rossavens": [
+     {
+      "f": "../photos/sp_geumrossii_20760815.jpg",
+      "by": "Todd Boland",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/20760815",
+      "t": "Geum rossii"
+     }
+    ],
+    "forgetmenot": [
+     {
+      "f": "../photos/sp_eritrichiumargenteum_28678790.jpg",
+      "by": "Ashwin Srinivasan",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/28678790",
+      "t": "Eritrichium argenteum"
+     }
+    ],
+    "alpsun": [
+     {
+      "f": "../photos/sp_hymenoxysgrandiflora_233012713.jpg",
+      "by": "Tom Field",
+      "lic": "CC BY 4.0",
+      "src": "https://www.inaturalist.org/observations/233012713",
+      "t": "Hymenoxys grandiflora"
+     }
+    ],
+    "campion": [
+     {
+      "f": "../photos/sp_sileneacaulis_14063393.jpg",
+      "by": "Cecelia Alexander",
+      "lic": "CC0",
+      "src": "https://www.inaturalist.org/observations/14063393",
+      "t": "Silene acaulis"
+     }
+    ]
+   }
+  }
+ },
+ "pm": {
+  "elbert": {
+   "0": {
+    "f": "../photos/pl_elbert_0.jpg",
+    "by": "Fredlyfish4",
+    "lic": "CC BY-SA 3.0",
+    "src": "https://commons.wikimedia.org/wiki/File%3ANorth_Mount_Elbert_Trail.JPG",
+    "t": "North Mount Elbert Trail.JPG"
+   },
+   "1": {
+    "f": "../photos/pl_elbert_1.jpg",
+    "by": "Khoshhat",
+    "lic": "CC BY-SA 4.0",
+    "src": "https://commons.wikimedia.org/wiki/File%3AMount_Elbert_Trail.jpg",
+    "t": "Mount Elbert Trail.jpg"
+   },
+   "2": {
+    "f": "../photos/pl_elbert_2.jpg",
+    "by": "Michael Kwok",
+    "lic": "CC BY 4.0",
+    "src": "https://commons.wikimedia.org/wiki/File%3ATop_of_the_Rockies_-_Flickr_-_Moo.The.Cow.jpg",
+    "t": "Top of the Rockies - Flickr - Moo.The.Cow.jpg"
+   },
+   "3": {
+    "f": "../photos/pl_elbert_3.jpg",
+    "by": "Khoshhat",
+    "lic": "CC BY-SA 4.0",
+    "src": "https://commons.wikimedia.org/wiki/File%3AMount_Elbert_Survey_marker.jpg",
+    "t": "Mount Elbert Survey marker.jpg"
+   }
+  }
+ }
+}
