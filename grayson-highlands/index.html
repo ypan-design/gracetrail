@@ -515,9 +515,9 @@ const nearTrail=v=>{const i=Math.floor(v.x/1.6),j=Math.floor(v.z/1.6);for(let a=
     const cl=fbm(x/900+5,n/900-2);let type=null,p=0;
     if(mk<0.25){type="conifer";p=0.04;}
     else if(g>1.2)type=null;
-    else if(e>5450){type=tr()<.85?"conifer":"shrub";p=0.32+cl*.2;}
-    else if(e>4750){type=tr()<.45?"shrub":tr()<.6?"conifer":"oak";p=0.045+cl*.05;}
-    else{const r0=tr();type=r0<.6?"oak":r0<.8?"syc":"conifer";p=0.3+cl*.2;}
+    else if(e>5450){type=tr()<.85?"conifer":"shrub";p=0.22+cl*.15;}
+    else if(e>4750){type=tr()<.6?"shrub":"conifer";p=0.008+cl*.012;}
+    else{const r0=tr();type=r0<.6?"oak":r0<.8?"syc":"conifer";p=0.16+cl*.12;}
     if(!type||tr()>p||inst[type].length>420)continue;
     const v=Wv(x,n,e);if(nearTrail(v))continue;
     inst[type].push({v,s:0.8+tr()*0.45,ry:tr()*6.28});
@@ -658,9 +658,9 @@ const anim={};
   // Cabin Creek: white water over mossy gray boulders (photo: Cabin Creek Trail, bobistraveling)
   veilFall([-3482, 1300],[-3472, 1215],{e0:4499,e1:4474,w0:26,w1:40,nr:7,lift:0.7,pool:30,seed:6,rock:["#7C7A6E", "#8E8B7C", "#6A685E", "#5F7046", "#9A9786"],st:[[-0.35,-0.25,0.3,0.36],[0.3,0.4,0.28,0.34]]});
   // rocky outcrops: Wilburn Ridge and the Pinnacles
-  {const r=rng(3);for(let i=0;i<40;i++){const a=r()*6.28,d=r()*260,x=-2574+Math.cos(a)*d,n=6997+Math.sin(a)*d,q=G(x,n),k=0.7+r()*1.6;const m=part(world,ico,["#8E8B80","#A3A096","#7A776D","#B4B1A6"][i%4],q.x,q.y+k*0.3,q.z,k*1.4,k*0.9,k*1.1,1.04);rot(m,r(),r()*3,r());}}
-  {const r=rng(5);for(let i=0;i<22;i++){const a=r()*6.28,d=r()*120,x=-245+Math.cos(a)*d,n=-1162+Math.sin(a)*d,q=G(x,n),k=0.7+r()*1.6;const m=part(world,ico,["#8E8B80","#A3A096","#7A776D","#B4B1A6"][i%4],q.x,q.y+k*0.3,q.z,k*1.4,k*0.9,k*1.1,1.04);rot(m,r(),r()*3,r());}}
-  {const r=rng(7);for(let i=0;i<14;i++){const a=r()*6.28,d=r()*90,x=1079+Math.cos(a)*d,n=-2369+Math.sin(a)*d,q=G(x,n),k=0.7+r()*1.6;const m=part(world,ico,["#8E8B80","#A3A096","#7A776D","#B4B1A6"][i%4],q.x,q.y+k*0.3,q.z,k*1.4,k*0.9,k*1.1,1.04);rot(m,r(),r()*3,r());}}
+  {const r=rng(3);for(let i=0;i<70;i++){const a=r()*6.28,d=r()*300,x=-2574+Math.cos(a)*d,n=6997+Math.sin(a)*d,q=G(x,n),k=0.12+r()*0.22;const m=part(world,ico,["#8E8B80","#A3A096","#7A776D","#B4B1A6"][i%4],q.x,q.y+k*0.25,q.z,k*1.4,k*0.8,k*1.1,1.04);rot(m,r(),r()*3,r());}}
+  {const r=rng(5);for(let i=0;i<30;i++){const a=r()*6.28,d=r()*120,x=-245+Math.cos(a)*d,n=-1162+Math.sin(a)*d,q=G(x,n),k=0.12+r()*0.22;const m=part(world,ico,["#8E8B80","#A3A096","#7A776D","#B4B1A6"][i%4],q.x,q.y+k*0.25,q.z,k*1.4,k*0.8,k*1.1,1.04);rot(m,r(),r()*3,r());}}
+  {const r=rng(7);for(let i=0;i<20;i++){const a=r()*6.28,d=r()*90,x=1079+Math.cos(a)*d,n=-2369+Math.sin(a)*d,q=G(x,n),k=0.12+r()*0.22;const m=part(world,ico,["#8E8B80","#A3A096","#7A776D","#B4B1A6"][i%4],q.x,q.y+k*0.25,q.z,k*1.4,k*0.8,k*1.1,1.04);rot(m,r(),r()*3,r());}}
 
   anim.water=anim.water||{fallTex:{offset:{y:0}},rings:[],mist:[]};
 })();
