@@ -644,8 +644,8 @@ const anim={};
   /* colWall: tall basalt columns on an arc; o.h0 -> o.h1 top elevation from the fall side to the outer end, side +1/-1 */
   function colWall(c,R,az,a0,a1,nc,h0,h1,eb,rk,moss){const hex=new THREE.CylinderGeometry(1,1,1,6),r=rng(9);for(let ring=0;ring<3;ring++)for(let i=0;i<nc;i++){const f=(i+0.5*(ring%2))/(nc-1),a=az+a0+(a1-a0)*f,RR=R*(1+ring*0.17),x=c[0]+RR*Math.sin(a),n=c[1]+RR*Math.cos(a),e=h0+(h1-h0)*f+(r()-.5)*14+ring*10,v=Wv(x,n,e),b=Wv(x,n,eb).y-0.5,rad=R*S*Math.abs(a1-a0)/(nc-1)*0.6;part(world,hex,rk[(i*3+ring)%rk.length],v.x,(v.y+b)/2,v.z,rad,v.y-b,rad,1.04);if(ring===2&&moss)part(world,hex,moss,v.x,v.y+0.05,v.z,rad*1.04,0.14,rad*1.04,0);}}
 
-  // Veterans War Memorial Tower (photos: Famartin, Rodriguezmichael10): a tall tapering granite column on a round terrace, a ring gallery near the top, and a glass globe beacon. Drawn about 3x life size.
-  {const X=3,q=G(0,0),b=q.y-0.1,u=S*X,cy=(t,bt)=>new THREE.CylinderGeometry(t,bt,1,28);
+  // Veterans War Memorial Tower (photos: Famartin, Rodriguezmichael10): a tall tapering granite column on a round terrace, a ring gallery near the top, and a glass globe beacon. Drawn about 6x life size.
+  {const X=6,q=G(0,0),b=q.y-0.1,u=S*X,cy=(t,bt)=>new THREE.CylinderGeometry(t,bt,1,28);
    part(world,cy(1,1),"#CBC7BD",q.x,b+3*u,q.z,42*u,6*u,42*u,1.03);
    part(world,cy(1,1),"#D4D0C7",q.x,b+8*u,q.z,22*u,6*u,22*u,1.04);
    part(world,cy(0.58,1),"#DEDBD3",q.x,b+11*u+33*u,q.z,15*u,66*u,15*u,1.04);
