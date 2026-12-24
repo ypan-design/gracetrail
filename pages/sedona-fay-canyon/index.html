@@ -652,11 +652,10 @@ const anim={};
    const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);world.add(new THREE.Mesh(g,RIV));}
 
   // Fay Canyon Arch (photos: Coconino NF, davidpinter): a long, low red sandstone arch standing just in front of the canyon wall, a dark gap behind it, so it blends into the cliff. About 2.4x life size.
-  {const X=2.4,u=S*X,q=G(-1038,2886),g=new THREE.Group();g.position.set(q.x,q.y-0.1,q.z);g.rotation.y=-Math.PI/4;world.add(g);
-   part(g,box,"#6E3426",0,24*u,-22*u,170*u,60*u,10*u,1.03);
-   part(g,new THREE.TorusGeometry(1,0.2,10,30,Math.PI),"#B8553A",0,0,0,78*u,52*u,20*u,1.04);
-   part(g,box,"#A84A32",-80*u,10*u,0,30*u,22*u,30*u,1.04);part(g,box,"#A84A32",80*u,10*u,0,30*u,22*u,30*u,1.04);
-   part(g,box,"#C2603F",0,62*u,-14*u,190*u,18*u,26*u,1.04);}
+  {const X=2.4,u=S*X,q=G(-1038,2886),g=new THREE.Group();g.position.set(q.x,q.y+0.05,q.z);g.rotation.y=-Math.PI/4;world.add(g);
+   part(g,box,"#5E2C20",0,22*u,-30*u,150*u,44*u,8*u,1.02);
+   part(g,new THREE.TorusGeometry(1,0.24,10,30,Math.PI),"#C0583A",0,0,0,80*u,62*u,24*u,1.05);
+   part(g,box,"#A84A32",-84*u,8*u,0,30*u,18*u,30*u,1.04);part(g,box,"#A84A32",84*u,8*u,0,30*u,18*u,30*u,1.04);}
 
   anim.water=anim.water||{fallTex:{offset:{y:0}},rings:[],mist:[]};
 })();
