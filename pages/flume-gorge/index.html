@@ -644,10 +644,10 @@ const anim={};
   /* wideRiver: flat water ribbon at surveyed water level; banks and islands that stand higher stay dry */
   function wideRiver(P,w,up){const pos=[],idx=[];P.forEach((a,i)=>{const b=P[Math.min(i+1,P.length-1)],c=P[Math.max(i-1,0)],dx=b[0]-c[0],dn=b[1]-c[1],L=Math.hypot(dx,dn)||1;[-1,1].forEach(s=>{const v=Wv(a[0]-dn/L*s*w/2,a[1]+dx/L*s*w/2,a[2]+(up||3));pos.push(v.x,v.y,v.z);});if(i<P.length-1){const k=i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2);}});
    const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);world.add(new THREE.Mesh(g,RIV));}
-stairFall([3090, 1100],[2985, 1052],{w:30,ns:3,e0:1551,e1:1506,rim:1.3,rocks:3,sides:0.6,pool:40,rock:["#8E8A80", "#7C7870", "#A29D92", "#6F6B63"]});
+stairFall([3090, 1100],[2985, 1052],{w:60,ns:3,e0:1551,e1:1506,rim:1.3,rocks:3,sides:0.6,pool:60,rock:["#8E8A80", "#7C7870", "#A29D92", "#6F6B63"]});
   // The Flume (photos): a narrow slot with sheer, mossy granite walls 70 to 90 ft high and 12 to 20 ft apart, drawn about 3x wide
   {const P=[[2640,912],[2780,960],[2920,1010],[3060,1085]];for(let i=0;i<P.length-1;i++){const a=G(P[i][0],P[i][1]),b=G(P[i+1][0],P[i+1][1]),d=b.clone().sub(a);d.y=0;const L=d.length(),g=new THREE.Group();g.position.set((a.x+b.x)/2,Math.min(a.y,b.y),(a.z+b.z)/2);g.rotation.y=-Math.atan2(d.z,d.x);world.add(g);
-    [-1,1].forEach(s=>{part(g,box,["#7F7B72","#8B877D"][(i+(s>0))%2],0,85*S*0.5,s*(30*S+14*S),L*1.08,85*S,28*S,1.04);part(g,box,"#5F7A48",0,85*S+1*S,s*(30*S+14*S),L*1.08,4*S,30*S,0);});}}
+    [-1,1].forEach(s=>{part(g,box,["#8A867C","#96918A"][(i+(s>0))%2],0,130*S*0.5,s*(40*S+30*S),L*1.1,130*S,60*S,1.04);part(g,box,"#6E8A52",0,130*S+2*S,s*(40*S+30*S),L*1.1,5*S,62*S,0);});}}
   {const a=G(893,715),b=G(1071,728);a.y=b.y=Math.max(a.y,b.y)+0.45;const d=b.clone().sub(a),L=d.length()*1.6,g=new THREE.Group();g.position.copy(a.clone().add(b).multiplyScalar(0.5));g.rotation.y=-Math.atan2(d.z,d.x);world.add(g);const W="#8A5A3A",D="#6E452C";
    part(g,box,D,0,0,0,L,0.16,1.15,1.04);[-1,1].forEach(s=>{part(g,box,W,0,0.36,0.54*s,L,0.5,0.07,1.04);for(let i=0;i<=8;i++)part(g,box,D,-L/2+L*i/8,0.75,0.54*s,0.08,1.25,0.09,0);part(g,box,W,0,1.3,0.54*s,L,0.14,0.09,0);
      const r=part(g,box,"#7A5138",0,1.62,0.37*s,L*1.06,0.07,0.95,1.03);rot(r,0.52*s,0,0);});[-1,1].forEach(s=>{const t=new THREE.Shape();t.moveTo(-0.6,0);t.lineTo(0.6,0);t.lineTo(0,0.42);const m=part(g,new THREE.ShapeGeometry(t),W,L/2*s,1.36,0,1,1,1,0);m.material.side=THREE.DoubleSide;rot(m,0,Math.PI/2,0);});}
