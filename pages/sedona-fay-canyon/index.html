@@ -651,8 +651,8 @@ const anim={};
   function wideRiver(P,w,up){const pos=[],idx=[];P.forEach((a,i)=>{const b=P[Math.min(i+1,P.length-1)],c=P[Math.max(i-1,0)],dx=b[0]-c[0],dn=b[1]-c[1],L=Math.hypot(dx,dn)||1;[-1,1].forEach(s=>{const v=Wv(a[0]-dn/L*s*w/2,a[1]+dx/L*s*w/2,a[2]+(up||3));pos.push(v.x,v.y,v.z);});if(i<P.length-1){const k=i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2);}});
    const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);world.add(new THREE.Mesh(g,RIV));}
 
-  // Fay Canyon Arch (photos: Coconino NF, davidpinter): a long, low red sandstone arch standing just in front of the canyon wall, a dark gap behind it, so it blends into the cliff. About 1.6x life size.
-  {const X=1.6,u=S*X,q=G(-1038,2886),g=new THREE.Group();g.position.set(q.x,q.y-0.1,q.z);g.rotation.y=-Math.PI/4;world.add(g);
+  // Fay Canyon Arch (photos: Coconino NF, davidpinter): a long, low red sandstone arch standing just in front of the canyon wall, a dark gap behind it, so it blends into the cliff. About 2.4x life size.
+  {const X=2.4,u=S*X,q=G(-1038,2886),g=new THREE.Group();g.position.set(q.x,q.y-0.1,q.z);g.rotation.y=-Math.PI/4;world.add(g);
    part(g,box,"#6E3426",0,24*u,-22*u,170*u,60*u,10*u,1.03);
    part(g,new THREE.TorusGeometry(1,0.2,10,30,Math.PI),"#B8553A",0,0,0,78*u,52*u,20*u,1.04);
    part(g,box,"#A84A32",-80*u,10*u,0,30*u,22*u,30*u,1.04);part(g,box,"#A84A32",80*u,10*u,0,30*u,22*u,30*u,1.04);
@@ -997,7 +997,7 @@ const STOP={};STOPS.forEach(s=>{s.v=G(s.x,s.n,0.6);STOP[s.id]=s;});
 function viewPoints(v){
   if(v==="all"){const p=[];boundary.forEach((b,i)=>{const X=(b.x-cx)*S,Z=-(b.n-cn)*S;p.push(new THREE.Vector3(X,-BAND-BASEH,Z),new THREE.Vector3(X,0,Z));});p.push(new THREE.Vector3(0,MAXY*0.8,0));return p;}
   const T=TR[v],p=[];T.world.forEach((q,i)=>{if(i%3===0)p.push(q.clone(),q.clone().add(new THREE.Vector3(0,3,0)));});ORDER[v].forEach(id=>p.push(STOP[id].v.clone()));return p;}
-const VIEWAZ={"all":0.5,"A":0.6,"B":0.5};
+const VIEWAZ={"all":0.1,"A":-0.7,"B":0.3};
 function fitFor(v,az,el){
   const W=stage.clientWidth,Hh=stage.clientHeight,m=margins();
   const fwd=dirOf(az,el).negate(),right=new THREE.Vector3().crossVectors(fwd,new THREE.Vector3(0,1,0)).normalize(),up=new THREE.Vector3().crossVectors(right,fwd).normalize();
