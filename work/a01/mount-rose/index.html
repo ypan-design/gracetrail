@@ -651,10 +651,10 @@ const anim={};
   function bar(a,b,t,c,h){const L=a.distanceTo(b),m=part(world,box,c,(a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2,L,h||t,t,0);m.quaternion.setFromUnitVectors(new THREE.Vector3(1,0,0),b.clone().sub(a).normalize());return m;}
 
   // Galena Falls (photo, Ken Lund): a narrow white cascade tumbling down a slope of broken red-brown and gray volcanic rock into a willow meadow; drawn about 2.5x life size
-  ledgeFall([-5120, -662],150,270,58,{"e0": 9160, "e1": 9040, "nc": 19, "jit": 0.16, "taper": 0.12, "tj": 0.7, "mf": 0, "L": [[0, 0.45, 1.0, ["#8A4B3A", "#A0603F", "#7A7470", "#8E8A84", "#6E3F33", "#9A948C"], 34], [0.3, 1, 1.08, ["#8A4B3A", "#A0603F", "#7A7470", "#8E8A84", "#6E3F33", "#9A948C"], 30, 13], [0.62, 1, 1.16, ["#4A4744", "#5C5955", "#3F3D3B", "#6B6763", "#53504C"], 22, 11]], "st": [[0, 12, 24, 30, 6], [-9, 5, 9, 18, -4]], "pool": 0.34, "pf": 0.16, "pc": "#8FC8CC", "blocks": 36, "bs": 0.9, "bc": ["#8A4B3A", "#A0603F", "#7A7470", "#8E8A84", "#6E3F33", "#9A948C"], "seed": 11, "mist": 0.2});
+  ledgeFall([-5120, -662],210,270,60,{"e0": 9200, "e1": 9045, "nc": 21, "jit": 0.14, "taper": 0.1, "tj": 0.6, "mf": 0, "L": [[0, 0.5, 1.0, ["#8A4B3A", "#A0603F", "#7A7470", "#8E8A84", "#6E3F33", "#9A948C"], 40], [0.3, 1, 1.07, ["#8A4B3A", "#A0603F", "#7A7470", "#8E8A84", "#6E3F33", "#9A948C"], 34, 15], [0.6, 1, 1.14, ["#4A4744", "#5C5955", "#3F3D3B", "#6B6763", "#53504C"], 26, 13]], "st": [[0, 22, 40, 40, 6], [-10, 8, 14, 26, -4]], "pool": 0.3, "pf": 0.18, "pc": "#8FC8CC", "blocks": 0, "seed": 11, "mist": 0.25});
 
   // willow meadow below the falls
-  {const r=rng(14);for(let i=0;i<70;i++){const a=r()*6.283,d=Math.sqrt(r())*210,x=-5120+110+Math.sin(a)*d,n=-662+Math.cos(a)*d*1.2,q=G(x,n),s=(0.25+r()*0.35);part(world,ico,["#7FA35A","#8DB066","#6F944E"][i%3],q.x,q.y+s*0.4,q.z,s*1.6,s*1.0,s*1.6,1.03);}}
+  {const r=rng(14);for(let i=0;i<90;i++){const a=r()*6.283,d=Math.sqrt(r())*260,x=-5120+150+Math.sin(a)*d,n=-662+Math.cos(a)*d*1.2,q=G(x,n),s=(0.6+r()*0.6)*S*14;part(world,ico,["#7FA35A","#8DB066","#6F944E"][i%3],q.x,q.y+s*0.4,q.z,s*1.6,s*1.0,s*1.6,1.03);}}
   // Mount Rose summit (photos): a broad cap of dark, broken volcanic rock; rocks drawn larger than life
   {const r=rng(21),rk=["#4A4744", "#5C5955", "#3F3D3B", "#6B6763", "#53504C"],SX=-2803,SN=5755;for(let i=0;i<110;i++){const a=r()*6.283,d=Math.sqrt(r())*520,x=SX+Math.sin(a)*d,n=SN+Math.cos(a)*d,q=G(x,n),s=(0.5+r()*1.2)*S*14;part(world,ico,rk[i%5],q.x,q.y+s*0.2,q.z,s*(1+r()*.6),s*(0.45+r()*.4),s*(1+r()*.5),1.04);}}
 
