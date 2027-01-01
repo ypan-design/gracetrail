@@ -1,0 +1,1 @@
+2027-01-01 AM: mount-ellinor built with ellin_sheet.py (execs gtb_m23h.py chain; photos from ph_ellinor.json, not /mnt/files). OSM/DEM: gt6_fetch ellinor (47.494,-123.290,47.537,-123.214) z15. Rendered locally (Playwright) and in the workbench (oshot.py), zero page errors. Live commit 60b33845.
