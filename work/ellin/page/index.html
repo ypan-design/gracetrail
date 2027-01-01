@@ -658,7 +658,7 @@ const anim={};
    for(let i=0;i<70;i++){const a=r()*6.283,d=Math.sqrt(r())*420,x=SX+Math.sin(a)*d,n=SN+Math.cos(a)*d,q=G(x,n),s=(0.6+r()*1.1)*S*48,h=s*(0.9+r()*1.4)*(1.2-d/560);part(world,ico,rk[i%5],q.x,q.y+h*0.3,q.z,s*(0.7+r()*.4),Math.max(s*0.55,h),s*(0.7+r()*.4),1);}
    const cn=new THREE.ConeGeometry(1,1,5);[[0,0,4.2],[70,-50,3.0],[-60,40,2.6],[130,30,2.2],[-110,-70,2.0],[200,60,1.7],[40,110,1.9]].forEach(([dx,dn,k],j)=>{const q=G(SX+dx,SN+dn);part(world,cn,rk[j%5],q.x,q.y+k*S*70,q.z,S*90*(0.8+k*0.12),k*S*140,S*80*(0.8+k*0.12),1);});}
   // The chute (photos): the open gully the winter route climbs straight up, holding snow long after the switchbacks melt out; dark rock walls on both sides
-  {const P=[[-2100, 2677], [-2084, 2828], [-2105, 2972], [-2120, 3082], [-2125, 3211], [-2138, 3400], [-2112, 3601], [-2106, 3759], [-2137, 3987], [-2249, 4023], [-2552, 4075], [-2712, 4125], [-2787, 4053]],W=230,pos=[],idx=[],r=rng(17),rk=["#4E4B48","#5C5853","#3F3C3A"];
+  {const P=[[-2100, 2677], [-2084, 2828], [-2105, 2972], [-2120, 3082], [-2125, 3211], [-2138, 3400], [-2112, 3601], [-2106, 3759], [-2137, 3987], [-2249, 4023], [-2552, 4075], [-2712, 4125], [-2787, 4053]],W=420,pos=[],idx=[],r=rng(17),rk=["#4E4B48","#5C5853","#3F3C3A"];
    P.forEach((a,i)=>{const b=P[Math.min(i+1,P.length-1)],c=P[Math.max(i-1,0)],dx=b[0]-c[0],dn=b[1]-c[1],L=Math.hypot(dx,dn)||1,w=W*(0.7+0.5*i/(P.length-1));
      [-1,1].forEach(s=>{const x=a[0]-dn/L*s*w/2,n=a[1]+dx/L*s*w/2,v=G(x,n,0.35);pos.push(v.x,v.y,v.z);
        for(let k=0;k<2;k++){const xx=a[0]-dn/L*s*(w/2+40+r()*60),nn=a[1]+dx/L*s*(w/2+40+r()*60),q=G(xx,nn),ss=(0.7+r()*0.8)*S*38;part(world,ico,rk[(i+k)%3],q.x,q.y+ss*0.5,q.z,ss,ss*(1.2+r()),ss,1);}});
