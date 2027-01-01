@@ -1,0 +1,189 @@
+{
+"sph": {
+"animal": {
+"squirrel": [
+{
+"f": "../photos/sp_callospermophiluslateralis_248285689.jpg",
+"by": "Shaun Case",
+"lic": "CC BY 4.0",
+"src": "https://www.inaturalist.org/observations/248285689",
+"t": "Callospermophilus lateralis",
+"obs_on": "2024-10-19"
+}
+],
+"marmot": [
+{
+"f": "../photos/sp_marmotaflaviventris_109928.jpg",
+"by": "Justin",
+"lic": "CC BY 4.0",
+"src": "https://www.inaturalist.org/observations/109928",
+"t": "Marmota flaviventris",
+"obs_on": "2012-08-04"
+}
+],
+"bear": [
+{
+"f": "../photos/sp_ursusamericanus_171644939.jpg",
+"by": "Irina Mitine",
+"lic": "CC BY 4.0",
+"src": "https://www.inaturalist.org/observations/171644939",
+"t": "Ursus americanus",
+"obs_on": "2020-07-05"
+}
+],
+"nutcracker": [
+{
+"f": "../photos/sp_nucifragacolumbiana_227460239.jpg",
+"by": "Irina Mitine",
+"lic": "CC BY 4.0",
+"src": "https://www.inaturalist.org/observations/227460239",
+"t": "Nucifraga columbiana",
+"obs_on": "2024-07-05"
+}
+],
+"chickadee": [
+{
+"f": "../photos/sp_poecilegambeli_248286067.jpg",
+"by": "Shaun Case",
+"lic": "CC BY 4.0",
+"src": "https://www.inaturalist.org/observations/248286067",
+"t": "Poecile gambeli",
+"obs_on": "2024-10-19"
+}
+],
+"junco": [
+{
+"f": "../photos/sp_juncohyemalis_177191597.jpg",
+"by": "graham_coop",
+"lic": "CC BY 4.0",
+"src": "https://www.inaturalist.org/observations/177191597",
+"t": "Junco hyemalis",
+"obs_on": "2023-08-01"
+}
+],
+"frog": [
+{
+"f": "../photos/sp_pseudacrisregilla_236984974.jpg",
+"by": "Irene",
+"lic": "CC0",
+"src": "https://www.inaturalist.org/observations/236984974",
+"t": "Pseudacris regilla",
+"obs_on": "2024-08-12"
+}
+]
+},
+"flower": {
+"columbine": [
+{
+"f": "../photos/sp_aquilegiaformosa_299081244.jpg",
+"by": "Indio Brown",
+"lic": "CC BY 4.0",
+"src": "https://www.inaturalist.org/observations/299081244",
+"t": "Aquilegia formosa",
+"obs_on": "2025-07-16"
+}
+],
+"buckwheat": [
+{
+"f": "../photos/sp_eriogonumumbellatum_297928934.jpg",
+"by": "Jesse Rorabaugh",
+"lic": "CC0",
+"src": "https://www.inaturalist.org/observations/297928934",
+"t": "Eriogonum umbellatum",
+"obs_on": "2025-07-06"
+}
+],
+"roseb": [
+{
+"f": "../photos/sp_eriogonumrosenserosense_16147660.jpg",
+"by": "desertnaturalist",
+"lic": "CC BY 4.0",
+"src": "https://www.inaturalist.org/observations/16147660",
+"t": "Eriogonum rosense rosense",
+"obs_on": "2018-08-24"
+}
+],
+"monkey": [
+{
+"f": "../photos/sp_erythrantheprimuloides_236979817.jpg",
+"by": "Irene",
+"lic": "CC0",
+"src": "https://www.inaturalist.org/observations/236979817",
+"t": "Erythranthe primuloides",
+"obs_on": "2024-08-14"
+}
+],
+"mulesears": [
+{
+"f": "../photos/sp_wyethiamollis_236981621.jpg",
+"by": "Irene",
+"lic": "CC0",
+"src": "https://www.inaturalist.org/observations/236981621",
+"t": "Wyethia mollis",
+"obs_on": "2024-08-13"
+}
+],
+"wallflower": [
+{
+"f": "../photos/sp_erysimumcapitatum_1988393.jpg",
+"by": "66dodge",
+"lic": "CC BY 4.0",
+"src": "https://www.inaturalist.org/observations/1988393",
+"t": "Erysimum capitatum",
+"obs_on": "1987-06-18"
+}
+]
+}
+},
+"pm": {
+"64": {
+"t": "2015-10-31 08 36 33 Tahoe Rim Trail descriptive signs and trailhead of the Mount Rose Trail at Mount Rose Summit, Nevada.jpg",
+"lic": "CC BY-SA 4.0",
+"by": "Famartin",
+"src": "https://commons.wikimedia.org/wiki/File:2015-10-31_08_36_33_Tahoe_Rim_Trail_descriptive_signs_and_trailhead_of_the_Mount_Rose_Trail_at_Mount_Rose_Summit,_Nevada.jpg",
+"f": "../photos/pl_mtrosen24_64.jpg"
+},
+"72": {
+"t": "2015-10-31 08 47 17 View southwest towards Lake Tahoe from the Mount Rose Trail about 0.3 miles northwest of Mount Rose Summit, Nevada.jpg",
+"lic": "CC BY-SA 4.0",
+"by": "Famartin",
+"src": "https://commons.wikimedia.org/wiki/File:2015-10-31_08_47_17_View_southwest_towards_Lake_Tahoe_from_the_Mount_Rose_Trail_about_0.3_miles_northwest_of_Mount_Rose_Summit,_Nevada.jpg",
+"f": "../photos/pl_mtrosen24_72.jpg"
+},
+"101": {
+"t": "2015-10-31 09 27 17 View of Mount Rose from the Mount Rose Trail about 1.7 miles northwest of Mount Rose Summit, Nevada.jpg",
+"lic": "CC BY-SA 4.0",
+"by": "Famartin",
+"src": "https://commons.wikimedia.org/wiki/File:2015-10-31_09_27_17_View_of_Mount_Rose_from_the_Mount_Rose_Trail_about_1.7_miles_northwest_of_Mount_Rose_Summit,_Nevada.jpg",
+"f": "../photos/pl_mtrosen24_101.jpg"
+},
+"0": {
+"t": "2015-10-31 11 23 18 View northeast along the Mount Rose Trail near tree-line about 4.5 miles northwest of Mount Rose Summit, Nevada.jpg",
+"lic": "CC BY-SA 4.0",
+"by": "Famartin",
+"src": "https://commons.wikimedia.org/wiki/File:2015-10-31_11_23_18_View_northeast_along_the_Mount_Rose_Trail_near_tree-line_about_4.5_miles_northwest_of_Mount_Rose_Summit,_Nevada.jpg",
+"f": "../photos/pl_mtrosen24_0.jpg"
+},
+"6": {
+"t": "2015-10-31 11 47 53 The summit of Mount Rose, Nevada.jpg",
+"lic": "CC BY-SA 4.0",
+"by": "Famartin",
+"src": "https://commons.wikimedia.org/wiki/File:2015-10-31_11_47_53_The_summit_of_Mount_Rose,_Nevada.jpg",
+"f": "../photos/pl_mtrosen24_6.jpg"
+},
+"81": {
+"t": "Lake Tahoe from Mt. Rose Summit - panoramio.jpg",
+"lic": "CC BY 3.0",
+"by": "skeight976",
+"src": "https://commons.wikimedia.org/wiki/File:Lake_Tahoe_from_Mt._Rose_Summit_-_panoramio.jpg",
+"f": "../photos/pl_mtrosen24_81.jpg"
+},
+"gf": {
+"t": "Galena Falls, Mount Rose Trail, Reno, Nevada",
+"lic": "CC BY-SA 2.0",
+"by": "Ken Lund",
+"src": "https://commons.wikimedia.org/wiki/File:Galena_Falls,_Mount_Rose_Trail,_Reno,_Nevada_(50052447638).jpg",
+"f": "../photos/pl_mtrose_galenafalls.jpg"
+}
+}
+}
