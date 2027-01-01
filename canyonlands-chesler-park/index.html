@@ -615,11 +615,11 @@ const anim={};
    g.scale.set(0.85,0.85,0.85);const RD="#D4733F",RD2="#C4633A",WH="#F0E2CB";
    part(g,box,WH,0,0.35,0,2.9,0.8,0.78,1.06);
    part(g,box,RD,-1.12,1.8,0,0.56,2.2,0.6,1.06);
-   part(g,box,RD,0.5,1.65,0,1.56,1.9,0.66,1.06);
+   part(g,box,RD,0.235,1.675,0,1.03,1.85,0.66,1.06);part(g,box,RD2,1.075,1.675,0,0.41,1.85,0.62,1.06);
    part(g,box,RD2,-0.62,3.08,0,1.18,0.42,0.6,1.06);
    part(g,box,RD,0.6,2.85,0,1.2,0.55,0.62,1.06);
    part(g,box,RD2,0.9,3.38,0,0.62,0.5,0.52,1.06);
-   [0.95,1.75,2.5].forEach(yy=>{part(g,box,WH,0.5,yy,0,1.58,0.09,0.68,0);part(g,box,WH,-1.12,yy,0,0.58,0.09,0.62,0);});
+   [0.95,1.75,2.5].forEach(yy=>{part(g,box,WH,0.235,yy,0,1.05,0.09,0.68,0);part(g,box,WH,1.075,yy,0,0.43,0.09,0.64,0);part(g,box,WH,-1.12,yy,0,0.58,0.09,0.62,0);});
    part(g,box,RD2,1.5,1.2,0.05,0.5,1.5,0.55,1.06);}
   // ---- The Joint: parallel sandstone walls with a slot about shoulder wide between the south and north ends
   {const a=G(-9315,-14400),b=G(-8703,-13451);const g=new THREE.Group();g.position.set((a.x+b.x)/2,Math.min(a.y,b.y)-0.2,(a.z+b.z)/2);
